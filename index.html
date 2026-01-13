@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Nesneye Dayalı Programlama (OOP) - Detaylı Rehber</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="rgba(255,255,255,0.1)"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            position: relative;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .intro-section {
+            margin-bottom: 50px;
+        }
+
+        .intro-section h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        .intro-section h3 {
+            color: #764ba2;
+            font-size: 1.6em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .intro-section p {
+            line-height: 1.9;
+            color: #333;
+            font-size: 1.15em;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-left: 5px solid #ff6b6b;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .highlight-box h4 {
+            color: #c92a2a;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .highlight-box p {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .info-box h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .code-example {
+            background: #2d2d2d;
+            border-left: 4px solid #667eea;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow-x: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .code-example pre {
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #f8f8f2;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .keyword {
+            color: #569cd6;
+            font-weight: bold;
+        }
+
+        .class-name {
+            color: #4ec9b0;
+            font-weight: bold;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+
+        .comparison-table td {
+            padding: 18px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .comparison-table tr:hover {
+            background-color: #f0f0f0;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .principle-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 35px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .principle-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            transition: left 0.5s;
+        }
+
+        .principle-card:hover::before {
+            left: 100%;
+        }
+
+        .principle-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.5);
+        }
+
+        .principle-card .icon {
+            font-size: 4.5em;
+            margin-bottom: 20px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .principle-card h3 {
+            font-size: 1.7em;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .principle-card p {
+            font-size: 1em;
+            opacity: 0.95;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .benefits {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 35px;
+            border-radius: 15px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .benefits h3 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .benefit-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-item h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .benefit-item p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .concept-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .concept-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+
+        .concept-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .concept-card h4 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .concept-card h4::before {
+            content: "▶";
+            margin-right: 10px;
+            color: #764ba2;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 30px 0;
+            margin: 40px 0;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-content {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            width: 45%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 55%;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: 55%;
+        }
+
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+            
+            .principles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 C# Nesneye Dayalı Programlama</h1>
+            <p>Object Oriented Programming (OOP) - Kapsamlı Eğitim Rehberi</p>
+        </header>
+
+        <div class="content">
+            <!-- Giriş Bölümü -->
+            <div class="intro-section">
+                <h2>📚 Nesneye Dayalı Programlama Nedir?</h2>
+                <p>
+                    Nesneye Dayalı Programlama (Object Oriented Programming - OOP), yazılım geliştirmede kullanılan 
+                    ve gerçek dünyadaki nesneleri modelleyerek programlama yapan bir paradigmadır. OOP, kodun daha 
+                    organize, yeniden kullanılabilir, bakımı kolay ve anlaşılır olmasını sağlar.
+                </p>
+                <p>
+                    1960'lı yıllarda ortaya çıkan ve Simula programlama dili ile başlayan OOP, günümüzde en yaygın 
+                    kullanılan programlama paradigmalarından biridir. C#, Java, Python, C++, JavaScript gibi modern 
+                    programlama dillerinin tamamı OOP prensiplerini destekler.
+                </p>
+                <p>
+                    C#, Microsoft tarafından geliştirilen ve .NET Framework'ün temel dili olan, tamamen nesneye dayalı 
+                    bir programlama dilidir. Anders Hejlsberg tarafından tasarlanan C#, Java ve C++'ın en iyi özelliklerini 
+                    birleştirerek güçlü, tip-güvenli ve modern bir dil oluşturmuştur.
+                </p>
+
+                <div class="highlight-box">
+                    <h4>💡 Önemli Not</h4>
+                    <p>
+                        C# dilinde her şey bir nesnedir! Basit veri tipleri (int, string, bool) bile arka planda 
+                        nesne olarak çalışır. Bu, dilin tutarlılığını ve gücünü artırır.
+                    </p>
+                </div>
+            </div>
+
+            <!-- OOP vs Procedural -->
+            <div class="intro-section">
+                <h2>🔄 OOP vs Prosedürel Programlama</h2>
+                <p>
+                    Geleneksel prosedürel programlamada kod, fonksiyonlar ve prosedürler etrafında organize edilirken, 
+                    OOP'de kod, nesneler ve sınıflar etrafında organize edilir. Bu yaklaşım farkı, yazılım geliştirme 
+                    sürecini kökten değiştirir.
+                </p>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Prosedürel Programlama</th>
+                            <th>Nesneye Dayalı Programlama</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Fonksiyonlar ve prosedürler odaklı</td>
+                            <td>Nesneler ve sınıflar odaklı</td>
+                        </tr>
+                        <tr>
+                            <td>Veriler global olarak erişilebilir</td>
+                            <td>Veriler kapsüllenmiş ve korunmuş</td>
+                        </tr>
+                        <tr>
+                            <td>Kod tekrarı fazla</td>
+                            <td>Kalıtım ile kod yeniden kullanımı</td>
+                        </tr>
+                        <tr>
+                            <td>Büyük projelerde yönetim zor</td>
+                            <td>Modüler yapı ile kolay yönetim</td>
+                        </tr>
+                        <tr>
+                            <td>Bakım ve güncelleme maliyetli</td>
+                            <td>Kolay bakım ve genişletilebilirlik</td>
+                        </tr>
+                        <tr>
+                            <td>Örnek: C, Pascal</td>
+                            <td>Örnek: C#, Java, Python</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Temel Kavramlar -->
+            <div class="intro-section">
+                <h2>🎓 OOP'nin Temel Kavramları</h2>
+                
+                <div class="concept-cards">
+                    <div class="concept-card">
+                        <h4>Sınıf (Class)</h4>
+                        <p>
+                            Sınıf, nesnelerin şablonudur. Bir nesnenin sahip olacağı özellikleri (properties/fields) 
+                            ve yapabileceği davranışları (methods) tanımlar. Gerçek hayattaki bir taslak ya da plan gibidir.
+                        </p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h4>Nesne (Object)</h4>
+                        <p>
+                            Nesne, bir sınıftan türetilen somut örnektir. Sınıf taslak ise, nesne o taslaktan üretilen 
+                            gerçek ürünlerdir. Bir sınıftan sınırsız sayıda nesne oluşturulabilir.
+                        </p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h4>Özellik (Property)</h4>
+                        <p>
+                            Bir nesnenin sahip olduğu verilerdir. Örneğin bir Araba sınıfının Marka, Model, Renk gibi 
+                            özellikleri olabilir. C#'ta get ve set erişimcileri ile kontrol edilir.
+                        </p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h4>Metot (Method)</h4>
+                        <p>
+                            Bir nesnenin yapabileceği davranışlardır. Örneğin bir Araba nesnesi Calistir(), Durdur(), 
+                            HızlandIr() gibi metodlara sahip olabilir.
+                        </p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h4>Constructor (Yapıcı Metot)</h4>
+                        <p>
+                            Nesne oluşturulduğunda otomatik olarak çalışan özel metotlardır. Nesnenin başlangıç değerlerini 
+                            ayarlamak için kullanılır. Sınıf ile aynı isme sahiptir.
+                        </p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h4>Access Modifier (Erişim Belirleyiciler)</h4>
+                        <p>
+                            Sınıf üyelerinin (property, method) erişim seviyesini belirler. public, private, protected, 
+                            internal gibi anahtar kelimelerle tanımlanır.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Syntax ve Kod Örnekleri -->
+            <div class="intro-section">
+                <h2>💻 C# Sınıf ve Nesne Syntax'ı</h2>
+                
+                <h3>Basit Sınıf Tanımlama</h3>
+                <div class="code-example">
+                    <pre>
+<span class="comment">// Basit bir sınıf tanımlama</span>
+<span class="keyword">public class</span> <span class="class-name">Ogrenci</span>
+{
+    <span class="comment">// Fields (Alanlar)</span>
+    <span class="keyword">private string</span> ad;
+    <span class="keyword">private int</span> yas;
+    
+    <span class="comment">// Properties (Özellikler) - Modern C# yaklaşımı</span>
+    <span class="keyword">public string</span> Ad { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public string</span> Soyad { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public int</span> Yas 
+    { 
+        <span class="keyword">get</span> { <span class="keyword">return</span> yas; }
+        <span class="keyword">set</span> 
+        { 
+            <span class="keyword">if</span> (value > <span class="number">0</span> && value < <span class="number">150</span>)
+                yas = value;
+        }
+    }
+    
+    <span class="comment">// Constructor (Yapıcı Metot)</span>
+    <span class="keyword">public</span> <span class="class-name">Ogrenci</span>()
+    {
+        Ad = <span class="string">"Bilinmiyor"</span>;
+        Soyad = <span class="string">"Bilinmiyor"</span>;
+        Yas = <span class="number">0</span>;
+    }
+    
+    <span class="comment">// Parametreli Constructor</span>
+    <span class="keyword">public</span> <span class="class-name">Ogrenci</span>(<span class="keyword">string</span> ad, <span class="keyword">string</span> soyad, <span class="keyword">int</span> yas)
+    {
+        <span class="keyword">this</span>.Ad = ad;
+        <span class="keyword">this</span>.Soyad = soyad;
+        <span class="keyword">this</span>.Yas = yas;
+    }
+    
+    <span class="comment">// Method (Metot)</span>
+    <span class="keyword">public void</span> BilgileriYazdir()
+    {
+        Console.WriteLine(<span class="string">$"Ad: {Ad}, Soyad: {Soyad}, Yaş: {Yas}"</span>);
+    }
+    
+    <span class="comment">// Değer döndüren metot</span>
+    <span class="keyword">public string</span> TamAdGetir()
+    {
+        <span class="keyword">return</span> <span class="string">$"{Ad} {Soyad}"</span>;
+    }
+}
+                    </pre>
+                </div>
+
+                <h3>Nesne Oluşturma ve Kullanma</h3>
+                <div class="code-example">
+                    <pre>
+<span class="comment">// Nesne oluşturma - 1. Yöntem (Varsayılan constructor)</span>
+<span class="class-name">Ogrenci</span> ogrenci1 = <span class="keyword">new</span> <span class="class-name">Ogrenci</span>();
+ogrenci1.Ad = <span class="string">"Ahmet"</span>;
+ogrenci1.Soyad = <span class="string">"Yılmaz"</span>;
+ogrenci1.Yas = <span class="number">20</span>;
+
+<span class="comment">// Nesne oluşturma - 2. Yöntem (Parametreli constructor)</span>
+<span class="class-name">Ogrenci</span> ogrenci2 = <span class="keyword">new</span> <span class="class-name">Ogrenci</span>(<span class="string">"Ayşe"</span>, <span class="string">"Kaya"</span>, <span class="number">22</span>);
+
+<span class="comment">// Nesne oluşturma - 3. Yöntem (Object Initializer)</span>
+<span class="class-name">Ogrenci</span> ogrenci3 = <span class="keyword">new</span> <span class="class-name">Ogrenci</span>
+{
+    Ad = <span class="string">"Mehmet"</span>,
+    Soyad = <span class="string">"Demir"</span>,
+    Yas = <span class="number">21</span>
+};
+
+<span class="comment">// C# 9.0 ve sonrası - Target-typed new</span>
+<span class="class-name">Ogrenci</span> ogrenci4 = <span class="keyword">new</span>(<span class="string">"Fatma"</span>, <span class="string">"Şahin"</span>, <span class="number">19</span>);
+
+<span class="comment">// Nesne metodlarını kullanma</span>
+ogrenci1.BilgileriYazdir();
+<span class="keyword">string</span> tamAd = ogrenci2.TamAdGetir();
+Console.WriteLine(tamAd);
+                    </pre>
+                </div>
+
+                <h3>Daha Gelişmiş Örnek - Araba Sınıfı</h3>
+                <div class="code-example">
+                    <pre>
+<span class="keyword">public class</span> <span class="class-name">Araba</span>
+{
+    <span class="comment">// Properties</span>
+    <span class="keyword">public string</span> Marka { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public string</span> Model { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public int</span> Yil { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public string</span> Renk { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">private int</span> hiz;
+    <span class="keyword">private bool</span> motorCalisiyor;
+    
+    <span class="comment">// Property with validation</span>
+    <span class="keyword">public int</span> Hiz
+    {
+        <span class="keyword">get</span> { <span class="keyword">return</span> hiz; }
+        <span class="keyword">set</span> 
+        { 
+            <span class="keyword">if</span>(value >= <span class="number">0</span> && value <= <span class="number">300</span>)
+                hiz = value;
+            <span class="keyword">else</span>
+                Console.WriteLine(<span class="string">"Geçersiz hız değeri!"</span>);
+        }
+    }
+    
+    <span class="comment">// Read-only property</span>
+    <span class="keyword">public string</span> ArabaBilgisi => <span class="string">$"{Yil} {Marka} {Model} - {Renk}"</span>;
+    
+    <span class="comment">// Constructor</span>
+    <span class="keyword">public</span> <span class="class-name">Araba</span>(<span class="keyword">string</span> marka, <span class="keyword">string</span> model, <span class="keyword">int</span> yil, <span class="keyword">string</span> renk)
+    {
+        Marka = marka;
+        Model = model;
+        Yil = yil;
+        Renk = renk;
+        hiz = <span class="number">0</span>;
+        motorCalisiyor = <span class="keyword">false</span>;
+    }
+    
+    <span class="comment">// Methods</span>
+    <span class="keyword">public void</span> MotorCalistir()
+    {
+        <span class="keyword">if</span>(!motorCalisiyor)
+        {
+            motorCalisiyor = <span class="keyword">true</span>;
+            Console.WriteLine(<span class="string">"Motor çalıştırıldı!"</span>);
+        }
+        <span class="keyword">else</span>
+        {
+            Console.WriteLine(<span class="string">"Motor zaten çalışıyor!"</span>);
+        }
+    }
+    
+    <span class="keyword">public void</span> MotorDurdur()
+    {
+        <span class="keyword">if</span>(motorCalisiyor && hiz == <span class="number">0</span>)
+        {
+            motorCalisiyor = <span class="keyword">false</span>;
+            Console.WriteLine(<span class="string">"Motor durduruldu!"</span>);
+        }
+        <span class="keyword">else if</span>(hiz > <span class="number">0</span>)
+        {
+            Console.WriteLine(<span class="string">"Önce aracı durdurun!"</span>);
+        }
+    }
+    
+    <span class="keyword">public void</span> Hizlan(<span class="keyword">int</span> miktar)
+    {
+        <span class="keyword">if</span>(motorCalisiyor)
+        {
+            Hiz += miktar;
+            Console.WriteLine(<span class="string">$"Hız: {Hiz} km/h"</span>);
+        }
+        <span class="keyword">else</span>
+        {
+            Console.WriteLine(<span class="string">"Önce motoru çalıştırın!"</span>);
+        }
+    }
+    
+    <span class="keyword">public void</span> Yavasla(<span class="keyword">int</span> miktar)
+    {
+        Hiz -= miktar;
+        <span class="keyword">if</span>(Hiz < <span class="number">0</span>) Hiz = <span class="number">0</span>;
+        Console.WriteLine(<span class="string">$"Hız: {Hiz} km/h"</span>);
+    }
+}
+
+<span class="comment">// Kullanım</span>
+<span class="class-name">Araba</span> benimArabam = <span class="keyword">new</span> <span class="class-name">Araba</span>(<span class="string">"BMW"</span>, <span class="string">"X5"</span>, <span class="number">2024</span>, <span class="string">"Siyah"</span>);
+Console.WriteLine(benimArabam.ArabaBilgisi);
+benimArabam.MotorCalistir();
+benimArabam.Hizlan(<span class="number">50</span>);
+benimArabam.Hizlan(<span class="number">30</span>);
+benimArabam.Yavasla(<span class="number">20</span>);
+                    </pre>
+                </div>
+            </div>
+
+            <!-- Access Modifiers -->
+            <div class="intro-section">
+                <h2>🔐 Erişim Belirleyiciler (Access Modifiers)</h2>
+                <p>
+                    C#'ta erişim belirleyiciler, sınıf üyelerinin hangi yerlerden erişilebileceğini kontrol eder. 
+                    Bu, OOP'nin Encapsulation prensibinin temel taşlarından biridir.
+                </p>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Modifier</th>
+                            <th>Erişim Seviyesi</th>
+                            <th>Kullanım Alanı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>public</strong></td>
+                            <td>Her yerden erişilebilir</td>
+                            <td>Dışarıya açık API'ler için</td>
+                        </tr>
+                        <tr>
+                            <td><strong>private</strong></td>
+                            <td>Sadece tanımlandığı sınıf içinden</td>
+                            <td>İç implementasyon detayları</td>
+                        </tr>
+                        <tr>
+                            <td><strong>protected</strong></td>
+                            <td>Sınıf ve türetilen sınıflardan</td>
+                            <td>Kalıtım ile paylaşılacak üyeler</td>
+                        </tr>
+                        <tr>
+                            <td><strong>internal</strong></td>
+                            <td>Aynı assembly içinden</td>
+                            <td>Proje içi paylaşım</td>
+                        </tr>
+                        <tr>
+                            <td><strong>protected internal</strong></td>
+                            <td>Assembly içi veya türetilen sınıflardan</td>
+                            <td>Geniş erişim gereken durumlar</td>
+                        </tr>
+                        <tr>
+                            <td><strong>private protected</strong></td>
+                            <td>Aynı assembly'deki türetilen sınıflardan</td>
+                            <td>Kontrollü kalıtım</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="code-example">
+                    <pre>
+<span class="keyword">public class</span> <span class="class-name">BankaHesabi</span>
+{
+    <span class="comment">// public - dışarıdan erişilebilir</span>
+    <span class="keyword">public string</span> HesapSahibi { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    
+    <span class="comment">// private - sadece bu sınıf içinden erişilebilir</span>
+    <span class="keyword">private decimal</span> bakiye;
+    
+    <span class="comment">// protected - bu sınıf ve türetilen sınıflardan erişilebilir</span>
+    <span class="keyword">protected string</span> hesapNumarasi;
+    
+    <span class="comment">// internal - aynı proje içinden erişilebilir</span>
+    <span class="keyword">internal string</span> subeKodu;
+    
+    <span class="comment">// Property ile kontrollü erişim</span>
+    <span class="keyword">public decimal</span> Bakiye
+    {
+        <span class="keyword">get</span> { <span class="keyword">return</span> bakiye; }
+        <span class="keyword">private set</span> { bakiye = value; } <span class="comment">// sadece set private</span>
+    }
+    
+    <span class="keyword">public void</span> ParaYatir(<span class="keyword">decimal</span> miktar)
+    {
+        <span class="keyword">if</span>(miktar > <span class="number">0</span>)
+            bakiye += miktar;
+    }
+    
+    <span class="keyword">private bool</span> BakiyeYeterlimi(<span class="keyword">decimal</span> miktar)
+    {
+        <span class="keyword">return</span> bakiye >= miktar;
+    }
+}
+                    </pre>
+                </div>
+            </div>
+
+            <!-- Faydalar -->
+            <div class="benefits">
+                <h3>🌟 OOP'nin Avantajları ve Faydaları</h3>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <h4>📦 Modülerlik</h4>
+                        <p>Kod bağımsız modüllere ayrılır. Her sınıf kendi sorumluluğunu taşır ve bağımsız geliştirilebilir.</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h4>♻️ Yeniden Kullanılabilirlik</h4>
+                        <p>Kalıtım ve composition sayesinde yazılan kod tekrar tekrar kullanılabilir. DRY (Don't Repeat Yourself) prensibi uygulanır.</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h4>🔧 Kolay Bakım</h4>
+                        <p>Değişiklikler tek bir yerde yapılır, tüm sisteme yansır. Bug tespiti ve düzeltmesi daha kolaydır.</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h4>🔒 Veri Güvenliği</h4>
+                        <p>Encapsulation ile veriler korunur. Sadece belirlenen metodlar üzerinden erişim sağlanır.</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h4>🎯 Esneklik</h4>
+                        <p>Polymorphism sayesinde aynı arayüz farklı şekillerde uygulanabilir. Sistem değişikliklere kolayca adapte olur.</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h4>👥 Takım Çalışması</h4>
+                        <p>Modüler yapı sayesinde farklı geliştiriciler aynı anda farklı sınıflar üzerinde çalışabilir.</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h4>🌍 Gerçek Dünya Modelleme</h4>
+                        <p>Gerçek hayattaki nesneler ve ilişkiler direkt olarak koda yansıtılabilir. Daha anlaşılır ve doğal kod yazılır.</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <h4>📈 Ölçeklenebilirlik</h4>
+                        <p>Büyüyen projelere kolayca yeni özellikler eklenebilir. Mevcut kod bozulmadan genişletilebilir.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OOP Prensipleri Giriş -->
+            <div class="intro-section">
+                <h2>🎨 OOP'nin 4 Temel Prensibi</h2>
+                <p>
+                    Nesneye Dayalı Programlamanın temel taşlarını oluşturan 4 ana prensip vardır. Bu prensipler, 
+                    OOP'nin gücünü ve esnekliğini sağlayan yapı taşlarıdır. Her bir prensip, kodun farklı bir 
+                    yönünü iyileştirerek profesyonel yazılım geliştirme standartlarını oluşturur.
+                </p>
+
+                <div class="info-box">
+                    <h4>📌 Öğrenme Yol Haritası</h4>
+                    <p>
+                        Bu 4 prensibi sırasıyla öğrenmeniz önerilir: Önce <strong>Encapsulation</strong> ile veri 
+                        gizlemeyi, ardından <strong>Inheritance</strong> ile kod paylaşımını, sonra 
+                        <strong>Polymorphism</strong> ile esnekliği ve son olarak <strong>Abstraction</strong> 
+                        ile soyutlamayı öğrenin.
+                    </p>
+                </div>
+
+                <p style="margin-top: 30px; font-size: 1.2em; text-align: center; color: #667eea; font-weight: bold;">
+                    Her bir prensibi detaylı öğrenmek için aşağıdaki kartlara tıklayın:
+                </p>
+            </div>
+
+            <!-- Prensipler Grid -->
+            <div class="principles-grid">
+                <a href="encapsulation.html" class="principle-card">
+                    <div class="icon">📦</div>
+                    <h3>Encapsulation</h3>
+                    <p>Kapsülleme - Verilerin gizlenmesi ve kontrollü erişim sağlanması. Sınıf içindeki verilerin dış dünyadan korunması.</p>
+                </a>
+
+                <a href="inheritance.html" class="principle-card">
+                    <div class="icon">🧬</div>
+                    <h3>Inheritance</h3>
+                    <p>Kalıtım - Var olan sınıflardan yeni sınıflar türetme. Kod tekrarını önleme ve hiyerarşi oluşturma.</p>
+                </a>
+
+                <a href="polymorphism.html" class="principle-card">
+                    <div class="icon">🎭</div>
+                    <h3>Polymorphism</h3>
+                    <p>Çok biçimlilik - Aynı isimde farklı davranışlar. Method overloading ve overriding ile esneklik sağlama.</p>
+                </a>
+
+                <a href="abstraction.html" class="principle-card">
+                    <div class="icon">🎨</div>
+                    <h3>Abstraction</h3>
+                    <p>Soyutlama - Karmaşık detayları gizleme ve sadece gerekli özellikleri gösterme. Abstract class ve interface kullanımı.</p>
+                </a>
+            </div>
+
+            <!-- Ek Bilgiler -->
+            <div class="intro-section" style="margin-top: 50px;">
+                <h2>🚀 C# OOP İle Neler Yapılabilir?</h2>
+                
+                <div class="concept-cards">
+                    <div class="concept-card">
+                        <h4>Web Uygulamaları</h4>
+                        <p>ASP.NET Core ile modern, ölçeklenebilir web uygulamaları ve API'ler geliştirebilirsiniz.</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h4>Desktop Uygulamaları</h4>
+                        <p>WPF, WinForms ve .NET MAUI ile Windows, macOS ve Linux için masaüstü uygulamaları yapabilirsiniz.</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h4>Mobil Uygulamalar</h4>
+                        <p>Xamarin ve .NET MAUI ile iOS ve Android için cross-platform mobil uygulamalar geliştirebilirsiniz.</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h4>Oyun Geliştirme</h4>
+                        <p>Unity oyun motoru ile 2D ve 3D oyunlar geliştirebilirsiniz. C# Unity'nin ana programlama dilidir.</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h4>Cloud Uygulamaları</h4>
+                        <p>Azure ile bulut tabanlı uygulamalar, mikroservisler ve serverless fonksiyonlar geliştirebilirsiniz.</p>
+                    </div>
+
+                    <div class="concept-card">
+                        <h4>IoT Projeleri</h4>
+                        <p>.NET IoT kütüphaneleri ile Raspberry Pi ve diğer IoT cihazlar için projeler yapabilirsiniz.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Best Practices -->
+            <div class="intro-section">
+                <h2>✅ C# OOP Best Practices (En İyi Uygulamalar)</h2>
+                
+                <div class="highlight-box">
+                    <h4>1. SOLID Prensiplerini Uygulayın</h4>
+                    <p><strong>S</strong>ingle Responsibility: Her sınıf tek bir sorumluluğa sahip olmalı</p>
+                    <p><strong>O</strong>pen/Closed: Sınıflar genişletmeye açık, değişikliğe kapalı olmalı</p>
+                    <p><strong>L</strong>iskov Substitution: Alt sınıflar, üst sınıfların yerine kullanılabilmeli</p>
+                    <p><strong>I</strong>nterface Segregation: Büyük interface'ler küçük parçalara bölünmeli</p>
+                    <p><strong>D</strong>ependency Inversion: Soyutlamalara bağımlı olun, somut sınıflara değil</p>
+                </div>
+
+                <div class="info-box" style="margin-top: 20px;">
+                    <h4>2. Anlamlı İsimlendirme Yapın</h4>
+                    <p>• Sınıf isimleri PascalCase: <code>BankaHesabi</code>, <code>MusteriYonetimi</code></p>
+                    <p>• Metot isimleri fiil içermeli: <code>ParaYatir()</code>, <code>HesapKapat()</code></p>
+                    <p>• Property'ler isim olmalı: <code>Ad</code>, <code>Bakiye</code>, <code>DogumTarihi</code></p>
+                    <p>• Private field'lar camelCase: <code>_bakiye</code>, <code>_hesapNumarasi</code></p>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 20px;">
+                    <h4>3. Encapsulation'ı Doğru Kullanın</h4>
+                    <p>• Field'ları her zaman private yapın</p>
+                    <p>• Public property'ler üzerinden erişim sağlayın</p>
+                    <p>• Validasyon logic'ini property setter'larda uygulayın</p>
+                </div>
+
+                <div class="code-example">
+                    <pre>
+<span class="comment">// ❌ Yanlış - Field public</span>
+<span class="keyword">public class</span> <span class="class-name">Kisi</span>
+{
+    <span class="keyword">public string</span> ad; <span class="comment">// Kötü pratik!</span>
+}
+
+<span class="comment">// ✅ Doğru - Field private, property public</span>
+<span class="keyword">public class</span> <span class="class-name">Kisi</span>
+{
+    <span class="keyword">private string</span> ad;
+    
+    <span class="keyword">public string</span> Ad
+    {
+        <span class="keyword">get</span> { <span class="keyword">return</span> ad; }
+        <span class="keyword">set</span> 
+        { 
+            <span class="keyword">if</span>(!<span class="keyword">string</span>.IsNullOrEmpty(value))
+                ad = value;
+        }
+    }
+}
+                    </pre>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 C# Nesneye Dayalı Programlama Eğitim Materyali</p>
+            <p>Tüm Hakları Saklıdır | Hazırlayan: OOP Eğitim Ekibi</p>
+        </footer>
+    </div>
+
+    <a href="#" class="scroll-top" title="Yukarı Çık">↑</a>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.querySelector('.scroll-top');
+            if (window.pageYOffset > 300) {
+                scrollTop.style.display = 'flex';
+            } else {
+                scrollTop.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

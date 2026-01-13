@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abstraction (Soyutlama) - C# OOP | SOLID & Clean Code</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        header .icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: fade 2s ease-in-out infinite;
+        }
+
+        @keyframes fade {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        .solid-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin: 5px 5px 5px 0;
+        }
+
+        .breadcrumb {
+            background: #f8f9fa;
+            padding: 15px 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #666;
+            margin: 0 10px;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section h2 {
+            color: #e84393;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            border-bottom: 4px solid #e84393;
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        .section h3 {
+            color: #fd79a8;
+            font-size: 1.6em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .section p {
+            line-height: 1.9;
+            color: #333;
+            font-size: 1.15em;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .principle-box {
+            background: linear-gradient(135deg, #e7f5ff 0%, #d0ebff 100%);
+            border-left: 5px solid #339af0;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .principle-box h3 {
+            color: #1864ab;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .principle-box .principle-letter {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #339af0;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 10px;
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, #ffeaf0 0%, #ffd6e7 100%);
+            border-left: 5px solid #e84393;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .definition-box h3 {
+            color: #a61e4d;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            border-left: 5px solid #51cf66;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .info-box h4 {
+            color: #2b8a3e;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fff3bf 0%, #ffe69c 100%);
+            border-left: 5px solid #fab005;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .warning-box h4 {
+            color: #e67700;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .clean-code-box {
+            background: linear-gradient(135deg, #d0bfff 0%, #b197fc 100%);
+            border-left: 5px solid #7950f2;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .clean-code-box h4 {
+            color: #5f3dc4;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .code-example {
+            background: #2d2d2d;
+            border-left: 4px solid #e84393;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow-x: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .code-title {
+            background: #e84393;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px 5px 0 0;
+            font-weight: bold;
+            margin: -25px -25px 20px -25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+        }
+
+        .code-example pre {
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #f8f8f2;
+            line-height: 1.6;
+            font-size: 0.95em;
+            margin: 0;
+        }
+
+        .keyword {
+            color: #569cd6;
+            font-weight: bold;
+        }
+
+        .class-name {
+            color: #4ec9b0;
+            font-weight: bold;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .comparison-card {
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .comparison-card.bad {
+            background: linear-gradient(135deg, #ff8787 0%, #ffb3b3 100%);
+            border: 3px solid #ff6b6b;
+        }
+
+        .comparison-card.good {
+            background: linear-gradient(135deg, #8ce99a 0%, #b3f5bc 100%);
+            border: 3px solid #51cf66;
+        }
+
+        .comparison-card h4 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .comparison-card.bad h4 {
+            color: #c92a2a;
+        }
+
+        .comparison-card.good h4 {
+            color: #2b8a3e;
+        }
+
+        .solid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .solid-card {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .solid-card:hover {
+            border-color: #e84393;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(232, 67, 147, 0.3);
+        }
+
+        .solid-card h4 {
+            color: #e84393;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .solid-card .letter-badge {
+            display: inline-flex;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #e84393 0%, #fd79a8 100%);
+            color: white;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.4em;
+            margin-right: 12px;
+        }
+
+        .abstraction-levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .level-card {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .level-card:hover {
+            border-color: #e84393;
+            transform: translateY(-5px);
+        }
+
+        .level-card .level-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #e84393 0%, #fd79a8 100%);
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .benefits-list {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .benefits-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #e84393;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .benefits-list li:hover {
+            transform: translateX(10px);
+        }
+
+        .benefits-list li strong {
+            color: #e84393;
+            font-size: 1.1em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-button.prev::before {
+            content: "← ";
+        }
+
+        .nav-button.next::after {
+            content: " →";
+        }
+
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #e84393 0%, #fd79a8 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="icon">🎨</div>
+            <h1>Abstraction</h1>
+            <p>Soyutlama - SOLID Prensipleri ve Clean Code ile</p>
+            <div style="margin-top: 20px;">
+                <span class="solid-badge">SOLID</span>
+                <span class="solid-badge">Clean Code</span>
+                <span class="solid-badge">DIP & ISP</span>
+            </div>
+        </header>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Ana Sayfa</a>
+            <span>›</span>
+            <a href="encapsulation.html">Encapsulation</a>
+            <span>›</span>
+            <a href="inheritance.html">Inheritance</a>
+            <span>›</span>
+            <a href="polymorphism.html">Polymorphism</a>
+            <span>›</span>
+            <strong>Abstraction (SOLID & Clean Code)</strong>
+        </div>
+
+        <div class="content">
+            <!-- Tanım -->
+            <div class="section">
+                <h2>📖 Abstraction (Soyutlama) Nedir?</h2>
+                <p>
+                    Abstraction (Soyutlama), karmaşık sistemlerin <strong>sadece önemli özelliklerini gösterip, 
+                    gereksiz detayları gizleme</strong> işlemidir. Gerçek dünyadan örnek: Araba kullanırken motor, 
+                    şanzıman, yakıt sistemi gibi karmaşık detayları bilmemize gerek yok. Sadece direksiyon, gaz, 
+                    fren gibi basit arayüzleri kullanırız.
+                </p>
+                <p>
+                    Robert C. Martin (Uncle Bob): <em>"Soyutlama, detaylardan bağımsızlık demektir. İyi bir soyutlama, 
+                    yüksek seviye politikaları düşük seviye detaylardan izole eder. Bu, Dependency Inversion Principle'ın 
+                    temelidir."</em>
+                </p>
+                <p>
+                    Clean Code'da abstraction: <strong>"Abstraction'lar stable (kararlı), implementasyon'lar volatile 
+                    (değişken) olmalıdır."</strong> Interface ve abstract class'lar nadiren değişirken, concrete 
+                    implementasyonlar sık değişebilir.
+                </p>
+
+                <div class="definition-box">
+                    <h3>🎯 Abstraction'ın Temel Kavramları</h3>
+                    <p>
+                        <strong>Abstract Class (Soyut Sınıf):</strong> Hem soyut (abstract) hem de somut (concrete) 
+                        üyeler içerebilir. Partial implementation sağlar. Kalıtım ile kullanılır (tek base class).
+                    </p>
+                    <p style="margin-top: 12px;">
+                        <strong>Interface (Arayüz):</strong> Sadece contract (sözleşme) tanımlar, implementasyon yok. 
+                        Bir sınıf birden fazla interface implement edebilir. Loose coupling için idealdir.
+                    </p>
+                    <p style="margin-top: 12px;">
+                        <strong>Information Hiding (Bilgi Gizleme):</strong> İç detaylar gizlenir, sadece gerekli 
+                        olanlar gösterilir. "Need to know" prensibi uygulanır.
+                    </p>
+                    <p style="margin-top: 12px;">
+                        <strong>Separation of Concerns:</strong> Sorumluluklar ayrılır. "What" (ne) ile "How" (nasıl) 
+                        birbirinden izole edilir. Interface "what", implementation "how" olur.
+                    </p>
+                </div>
+
+                <div class="abstraction-levels">
+                    <div class="level-card">
+                        <div class="level-number">1</div>
+                        <h4>Concrete Code</h4>
+                        <p>Spesifik implementasyon, detaylı kod</p>
+                    </div>
+                    <div class="level-card">
+                        <div class="level-number">2</div>
+                        <h4>Abstract Class</h4>
+                        <p>Kısmi soyutlama, ortak davranış + abstract metodlar</p>
+                    </div>
+                    <div class="level-card">
+                        <div class="level-number">3</div>
+                        <h4>Interface</h4>
+                        <p>Tam soyutlama, sadece contract</p>
+                    </div>
+                    <div class="level-card">
+                        <div class="level-number">4</div>
+                        <h4>Design Pattern</h4>
+                        <p>En yüksek seviye, çözüm şablonları</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOLID İlişkisi -->
+            <div class="section">
+                <h2>🏛️ Abstraction ve SOLID Prensipleri</h2>
+                
+                <p>
+                    Abstraction, özellikle <strong>Dependency Inversion (D)</strong> ve <strong>Interface Segregation (I)</strong> 
+                    prensiplerinin temelidir. SOLID'in tamamı soyutlama ile desteklenir.
+                </p>
+
+                <div class="solid-grid">
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">D</span>
+                            Dependency Inversion
+                        </h4>
+                        <p>
+                            <strong>"Abstraction'lara bağımlı ol, concrete'lere değil"</strong>
+                            High-level modüller low-level modüllere bağımlı olmamalı. Her ikisi de abstraction'lara 
+                            bağımlı olmalı. Interface ve abstract class kullanımı şarttır.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">I</span>
+                            Interface Segregation
+                        </h4>
+                        <p>
+                            <strong>"Kullanılmayan interface'lere bağımlı olma"</strong>
+                            Büyük interface'ler yerine küçük, spesifik interface'ler. Client'lar sadece ihtiyaç 
+                            duydukları metodlara bağımlı olur. Fat interface anti-pattern'den kaçın.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">O</span>
+                            Open/Closed Principle
+                        </h4>
+                        <p>
+                            Abstraction sayesinde yeni implementasyonlar eklenebilir (genişletme), mevcut kod 
+                            değişmez (kapalı). Interface contract stable kalır.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">L</span>
+                            Liskov Substitution
+                        </h4>
+                        <p>
+                            Abstract base class veya interface referansı ile tüm implementasyonlar kullanılabilir. 
+                            Abstraction LSP'yi garantiler.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">S</span>
+                            Single Responsibility
+                        </h4>
+                        <p>
+                            Her interface tek bir sorumluluk tanımlar. Abstraction ile sorumluluklar net şekilde 
+                            ayrılır ve organize edilir.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="principle-box">
+                    <h3>
+                        <span class="principle-letter">D</span>
+                        Dependency Inversion Principle (DIP) Detaylı
+                    </h3>
+                    <p>
+                        <strong>Robert C. Martin:</strong> "A. High-level modules should not depend on low-level modules. 
+                        Both should depend on abstractions. B. Abstractions should not depend on details. Details 
+                        should depend on abstractions."
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Pratik Anlamı:</strong> Business logic (yüksek seviye), database access (düşük seviye) 
+                        detaylarına bağımlı olmamalı. İkisi de <code>IRepository</code> (abstraction) üzerinden 
+                        konuşmalı.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Klasik Hata:</strong> <code>CustomerService</code> → <code>SqlCustomerRepository</code> 
+                        (tight coupling ❌). <strong>Doğrusu:</strong> <code>CustomerService</code> → 
+                        <code>ICustomerRepository</code> ← <code>SqlCustomerRepository</code> (loose coupling ✅)
+                    </p>
+                </div>
+
+                <div class="principle-box">
+                    <h3>
+                        <span class="principle-letter">I</span>
+                        Interface Segregation Principle (ISP) Detaylı
+                    </h3>
+                    <p>
+                        <strong>Robert C. Martin:</strong> "No client should be forced to depend on methods it does 
+                        not use." Clients'lar kullanmadıkları metodlara bağımlı olmamalı.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Fat Interface Anti-Pattern:</strong> 20 metodlu <code>IAnimal</code> interface'i yerine 
+                        <code>IFlyable</code>, <code>ISwimmable</code>, <code>IWalkable</code> gibi küçük interface'ler.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Avantaj:</strong> Her class sadece ihtiyacı olan interface'leri implement eder. 
+                        Penguen <code>IFlyable</code> implement etmek zorunda kalmaz (LSP uyumlu).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kötü Tasarım -->
+            <div class="section">
+                <h2>🚫 Anti-Pattern: Abstraction Eksikliği - Tight Coupling</h2>
+                
+                <div class="warning-box">
+                    <h4>⚠️ Code Smell: Concrete Dependencies & Fat Interfaces</h4>
+                    <p>
+                        Concrete class'lara direkt bağımlılık ve şişirilmiş interface'ler (fat interfaces), 
+                        sistemin esnekliğini azaltır ve test edilebilirliği düşürür. DIP ve ISP ihlalidir.
+                    </p>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ❌ Anti-Pattern 1: Concrete Dependency (DIP İhlali)
+                        <span class="code-badge">Tight Coupling</span>
+                    </div>
+                    <pre>
+<span class="comment">// ❌ KÖTÜ TASARIM - Concrete class'a direkt bağımlılık!</span>
+
+<span class="comment">// Low-level modül - Database access</span>
+<span class="keyword">public class</span> <span class="class-name">SqlServerCustomerRepository</span>
+{
+    <span class="keyword">private readonly string</span> connectionString;
+    
+    <span class="keyword">public</span> <span class="class-name">SqlServerCustomerRepository</span>()
+    {
+        connectionString = <span class="string">"Server=.;Database=MyDb;..."</span>;
+    }
+    
+    <span class="keyword">public void</span> Save(<span class="class-name">Customer</span> customer)
+    {
+        <span class="comment">// SQL Server'a kaydet</span>
+        Console.WriteLine(<span class="string">$"SQL Server'a kaydedildi: {customer.Name}"</span>);
+    }
+    
+    <span class="keyword">public</span> <span class="class-name">Customer</span> GetById(<span class="keyword">int</span> id)
+    {
+        <span class="comment">// SQL Server'dan oku</span>
+        <span class="keyword">return new</span> <span class="class-name">Customer</span> { Id = id, Name = <span class="string">"Test"</span> };
+    }
+}
+
+<span class="comment">// ❌ High-level modül - Business logic (YANLIŞ BAĞIMLILIK!)</span>
+<span class="keyword">public class</span> <span class="class-name">CustomerService</span>
+{
+    <span class="comment">// ❌ DIP İHLALİ - Concrete class'a direkt bağımlılık!</span>
+    <span class="keyword">private readonly</span> <span class="class-name">SqlServerCustomerRepository</span> repository;
+    
+    <span class="keyword">public</span> <span class="class-name">CustomerService</span>()
+    {
+        <span class="comment">// ❌ new keyword - Tight coupling!</span>
+        repository = <span class="keyword">new</span> <span class="class-name">SqlServerCustomerRepository</span>();
+    }
+    
+    <span class="keyword">public void</span> CreateCustomer(<span class="keyword">string</span> name)
+    {
+        <span class="keyword">var</span> customer = <span class="keyword">new</span> <span class="class-name">Customer</span> { Name = name };
+        
+        <span class="comment">// Business logic...</span>
+        <span class="keyword">if</span>(<span class="keyword">string</span>.IsNullOrEmpty(name))
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"İsim gerekli"</span>);
+        
+        repository.Save(customer);
+    }
+}
+
+<span class="comment">// ❌ SORUNLAR:</span>
+<span class="comment">// 1. Tight Coupling - CustomerService, SqlServerCustomerRepository'ye sıkı bağımlı</span>
+<span class="comment">// 2. DIP İhlali - High-level (Service) low-level (Repository)'e bağımlı</span>
+<span class="comment">// 3. OCP İhlali - Database değiştirmek için CustomerService'i değiştirmek gerekir</span>
+<span class="comment">// 4. Test Edilemez - Unit test için gerçek database bağlantısı gerekir</span>
+<span class="comment">// 5. Esneklik Yok - MongoDB, PostgreSQL gibi alternatiflere geçiş zor</span>
+<span class="comment">// 6. Reusability Düşük - CustomerService sadece SQL Server ile çalışır</span>
+
+<span class="comment">// Kullanım:</span>
+<span class="keyword">var</span> service = <span class="keyword">new</span> <span class="class-name">CustomerService</span>();  <span class="comment">// ❌ Repository otomatik SQL Server</span>
+service.CreateCustomer(<span class="string">"Ahmet"</span>);
+
+<span class="comment">// ❌ MongoDB'ye geçmek istesek ne olur?</span>
+<span class="comment">// CustomerService sınıfını değiştirmek zorundayız! (OCP ihlali)</span>
+</pre>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ❌ Anti-Pattern 2: Fat Interface (ISP İhlali)
+                        <span class="code-badge">Interface Pollution</span>
+                    </div>
+                    <pre>
+<span class="comment">// ❌ KÖTÜ TASARIM - Şişirilmiş interface (Fat Interface)</span>
+
+<span class="comment">// ❌ ISP İHLALİ - Çok fazla sorumluluk, çok fazla metot!</span>
+<span class="keyword">public interface</span> <span class="class-name">IWorker</span>
+{
+    <span class="comment">// Çalışma ile ilgili</span>
+    <span class="keyword">void</span> Work();
+    <span class="keyword">void</span> TakeBreak();
+    <span class="keyword">decimal</span> CalculateSalary();
+    
+    <span class="comment">// Yemek ile ilgili</span>
+    <span class="keyword">void</span> Eat();
+    <span class="keyword">void</span> DrinkWater();
+    
+    <span class="comment">// Uyku ile ilgili</span>
+    <span class="keyword">void</span> Sleep();
+    
+    <span class="comment">// Bonus ile ilgili</span>
+    <span class="keyword">decimal</span> CalculateBonus();
+    
+    <span class="comment">// Tatil ile ilgili</span>
+    <span class="keyword">int</span> GetVacationDays();
+    
+    <span class="comment">// Eğitim ile ilgili</span>
+    <span class="keyword">void</span> AttendTraining(<span class="keyword">string</span> trainingName);
+    
+    <span class="comment">// ❌ Toplam 10 metot - Çok fazla!</span>
+}
+
+<span class="comment">// ❌ İnsan çalışan - Tüm metodları kullanıyor (sorun yok gibi görünüyor)</span>
+<span class="keyword">public class</span> <span class="class-name">HumanWorker</span> : <span class="class-name">IWorker</span>
+{
+    <span class="keyword">public void</span> Work() => Console.WriteLine(<span class="string">"İnsan çalışıyor"</span>);
+    <span class="keyword">public void</span> TakeBreak() => Console.WriteLine(<span class="string">"Mola veriliyor"</span>);
+    <span class="keyword">public decimal</span> CalculateSalary() => <span class="number">5000m</span>;
+    <span class="keyword">public void</span> Eat() => Console.WriteLine(<span class="string">"Yemek yeniyor"</span>);
+    <span class="keyword">public void</span> DrinkWater() => Console.WriteLine(<span class="string">"Su içiliyor"</span>);
+    <span class="keyword">public void</span> Sleep() => Console.WriteLine(<span class="string">"Uyuyor"</span>);
+    <span class="keyword">public decimal</span> CalculateBonus() => <span class="number">500m</span>;
+    <span class="keyword">public int</span> GetVacationDays() => <span class="number">20</span>;
+    <span class="keyword">public void</span> AttendTraining(<span class="keyword">string</span> name) => Console.WriteLine(<span class="string">$"{name} eğitimi"</span>);
+}
+
+<span class="comment">// ❌ ISP İHLALİ - Robot çalışan bu metodların çoğunu kullanmıyor!</span>
+<span class="keyword">public class</span> <span class="class-name">RobotWorker</span> : <span class="class-name">IWorker</span>
+{
+    <span class="keyword">public void</span> Work() => Console.WriteLine(<span class="string">"Robot çalışıyor"</span>);
+    <span class="keyword">public void</span> TakeBreak() => Console.WriteLine(<span class="string">"Robot mola almaz"</span>);
+    <span class="keyword">public decimal</span> CalculateSalary() => <span class="number">0m</span>;  <span class="comment">// ❌ Robot maaş almaz!</span>
+    
+    <span class="comment">// ❌ FORCED TO IMPLEMENT - Kullanmadığı metodları implement etmek zorunda!</span>
+    <span class="keyword">public void</span> Eat() => <span class="keyword">throw new</span> <span class="class-name">NotSupportedException</span>(<span class="string">"Robot yemek yemez!"</span>);
+    <span class="keyword">public void</span> DrinkWater() => <span class="keyword">throw new</span> <span class="class-name">NotSupportedException</span>(<span class="string">"Robot su içmez!"</span>);
+    <span class="keyword">public void</span> Sleep() => <span class="keyword">throw new</span> <span class="class-name">NotSupportedException</span>(<span class="string">"Robot uyumaz!"</span>);
+    <span class="keyword">public decimal</span> CalculateBonus() => <span class="number">0m</span>;
+    <span class="keyword">public int</span> GetVacationDays() => <span class="number">0</span>;  <span class="comment">// ❌ Robot tatil kullanmaz!</span>
+    <span class="keyword">public void</span> AttendTraining(<span class="keyword">string</span> name) { }  <span class="comment">// ❌ Empty implementation!</span>
+}
+
+<span class="comment">// ❌ KULLANIM - Runtime exception riski!</span>
+<span class="class-name">IWorker</span> robot = <span class="keyword">new</span> <span class="class-name">RobotWorker</span>();
+robot.Work();      <span class="comment">// ✅ Çalışır</span>
+robot.Eat();       <span class="comment">// ❌ EXCEPTION! NotSupportedException</span>
+
+<span class="comment">// ❌ SORUNLAR:</span>
+<span class="comment">// 1. ISP İhlali - Client'lar kullanmadıkları metodlara bağımlı</span>
+<span class="comment">// 2. LSP İhlali - Robot, IWorker yerine kullanılamıyor (exception fırlatıyor)</span>
+<span class="comment">// 3. Runtime Error - Compile-time'da değil, runtime'da hata</span>
+<span class="comment">// 4. Fragile Code - Yeni metot eklendiğinde tüm implementasyonlar etkilenir</span>
+<span class="comment">// 5. Semantic Confusion - "Worker" kavramı çok geniş, belirsiz</span>
+</pre>
+                </div>
+
+                <div class="info-box">
+                    <h4>🔍 Anti-Pattern'lerin Ortak Sorunları:</h4>
+                    <p><strong>❌ DIP İhlali:</strong> Concrete class'lara bağımlılık, abstraction yok</p>
+                    <p><strong>❌ ISP İhlali:</strong> Şişirilmiş interface'ler, kullanılmayan metodlar</p>
+                    <p><strong>❌ OCP İhlali:</strong> Değişiklik için mevcut kodu değiştirmek gerekiyor</p>
+                    <p><strong>❌ LSP İhlali:</strong> Exception fırlatan implementasyonlar</p>
+                    <p><strong>❌ Tight Coupling:</strong> Sınıflar birbirine sıkı bağımlı</p>
+                    <p><strong>❌ Test Edilemez:</strong> Mock nesneler oluşturulamıyor</p>
+                    <p><strong>❌ Esnek Değil:</strong> Implementasyon değiştirmek neredeyse imkansız</p>
+                </div>
+            </div>
+
+            <!-- İyi Tasarım - SOLID Uyumlu -->
+            <div class="section">
+                <h2>✅ Clean Design: DIP + ISP ile Abstraction</h2>
+                
+                <div class="info-box">
+                    <h4>💡 Best Practice: Interface Segregation + Dependency Inversion</h4>
+                    <p>
+                        Küçük, spesifik interface'ler ile loose coupling sağlanır. Dependency Injection ile 
+                        bağımlılıklar tersine çevrilir. Test edilebilir, esnek, SOLID uyumlu tasarım.
+                    </p>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ✅ SOLID Uyumlu: Repository Pattern ile DIP
+                        <span class="code-badge">Clean Architecture</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ DOĞRU TASARIM - Abstraction ile loose coupling</span>
+
+<span class="comment">// ✅ Domain Entity - Business object</span>
+<span class="keyword">public class</span> <span class="class-name">Customer</span>
+{
+    <span class="keyword">public int</span> Id { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public string</span> Name { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public string</span> Email { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public DateTime</span> CreatedDate { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+}
+
+<span class="comment">// ✅ ABSTRACTION - Repository interface (Contract)</span>
+<span class="comment">// DIP: High-level ve low-level bu abstraction'a bağımlı</span>
+<span class="keyword">public interface</span> <span class="class-name">ICustomerRepository</span>
+{
+    <span class="keyword">void</span> Save(<span class="class-name">Customer</span> customer);
+    <span class="class-name">Customer</span> GetById(<span class="keyword">int</span> id);
+    <span class="class-name">IEnumerable</span>&lt;<span class="class-name">Customer</span>&gt; GetAll();
+    <span class="keyword">void</span> Delete(<span class="keyword">int</span> id);
+    <span class="keyword">bool</span> Exists(<span class="keyword">int</span> id);
+}
+
+<span class="comment">// ✅ Concrete Implementation 1 - SQL Server</span>
+<span class="keyword">public class</span> <span class="class-name">SqlServerCustomerRepository</span> : <span class="class-name">ICustomerRepository</span>
+{
+    <span class="keyword">private readonly string</span> connectionString;
+    <span class="keyword">private readonly</span> <span class="class-name">ILogger</span> logger;
+    
+    <span class="comment">// ✅ Dependency Injection - Constructor</span>
+    <span class="keyword">public</span> <span class="class-name">SqlServerCustomerRepository</span>(<span class="keyword">string</span> connString, <span class="class-name">ILogger</span> logger)
+    {
+        connectionString = connString ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(connString));
+        <span class="keyword">this</span>.logger = logger ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(logger));
+    }
+    
+    <span class="keyword">public void</span> Save(<span class="class-name">Customer</span> customer)
+    {
+        logger.Log(<span class="string">$"SQL Server'a kaydediliyor: {customer.Name}"</span>);
+        <span class="comment">// SQL Server implementation...</span>
+        Console.WriteLine(<span class="string">$"✅ SQL Server'a kaydedildi: {customer.Name}"</span>);
+    }
+    
+    <span class="keyword">public</span> <span class="class-name">Customer</span> GetById(<span class="keyword">int</span> id)
+    {
+        logger.Log(<span class="string">$"SQL Server'dan okunuyor: ID={id}"</span>);
+        <span class="comment">// SQL query...</span>
+        <span class="keyword">return new</span> <span class="class-name">Customer</span> { Id = id, Name = <span class="string">"Test User"</span>, Email = <span class="string">"test@test.com"</span> };
+    }
+    
+    <span class="keyword">public</span> <span class="class-name">IEnumerable</span>&lt;<span class="class-name">Customer</span>&gt; GetAll()
+    {
+        logger.Log(<span class="string">"Tüm müşteriler getiriliyor (SQL Server)"</span>);
+        <span class="keyword">return new</span> <span class="class-name">List</span>&lt;<span class="class-name">Customer</span>&gt;();
+    }
+    
+    <span class="keyword">public void</span> Delete(<span class="keyword">int</span> id)
+    {
+        logger.Log(<span class="string">$"SQL Server'dan siliniyor: ID={id}"</span>);
+    }
+    
+    <span class="keyword">public bool</span> Exists(<span class="keyword">int</span> id)
+    {
+        <span class="keyword">return true</span>;  <span class="comment">// Simülasyon</span>
+    }
+}
+
+<span class="comment">// ✅ Concrete Implementation 2 - MongoDB (Yeni eklendi - OCP!)</span>
+<span class="keyword">public class</span> <span class="class-name">MongoDbCustomerRepository</span> : <span class="class-name">ICustomerRepository</span>
+{
+    <span class="keyword">private readonly string</span> databaseName;
+    <span class="keyword">private readonly</span> <span class="class-name">ILogger</span> logger;
+    
+    <span class="keyword">public</span> <span class="class-name">MongoDbCustomerRepository</span>(<span class="keyword">string</span> dbName, <span class="class-name">ILogger</span> logger)
+    {
+        databaseName = dbName ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(dbName));
+        <span class="keyword">this</span>.logger = logger ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(logger));
+    }
+    
+    <span class="keyword">public void</span> Save(<span class="class-name">Customer</span> customer)
+    {
+        logger.Log(<span class="string">$"MongoDB'ye kaydediliyor: {customer.Name}"</span>);
+        <span class="comment">// MongoDB implementation...</span>
+        Console.WriteLine(<span class="string">$"✅ MongoDB'ye kaydedildi: {customer.Name}"</span>);
+    }
+    
+    <span class="keyword">public</span> <span class="class-name">Customer</span> GetById(<span class="keyword">int</span> id)
+    {
+        logger.Log(<span class="string">$"MongoDB'den okunuyor: ID={id}"</span>);
+        <span class="keyword">return new</span> <span class="class-name">Customer</span> { Id = id, Name = <span class="string">"Mongo User"</span>, Email = <span class="string">"mongo@test.com"</span> };
+    }
+    
+    <span class="keyword">public</span> <span class="class-name">IEnumerable</span>&lt;<span class="class-name">Customer</span>&gt; GetAll()
+    {
+        logger.Log(<span class="string">"Tüm müşteriler getiriliyor (MongoDB)"</span>);
+        <span class="keyword">return new</span> <span class="class-name">List</span>&lt;<span class="class-name">Customer</span>&gt;();
+    }
+    
+    <span class="keyword">public void</span> Delete(<span class="keyword">int</span> id)
+    {
+        logger.Log(<span class="string">$"MongoDB'den siliniyor: ID={id}"</span>);
+    }
+    
+    <span class="keyword">public bool</span> Exists(<span class="keyword">int</span> id)
+    {
+        <span class="keyword">return true</span>;
+    }
+}
+
+<span class="comment">// ✅ HIGH-LEVEL MODULE - Business Logic</span>
+<span class="comment">// DIP: Interface'e bağımlı, concrete class'a değil!</span>
+<span class="keyword">public class</span> <span class="class-name">CustomerService</span>
+{
+    <span class="keyword">private readonly</span> <span class="class-name">ICustomerRepository</span> repository;  <span class="comment">// ✅ ABSTRACTION'a bağımlı!</span>
+    <span class="keyword">private readonly</span> <span class="class-name">ILogger</span> logger;
+    
+    <span class="comment">// ✅ Dependency Injection - Constructor Injection</span>
+    <span class="keyword">public</span> <span class="class-name">CustomerService</span>(<span class="class-name">ICustomerRepository</span> repository, <span class="class-name">ILogger</span> logger)
+    {
+        <span class="comment">// ✅ Hangi implementation olduğunu bilmiyor - Loose coupling!</span>
+        <span class="keyword">this</span>.repository = repository ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(repository));
+        <span class="keyword">this</span>.logger = logger ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(logger));
+    }
+    
+    <span class="keyword">public void</span> CreateCustomer(<span class="keyword">string</span> name, <span class="keyword">string</span> email)
+    {
+        <span class="comment">// ✅ Business logic validation</span>
+        <span class="keyword">if</span>(<span class="keyword">string</span>.IsNullOrWhiteSpace(name))
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"İsim gerekli"</span>, <span class="keyword">nameof</span>(name));
+        
+        <span class="keyword">if</span>(<span class="keyword">string</span>.IsNullOrWhiteSpace(email))
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"Email gerekli"</span>, <span class="keyword">nameof</span>(email));
+        
+        <span class="keyword">var</span> customer = <span class="keyword">new</span> <span class="class-name">Customer</span>
+        {
+            Name = name,
+            Email = email,
+            CreatedDate = DateTime.Now
+        };
+        
+        logger.Log(<span class="string">$"Yeni müşteri oluşturuluyor: {name}"</span>);
+        
+        <span class="comment">// ✅ Polymorphic call - Runtime'da hangi repository olduğu belirlenir!</span>
+        repository.Save(customer);
+        
+        logger.Log(<span class="string">"Müşteri başarıyla oluşturuldu"</span>);
+    }
+    
+    <span class="keyword">public</span> <span class="class-name">Customer</span> GetCustomer(<span class="keyword">int</span> id)
+    {
+        logger.Log(<span class="string">$"Müşteri getiriliyor: ID={id}"</span>);
+        
+        <span class="keyword">if</span>(!repository.Exists(id))
+            <span class="keyword">throw new</span> <span class="class-name">InvalidOperationException</span>(<span class="string">$"Müşteri bulunamadı: {id}"</span>);
+        
+        <span class="keyword">return</span> repository.GetById(id);
+    }
+}
+
+<span class="comment">// ✅ Logger interface - Dependency Inversion</span>
+<span class="keyword">public interface</span> <span class="class-name">ILogger</span>
+{
+    <span class="keyword">void</span> Log(<span class="keyword">string</span> message);
+}
+
+<span class="keyword">public class</span> <span class="class-name">ConsoleLogger</span> : <span class="class-name">ILogger</span>
+{
+    <span class="keyword">public void</span> Log(<span class="keyword">string</span> message)
+    {
+        Console.WriteLine(<span class="string">$"[LOG] {DateTime.Now:HH:mm:ss} - {message}"</span>);
+    }
+}
+</pre>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        💼 Kullanım - Dependency Injection ile Esneklik
+                        <span class="code-badge">SOLID Magic</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ Dependency'leri oluştur</span>
+<span class="class-name">ILogger</span> logger = <span class="keyword">new</span> <span class="class-name">ConsoleLogger</span>();
+
+<span class="comment">// ✅ Senaryo 1 - SQL Server kullan</span>
+<span class="class-name">ICustomerRepository</span> sqlRepo = <span class="keyword">new</span> <span class="class-name">SqlServerCustomerRepository</span>(
+    <span class="string">"Server=.;Database=MyDb;..."</span>,
+    logger
+);
+
+<span class="keyword">var</span> serviceWithSql = <span class="keyword">new</span> <span class="class-name">CustomerService</span>(sqlRepo, logger);
+serviceWithSql.CreateCustomer(<span class="string">"Ahmet"</span>, <span class="string">"ahmet@test.com"</span>);
+<span class="comment">// Çıktı: SQL Server'a kaydedildi: Ahmet</span>
+
+Console.WriteLine(<span class="string">"\n--- Database değiştiriliyor... ---\n"</span>);
+
+<span class="comment">// ✅ Senaryo 2 - MongoDB'ye geç (CustomerService DEĞİŞMEDİ!)</span>
+<span class="class-name">ICustomerRepository</span> mongoRepo = <span class="keyword">new</span> <span class="class-name">MongoDbCustomerRepository</span>(
+    <span class="string">"MyMongoDb"</span>,
+    logger
+);
+
+<span class="keyword">var</span> serviceWithMongo = <span class="keyword">new</span> <span class="class-name">CustomerService</span>(mongoRepo, logger);
+serviceWithMongo.CreateCustomer(<span class="string">"Ayşe"</span>, <span class="string">"ayse@test.com"</span>);
+<span class="comment">// Çıktı: MongoDB'ye kaydedildi: Ayşe</span>
+
+<span class="comment">// ✅ AVANTAJLAR:</span>
+<span class="comment">// 1. DIP Uyumlu - CustomerService interface'e bağımlı</span>
+<span class="comment">// 2. OCP Uyumlu - Yeni repository eklemek için CustomerService değişmez</span>
+<span class="comment">// 3. LSP Uyumlu - Her repository ICustomerRepository yerine kullanılabilir</span>
+<span class="comment">// 4. Test Edilebilir - Mock repository kolayca oluşturulabilir</span>
+<span class="comment">// 5. Esnek - Runtime'da repository değiştirilebilir</span>
+<span class="comment">// 6. Loose Coupling - Sınıflar birbirinden bağımsız</span>
+
+<span class="comment">// ✅ UNIT TEST ÖRNEĞİ - Mock Repository</span>
+<span class="keyword">public class</span> <span class="class-name">MockCustomerRepository</span> : <span class="class-name">ICustomerRepository</span>
+{
+    <span class="keyword">public</span> <span class="class-name">List</span>&lt;<span class="class-name">Customer</span>&gt; SavedCustomers { <span class="keyword">get</span>; } = <span class="keyword">new</span> <span class="class-name">List</span>&lt;<span class="class-name">Customer</span>&gt;();
+    
+    <span class="keyword">public void</span> Save(<span class="class-name">Customer</span> customer)
+    {
+        SavedCustomers.Add(customer);  <span class="comment">// Test için kaydet</span>
+    }
+    
+    <span class="keyword">public</span> <span class="class-name">Customer</span> GetById(<span class="keyword">int</span> id) => <span class="keyword">null</span>;
+    <span class="keyword">public</span> <span class="class-name">IEnumerable</span>&lt;<span class="class-name">Customer</span>&gt; GetAll() => SavedCustomers;
+    <span class="keyword">public void</span> Delete(<span class="keyword">int</span> id) { }
+    <span class="keyword">public bool</span> Exists(<span class="keyword">int</span> id) => <span class="keyword">true</span>;
+}
+
+<span class="comment">// Test:</span>
+<span class="keyword">var</span> mockRepo = <span class="keyword">new</span> <span class="class-name">MockCustomerRepository</span>();
+<span class="keyword">var</span> testService = <span class="keyword">new</span> <span class="class-name">CustomerService</span>(mockRepo, logger);
+
+testService.CreateCustomer(<span class="string">"Test User"</span>, <span class="string">"test@test.com"</span>);
+
+<span class="comment">// Assert - Gerçek database'e gitmeden test!</span>
+<span class="keyword">if</span>(mockRepo.SavedCustomers.Count == <span class="number">1</span>)
+    Console.WriteLine(<span class="string">"✅ Test başarılı!"</span>);
+</pre>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ✅ Interface Segregation - Küçük, Spesifik Interface'ler
+                        <span class="code-badge">ISP Compliance</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ DOĞRU TASARIM - Interface Segregation Principle</span>
+
+<span class="comment">// ✅ ISP: Küçük, spesifik interface'ler</span>
+<span class="keyword">public interface</span> <span class="class-name">IWorkable</span>
+{
+    <span class="keyword">void</span> Work();
+}
+
+<span class="keyword">public interface</span> <span class="class-name">IEatable</span>
+{
+    <span class="keyword">void</span> Eat();
+}
+
+<span class="keyword">public interface</span> <span class="class-name">ISleepable</span>
+{
+    <span class="keyword">void</span> Sleep();
+}
+
+<span class="keyword">public interface</span> <span class="class-name">ISalaryCalculable</span>
+{
+    <span class="keyword">decimal</span> CalculateSalary();
+}
+
+<span class="comment">// ✅ İnsan çalışan - İhtiyacı olan interface'leri implement eder</span>
+<span class="keyword">public class</span> <span class="class-name">HumanWorker</span> : <span class="class-name">IWorkable</span>, <span class="class-name">IEatable</span>, <span class="class-name">ISleepable</span>, <span class="class-name">ISalaryCalculable</span>
+{
+    <span class="keyword">public void</span> Work()
+    {
+        Console.WriteLine(<span class="string">"İnsan çalışıyor"</span>);
+    }
+    
+    <span class="keyword">public void</span> Eat()
+    {
+        Console.WriteLine(<span class="string">"İnsan yemek yiyor"</span>);
+    }
+    
+    <span class="keyword">public void</span> Sleep()
+    {
+        Console.WriteLine(<span class="string">"İnsan uyuyor"</span>);
+    }
+    
+    <span class="keyword">public decimal</span> CalculateSalary()
+    {
+        <span class="keyword">return</span> <span class="number">5000m</span>;
+    }
+}
+
+<span class="comment">// ✅ Robot çalışan - SADECE çalışma ile ilgili interface'i implement eder!</span>
+<span class="comment">// ISP: Kullanmadığı interface'lere bağımlı değil!</span>
+<span class="keyword">public class</span> <span class="class-name">RobotWorker</span> : <span class="class-name">IWorkable</span>
+{
+    <span class="keyword">public void</span> Work()
+    {
+        Console.WriteLine(<span class="string">"Robot çalışıyor - 7/24 kesintisiz"</span>);
+    }
+    
+    <span class="comment">// ✅ Eat, Sleep, CalculateSalary YOK - Zorlanmıyor!</span>
+    <span class="comment">// ✅ Exception fırlatmaya gerek yok - LSP uyumlu!</span>
+}
+
+<span class="comment">// ✅ KULLANIM - Type-safe, exception yok</span>
+<span class="class-name">IWorkable</span> human = <span class="keyword">new</span> <span class="class-name">HumanWorker</span>();
+<span class="class-name">IWorkable</span> robot = <span class="keyword">new</span> <span class="class-name">RobotWorker</span>();
+
+<span class="comment">// ✅ Polymorphism - Her ikisi de çalışabilir</span>
+human.Work();
+robot.Work();
+
+<span class="comment">// ✅ ISP - Robot IEatable implement etmediği için derleme hatası!</span>
+<span class="comment">// robot.Eat();  // ❌ COMPILE ERROR - Bu metod yok!</span>
+
+<span class="comment">// ✅ Sadece insan yemek yiyebilir</span>
+<span class="keyword">if</span>(human <span class="keyword">is</span> <span class="class-name">IEatable</span> eatable)
+{
+    eatable.Eat();  <span class="comment">// ✅ Runtime'da kontrol, güvenli</span>
+}
+
+<span class="comment">// ✅ AVANTAJLAR:</span>
+<span class="comment">// 1. ISP Uyumlu - Her class sadece ihtiyacı olan interface'leri implement eder</span>
+<span class="comment">// 2. LSP Uyumlu - Exception fırlatılmıyor, contract korunuyor</span>
+<span class="comment">// 3. Compile-Time Safety - Hatalı kullanım derleme aşamasında yakalanır</span>
+<span class="comment">// 4. Flexible - Yeni interface eklemek kolay (IChargeable robot için)</span>
+<span class="comment">// 5. Single Responsibility - Her interface tek bir sorumluluğu temsil eder</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Abstract Class vs Interface -->
+            <div class="section">
+                <h2>🔀 Abstract Class vs Interface - Ne Zaman Hangisi?</h2>
+                
+                <div class="comparison-grid">
+                    <div class="comparison-card good">
+                        <h4>✅ Abstract Class Kullan</h4>
+                        <p>• IS-A ilişkisi var</p>
+                        <p>• Ortak davranış paylaşılacak</p>
+                        <p>• Protected member'lar gerekli</p>
+                        <p>• Partial implementation olacak</p>
+                        <p>• Template Method pattern</p>
+                        <p>• Tek kalıtım yeterli</p>
+                    </div>
+
+                    <div class="comparison-card good">
+                        <h4>✅ Interface Kullan</h4>
+                        <p>• Contract tanımlanacak</p>
+                        <p>• Çoklu implementasyon gerekli</p>
+                        <p>• Loose coupling öncelikli</p>
+                        <p>• Dependency Injection</p>
+                        <p>• Unit testing için mock</p>
+                        <p>• Plugin architecture</p>
+                    </div>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        🔀 Abstract Class vs Interface Karşılaştırması
+                        <span class="code-badge">Detailed Comparison</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ ABSTRACT CLASS - Ortak davranış + Template Method</span>
+<span class="keyword">public abstract class</span> <span class="class-name">DocumentProcessor</span>
+{
+    <span class="comment">// ✅ Ortak field - Protected</span>
+    <span class="keyword">protected string</span> filePath;
+    
+    <span class="comment">// ✅ Constructor - Abstract class'ta olabilir</span>
+    <span class="keyword">protected</span> <span class="class-name">DocumentProcessor</span>(<span class="keyword">string</span> path)
+    {
+        filePath = path;
+    }
+    
+    <span class="comment">// ✅ Template Method - Final (değiştirilemez)</span>
+    <span class="keyword">public void</span> Process()
+    {
+        <span class="comment">// Sabit algoritma</span>
+        Open();
+        Parse();
+        Validate();
+        Save();
+        Close();
+    }
+    
+    <span class="comment">// ✅ Concrete method - Ortak implementasyon</span>
+    <span class="keyword">protected void</span> Open()
+    {
+        Console.WriteLine(<span class="string">$"Dosya açılıyor: {filePath}"</span>);
+    }
+    
+    <span class="comment">// ✅ Abstract method - Alt sınıflar ZORUNLU implement eder</span>
+    <span class="keyword">protected abstract void</span> Parse();
+    <span class="keyword">protected abstract void</span> Validate();
+    
+    <span class="comment">// ✅ Virtual method - Override OPSİYONEL</span>
+    <span class="keyword">protected virtual void</span> Save()
+    {
+        Console.WriteLine(<span class="string">"Varsayılan kaydetme..."</span>);
+    }
+    
+    <span class="keyword">protected void</span> Close()
+    {
+        Console.WriteLine(<span class="string">"Dosya kapatıldı"</span>);
+    }
+}
+
+<span class="keyword">public class</span> <span class="class-name">XmlDocumentProcessor</span> : <span class="class-name">DocumentProcessor</span>
+{
+    <span class="keyword">public</span> <span class="class-name">XmlDocumentProcessor</span>(<span class="keyword">string</span> path) : <span class="keyword">base</span>(path) { }
+    
+    <span class="keyword">protected override void</span> Parse()
+    {
+        Console.WriteLine(<span class="string">"XML parsing..."</span>);
+    }
+    
+    <span class="keyword">protected override void</span> Validate()
+    {
+        Console.WriteLine(<span class="string">"XML schema validation..."</span>);
+    }
+}
+
+<span class="comment">// ✅ INTERFACE - Sadece contract</span>
+<span class="keyword">public interface</span> <span class="class-name">IMessageSender</span>
+{
+    <span class="comment">// ✅ Sadece metodlar - Implementasyon yok!</span>
+    <span class="keyword">void</span> Send(<span class="keyword">string</span> message);
+    <span class="keyword">bool</span> ValidateRecipient(<span class="keyword">string</span> recipient);
+    
+    <span class="comment">// ✅ C# 8.0+ Default implementation (opsiyonel)</span>
+    <span class="keyword">void</span> Log(<span class="keyword">string</span> message)
+    {
+        Console.WriteLine(<span class="string">$"[LOG] {message}"</span>);
+    }
+}
+
+<span class="comment">// ✅ Birden fazla interface implement edilebilir!</span>
+<span class="keyword">public class</span> <span class="class-name">EmailSender</span> : <span class="class-name">IMessageSender</span>, <span class="class-name">IDisposable</span>
+{
+    <span class="keyword">public void</span> Send(<span class="keyword">string</span> message)
+    {
+        Console.WriteLine(<span class="string">$"Email gönderiliyor: {message}"</span>);
+    }
+    
+    <span class="keyword">public bool</span> ValidateRecipient(<span class="keyword">string</span> recipient)
+    {
+        <span class="keyword">return</span> recipient.Contains(<span class="string">"@"</span>);
+    }
+    
+    <span class="keyword">public void</span> Dispose()
+    {
+        Console.WriteLine(<span class="string">"Email bağlantısı kapatıldı"</span>);
+    }
+}
+
+<span class="comment">// ✅ KULLANIM</span>
+<span class="keyword">var</span> xmlProc = <span class="keyword">new</span> <span class="class-name">XmlDocumentProcessor</span>(<span class="string">"data.xml"</span>);
+xmlProc.Process();  <span class="comment">// Template Method çalışır</span>
+
+<span class="class-name">IMessageSender</span> sender = <span class="keyword">new</span> <span class="class-name">EmailSender</span>();
+sender.Send(<span class="string">"Hello!"</span>);
+</pre>
+                </div>
+            </div>
+
+            <!-- Faydalar -->
+            <div class="section">
+                <h2>🎁 Abstraction + SOLID + Clean Code Faydaları</h2>
+                
+                <div class="benefits-list">
+                    <ul>
+                        <li>
+                            <strong>🔌 Loose Coupling:</strong> Interface ve abstract class kullanımı ile sınıflar 
+                            arasındaki bağımlılık minimize edilir. Bağımsız geliştirme ve test mümkün olur.
+                        </li>
+                        <li>
+                            <strong>🔄 Dependency Inversion:</strong> High-level modüller low-level detaylara değil, 
+                            abstraction'lara bağımlıdır. Bağımlılıklar tersine çevrilir, esneklik artar.
+                        </li>
+                        <li>
+                            <strong>📦 Interface Segregation:</strong> Küçük, spesifik interface'ler ile client'lar 
+                            kullanmadıkları metodlara bağımlı olmazlar. Fat interface anti-pattern'i önlenir.
+                        </li>
+                        <li>
+                            <strong>🧪 Test Edilebilirlik:</strong> Interface'ler sayesinde mock nesneler kolayca 
+                            oluşturulur. Unit test yazmak kolaşır, gerçek bağımlılıklardan izole test yapılır.
+                        </li>
+                        <li>
+                            <strong>🔀 Plugin Architecture:</strong> Interface-based design ile plugin sistemleri 
+                            oluşturulabilir. Runtime'da farklı implementasyonlar yüklenebilir.
+                        </li>
+                        <li>
+                            <strong>📖 Open/Closed:</strong> Abstraction sayesinde yeni implementasyonlar eklenebilir, 
+                            mevcut kod değişmez. Extension point'ler tanımlanır.
+                        </li>
+                        <li>
+                            <strong>🎯 Complexity Hiding:</strong> Karmaşık detaylar gizlenir, sadece basit arayüz 
+                            gösterilir. Kullanıcılar implementasyon detaylarını bilmek zorunda değil.
+                        </li>
+                        <li>
+                            <strong>🛡️ Information Hiding:</strong> İç implementasyon detayları encapsulate edilir. 
+                            "Need to know" prensibi uygulanır, gereksiz bilgi kirliliği önlenir.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Özet -->
+            <div class="section">
+                <h2>📝 Kapsamlı Özet</h2>
+                
+                <div class="definition-box">
+                    <h3>🎯 Abstraction + SOLID + Clean Code = Temiz Mimari</h3>
+                    <p>
+                        <strong>Abstraction (Soyutlama)</strong>, OOP'nin en derin ve en güçlü prensibidir. 
+                        Karmaşıklığı yönetir, bağımlılıkları azaltır ve sistemin esnekliğini artırır. SOLID 
+                        prensiplerinin temelidir, özellikle Dependency Inversion ve Interface Segregation.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Altın Kurallar:</strong>
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Depend on Abstractions:</strong> Concrete'lere değil, interface/abstract class'lara bağlan
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Interface Segregation:</strong> Küçük, spesifik interface'ler tercih et
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Stable Abstractions:</strong> Interface'ler nadiren değişir, implementation sık değişir
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Program to Interface:</strong> Concrete class yerine interface'e kod yaz
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Separation of Concerns:</strong> "What" ile "How"yu ayır
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Information Hiding:</strong> Sadece gerekli olanı göster, detayları gizle
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Abstract Class vs Interface:</strong> Ortak davranış varsa abstract, sadece contract için interface
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Dependency Injection:</strong> Bağımlılıkları constructor'dan enjekte et
+                    </p>
+                </div>
+
+                <div class="clean-code-box">
+                    <h4>💎 Robert C. Martin - Clean Architecture</h4>
+                    <p>
+                        <strong>"Good architecture makes the system easy to understand, easy to develop, easy to 
+                        maintain, and easy to deploy. The ultimate goal is to minimize the lifetime cost of the 
+                        system and to maximize programmer productivity."</strong>
+                    </p>
+                    <p style="margin-top: 10px;">
+                        Abstraction bu mimarinin temelidir. Dependency Inversion ile bağımlılıklar içeriden 
+                        dışarıya doğru akar. Business logic hiçbir framework'e, database'e veya UI'a bağımlı olmaz.
+                    </p>
+                </div>
+
+                <div class="clean-code-box">
+                    <h4>📘 Gang of Four - Design Patterns Principle</h4>
+                    <p>
+                        <strong>"Program to an interface, not an implementation."</strong> - Bu, tüm design 
+                        pattern'lerin temel prensibidir. Abstraction bu prensibin uygulanmasıdır.
+                    </p>
+                    <p style="margin-top: 10px;">
+                        Hemen hemen tüm GoF pattern'leri (23 tanesi) abstraction'a dayanır: Factory, Strategy, 
+                        Observer, Decorator, Adapter, Bridge, Template Method, vb.
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <h4>🎓 4 OOP Prensibi Özet</h4>
+                    <p><strong>1. Encapsulation:</strong> Veriyi gizle, davranışı göster. Private field + Public property.</p>
+                    <p><strong>2. Inheritance:</strong> Kod yeniden kullanımı. IS-A ilişkisi. Base → Derived.</p>
+                    <p><strong>3. Polymorphism:</strong> Aynı arayüz, farklı davranışlar. Runtime flexibility.</p>
+                    <p><strong>4. Abstraction:</strong> Detayları gizle, sadece önemli olanı göster. Interface + Abstract class.</p>
+                    <p style="margin-top: 15px; font-weight: bold; color: #e84393;">
+                        Bu 4 prensip birlikte SOLID uyumlu, temiz, bakımı kolay, test edilebilir ve esnek sistemler oluşturur!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigasyon -->
+            <div class="nav-buttons">
+                <a href="polymorphism.html" class="nav-button prev">Polymorphism</a>
+                <a href="index.html" class="nav-button next">Ana Sayfa</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 C# OOP Eğitim Materyali - Abstraction (SOLID & Clean Code Edition)</p>
+            <p>Hazırlayan: OOP Eğitim Ekibi | DIP & ISP Master Class</p>
+            <p style="margin-top: 10px; opacity: 0.8;">🎉 Tüm OOP Prensipleri Tamamlandı! 🎉</p>
+        </footer>
+    </div>
+
+    <a href="#" class="scroll-top" title="Yukarı Çık">↑</a>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Scroll to top button
+        const scrollTop = document.querySelector('.scroll-top');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTop.style.display = 'flex';
+            } else {
+                scrollTop.style.display = 'none';
+            }
+        });
+
+        scrollTop.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

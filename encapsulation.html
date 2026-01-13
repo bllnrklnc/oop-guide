@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encapsulation (Kapsülleme) - C# OOP | SOLID & Clean Code</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        header .icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        .breadcrumb {
+            background: #f8f9fa;
+            padding: 15px 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #666;
+            margin: 0 10px;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section h2 {
+            color: #ff6b6b;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            border-bottom: 4px solid #ff6b6b;
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        .section h3 {
+            color: #ee5a6f;
+            font-size: 1.6em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .section p {
+            line-height: 1.9;
+            color: #333;
+            font-size: 1.15em;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .solid-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin: 5px 5px 5px 0;
+        }
+
+        .principle-box {
+            background: linear-gradient(135deg, #e7f5ff 0%, #d0ebff 100%);
+            border-left: 5px solid #339af0;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .principle-box h3 {
+            color: #1864ab;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .principle-box .principle-letter {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #339af0;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 10px;
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-left: 5px solid #ff6b6b;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .definition-box h3 {
+            color: #c92a2a;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            border-left: 5px solid #51cf66;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .info-box h4 {
+            color: #2b8a3e;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fff3bf 0%, #ffe69c 100%);
+            border-left: 5px solid #fab005;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .warning-box h4 {
+            color: #e67700;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .clean-code-box {
+            background: linear-gradient(135deg, #d0bfff 0%, #b197fc 100%);
+            border-left: 5px solid #7950f2;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .clean-code-box h4 {
+            color: #5f3dc4;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .code-example {
+            background: #2d2d2d;
+            border-left: 4px solid #ff6b6b;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow-x: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .code-title {
+            background: #ff6b6b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px 5px 0 0;
+            font-weight: bold;
+            margin: -25px -25px 20px -25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+        }
+
+        .code-example pre {
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #f8f8f2;
+            line-height: 1.6;
+            font-size: 0.95em;
+            margin: 0;
+        }
+
+        .keyword {
+            color: #569cd6;
+            font-weight: bold;
+        }
+
+        .class-name {
+            color: #4ec9b0;
+            font-weight: bold;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .comparison-card {
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .comparison-card.bad {
+            background: linear-gradient(135deg, #ff8787 0%, #ffb3b3 100%);
+            border: 3px solid #ff6b6b;
+        }
+
+        .comparison-card.good {
+            background: linear-gradient(135deg, #8ce99a 0%, #b3f5bc 100%);
+            border: 3px solid #51cf66;
+        }
+
+        .comparison-card h4 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .comparison-card.bad h4 {
+            color: #c92a2a;
+        }
+
+        .comparison-card.good h4 {
+            color: #2b8a3e;
+        }
+
+        .solid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .solid-card {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .solid-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .solid-card h4 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .solid-card .letter-badge {
+            display: inline-flex;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.4em;
+            margin-right: 12px;
+        }
+
+        .benefits-list {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .benefits-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b6b;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .benefits-list li:hover {
+            transform: translateX(10px);
+        }
+
+        .benefits-list li strong {
+            color: #ff6b6b;
+            font-size: 1.1em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-button.prev::before {
+            content: "← ";
+        }
+
+        .nav-button.next::after {
+            content: " →";
+        }
+
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="icon">📦</div>
+            <h1>Encapsulation</h1>
+            <p>Kapsülleme - SOLID Prensipleri ve Clean Code ile</p>
+            <div style="margin-top: 20px;">
+                <span class="solid-badge">SOLID</span>
+                <span class="solid-badge">Clean Code</span>
+                <span class="solid-badge">Best Practices</span>
+            </div>
+        </header>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Ana Sayfa</a>
+            <span>›</span>
+            <strong>Encapsulation (SOLID & Clean Code)</strong>
+        </div>
+
+        <div class="content">
+            <!-- Tanım -->
+            <div class="section">
+                <h2>📖 Encapsulation Nedir?</h2>
+                <p>
+                    Encapsulation (Kapsülleme), nesneye dayalı programlamanın en temel prensibidir ve 
+                    <strong>SOLID prensiplerinin temelini oluşturur</strong>. Bir sınıfın içindeki verileri 
+                    (field'lar) ve bu veriler üzerinde işlem yapan metodları bir arada tutarak, dış dünyadan 
+                    gizleme ve kontrollü erişim sağlama işlemidir.
+                </p>
+                <p>
+                    Clean Code prensiplerine göre, <strong>"Verilerinizi private yapın, davranışlarınızı 
+                    public yapın"</strong>. Bu yaklaşım, kodun bakımını kolaylaştırır, hataları azaltır ve 
+                    yazılımın esnekliğini artırır.
+                </p>
+
+                <div class="definition-box">
+                    <h3>🎯 Encapsulation'ın Temel İlkeleri</h3>
+                    <p>
+                        <strong>1. Information Hiding (Bilgi Gizleme):</strong> Sınıfın iç implementasyon 
+                        detayları dışarıdan gizlenir. Sadece gerekli olan bilgiler paylaşılır.
+                    </p>
+                    <p style="margin-top: 12px;">
+                        <strong>2. Data Protection (Veri Koruma):</strong> Verilere direkt erişim engellenir. 
+                        Sadece kontrollü metodlar ve property'ler üzerinden erişim sağlanır.
+                    </p>
+                    <p style="margin-top: 12px;">
+                        <strong>3. Interface Stability (Arayüz Kararlılığı):</strong> Public interface (dış arayüz) 
+                        sabit kalırken, iç implementasyon değiştirilebilir.
+                    </p>
+                    <p style="margin-top: 12px;">
+                        <strong>4. Validation & Business Rules (Doğrulama & İş Kuralları):</strong> Veri değişimleri 
+                        sırasında iş kuralları ve validasyon kontrolleri uygulanır.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SOLID İlişkisi -->
+            <div class="section">
+                <h2>🏛️ Encapsulation ve SOLID Prensipleri</h2>
+                
+                <p>
+                    Encapsulation, SOLID prensiplerinin hemen hemen tamamıyla doğrudan ilişkilidir. 
+                    İyi uygulanmış bir encapsulation, SOLID prensiplerine uygun kod yazmayı kolaylaştırır.
+                </p>
+
+                <div class="solid-grid">
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">S</span>
+                            Single Responsibility
+                        </h4>
+                        <p>
+                            Her sınıf tek bir sorumluluğa sahip olmalıdır. Encapsulation, sınıfın kendi 
+                            verilerini yönetmesini sağlayarak bu prensibi destekler.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">O</span>
+                            Open/Closed Principle
+                        </h4>
+                        <p>
+                            Sınıflar genişletmeye açık, değişikliğe kapalı olmalıdır. Encapsulation ile 
+                            iç implementasyon değişirken dış arayüz sabit kalır.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">L</span>
+                            Liskov Substitution
+                        </h4>
+                        <p>
+                            Alt sınıflar üst sınıfların yerine kullanılabilmelidir. Encapsulation ile 
+                            tutarlı davranış garantilenir.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">I</span>
+                            Interface Segregation
+                        </h4>
+                        <p>
+                            İstemciler kullanmadıkları interface'lere bağımlı olmamalıdır. Encapsulation 
+                            ile minimal ve net interface'ler oluşturulur.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">D</span>
+                            Dependency Inversion
+                        </h4>
+                        <p>
+                            Yüksek seviye modüller düşük seviye modüllere bağımlı olmamalıdır. Encapsulation 
+                            ile soyutlamalara bağımlılık oluşturulur.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="principle-box">
+                    <h3>
+                        <span class="principle-letter">S</span>
+                        Single Responsibility Principle (SRP) ve Encapsulation
+                    </h3>
+                    <p>
+                        <strong>SRP:</strong> "Bir sınıfın değişmek için sadece bir nedeni olmalıdır." 
+                        Encapsulation bu prensibi destekler çünkü her sınıf kendi verilerini yönetir ve 
+                        dış müdahalelere kapalıdır.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Örnek:</strong> BankaHesabi sınıfı sadece hesap işlemlerinden sorumludur. 
+                        Email gönderme, log tutma gibi işlemler farklı sınıflara ait olmalıdır.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kötü Örnek - SOLID İhlali -->
+            <div class="section">
+                <h2>🚫 Kötü Tasarım - SOLID ve Clean Code İhlalleri</h2>
+                
+                <div class="warning-box">
+                    <h4>⚠️ Anti-Pattern: God Object & Anemic Domain Model</h4>
+                    <p>
+                        Aşağıdaki örnek birçok SOLID prensibini ve Clean Code kuralını ihlal ediyor. 
+                        Bu tür kodlar bakımı zor, test edilemez ve hatalara açıktır.
+                    </p>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ❌ Anti-Pattern: Kötü Encapsulation
+                        <span class="code-badge">SOLID İhlali</span>
+                    </div>
+                    <pre>
+<span class="comment">// ❌ KÖTÜ TASARIM - Birden fazla SOLID prensibi ihlal ediliyor!</span>
+
+<span class="comment">// Problem 1: Anemic Domain Model - Sadece veri taşıyıcı, davranışsız sınıf</span>
+<span class="keyword">public class</span> <span class="class-name">BankaHesabi</span>
+{
+    <span class="comment">// ❌ Public field'lar - Encapsulation ihlali!</span>
+    <span class="keyword">public string</span> hesapNo;
+    <span class="keyword">public string</span> hesapSahibi;
+    <span class="keyword">public decimal</span> bakiye;
+    <span class="keyword">public string</span> email;
+    <span class="keyword">public string</span> telefon;
+    
+    <span class="comment">// Sadece veri, hiç davranış yok - Anemic Model!</span>
+}
+
+<span class="comment">// Problem 2: God Class - Her şeyi yapan, çok fazla sorumluluğu olan sınıf</span>
+<span class="comment">// SRP (Single Responsibility) İhlali!</span>
+<span class="keyword">public class</span> <span class="class-name">HesapIslemleri</span>
+{
+    <span class="comment">// ❌ Tüm iş mantığı bu sınıfta - SRP ihlali!</span>
+    
+    <span class="keyword">public void</span> ParaYatir(<span class="class-name">BankaHesabi</span> hesap, <span class="keyword">decimal</span> miktar)
+    {
+        <span class="comment">// ❌ Validasyon yok - İş kuralları eksik!</span>
+        hesap.bakiye += miktar;
+        
+        <span class="comment">// ❌ SRP İhlali - Hesap işlemi + Email gönderme farklı sorumluluklar!</span>
+        EmailGonder(hesap.email, <span class="string">"Para yatırıldı"</span>);
+        
+        <span class="comment">// ❌ SRP İhlali - Hesap işlemi + Log tutma farklı sorumluluklar!</span>
+        LogTut(<span class="string">$"Hesap: {hesap.hesapNo}, İşlem: Para yatırma"</span>);
+        
+        <span class="comment">// ❌ SRP İhlali - Hesap işlemi + SMS gönderme farklı sorumluluklar!</span>
+        SmsGonder(hesap.telefon, <span class="string">"Hesabınıza para yatırıldı"</span>);
+    }
+    
+    <span class="keyword">public void</span> ParaCek(<span class="class-name">BankaHesabi</span> hesap, <span class="keyword">decimal</span> miktar)
+    {
+        <span class="comment">// ❌ İş kuralları sınıf dışında - Domain Logic dışarıda!</span>
+        <span class="keyword">if</span>(miktar > hesap.bakiye)
+        {
+            <span class="comment">// ❌ Magic string - Clean Code ihlali!</span>
+            Console.WriteLine(<span class="string">"Yetersiz bakiye"</span>);
+            <span class="keyword">return</span>;
+        }
+        
+        <span class="comment">// ❌ Direkt field erişimi - Encapsulation yok!</span>
+        hesap.bakiye -= miktar;
+        
+        <span class="comment">// ❌ Yine çok fazla sorumluluk!</span>
+        EmailGonder(hesap.email, <span class="string">"Para çekildi"</span>);
+        LogTut(<span class="string">$"Hesap: {hesap.hesapNo}, İşlem: Para çekme"</span>);
+        SmsGonder(hesap.telefon, <span class="string">"Hesabınızdan para çekildi"</span>);
+    }
+    
+    <span class="comment">// ❌ Yardımcı metodlar bu sınıfta - SRP ihlali!</span>
+    <span class="keyword">private void</span> EmailGonder(<span class="keyword">string</span> email, <span class="keyword">string</span> mesaj) { }
+    <span class="keyword">private void</span> LogTut(<span class="keyword">string</span> log) { }
+    <span class="keyword">private void</span> SmsGonder(<span class="keyword">string</span> telefon, <span class="keyword">string</span> mesaj) { }
+}
+
+<span class="comment">// ❌ KULLANIM - Sorunlar:</span>
+<span class="class-name">BankaHesabi</span> hesap = <span class="keyword">new</span> <span class="class-name">BankaHesabi</span>();
+
+<span class="comment">// Problem 1: Validasyon yok!</span>
+hesap.bakiye = -<span class="number">1000</span>;  <span class="comment">// ❌ Negatif bakiye kabul edildi!</span>
+
+<span class="comment">// Problem 2: İş kuralları atlanabilir!</span>
+hesap.hesapNo = <span class="string">""</span>;    <span class="comment">// ❌ Boş hesap numarası!</span>
+
+<span class="comment">// Problem 3: Tutarsızlık riski!</span>
+hesap.bakiye = <span class="number">5000</span>;    <span class="comment">// ❌ İşlem kaydı yok, email gitmedi, log tutulmadı!</span>
+
+<span class="comment">// Problem 4: Test edilemez kod!</span>
+<span class="comment">// HesapIslemleri sınıfı email, sms, log servislerine sıkı bağımlı - Mock'lanamaz!</span>
+</pre>
+                </div>
+
+                <div class="info-box">
+                    <h4>🔍 Bu Kodun İhlal Ettiği Prensipler:</h4>
+                    <p><strong>❌ Single Responsibility (SRP):</strong> HesapIslemleri sınıfı çok fazla işten sorumlu</p>
+                    <p><strong>❌ Open/Closed:</strong> Yeni işlem türü eklemek için mevcut kodu değiştirmek gerekiyor</p>
+                    <p><strong>❌ Dependency Inversion:</strong> Concrete class'lara (EmailService, Logger) sıkı bağımlılık</p>
+                    <p><strong>❌ Encapsulation:</strong> Public field'lar, validasyon yok, iş kuralları dağınık</p>
+                    <p><strong>❌ Clean Code:</strong> Magic string'ler, uzun metodlar, karmaşık bağımlılıklar</p>
+                </div>
+            </div>
+
+            <!-- İyi Tasarım - SOLID Uyumlu -->
+            <div class="section">
+                <h2>✅ İyi Tasarım - SOLID ve Clean Code Uyumlu</h2>
+                
+                <div class="info-box">
+                    <h4>💡 Clean Architecture: Domain-Driven Design ile Encapsulation</h4>
+                    <p>
+                        Aşağıdaki tasarım SOLID prensiplerini, Clean Code kurallarını ve Domain-Driven Design 
+                        (DDD) yaklaşımını birlikte uygular. Her sınıfın tek bir sorumluluğu var ve davranışları 
+                        kendi içinde barındırıyor.
+                    </p>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ✅ Clean Design: SOLID Prensiplerine Uygun Encapsulation
+                        <span class="code-badge">Best Practice</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ SOLID: Interface Segregation (I) ve Dependency Inversion (D)</span>
+<span class="comment">// Abstraction'lara bağımlılık oluşturuyoruz</span>
+<span class="keyword">public interface</span> <span class="class-name">IBildirimServisi</span>
+{
+    <span class="keyword">void</span> BildirimGonder(<span class="keyword">string</span> alici, <span class="keyword">string</span> mesaj);
+}
+
+<span class="keyword">public interface</span> <span class="class-name">ILogServisi</span>
+{
+    <span class="keyword">void</span> LogYaz(<span class="keyword">string</span> mesaj);
+}
+
+<span class="comment">// ✅ SOLID: Single Responsibility (S)</span>
+<span class="comment">// EmailServisi sadece email göndermekten sorumlu</span>
+<span class="keyword">public class</span> <span class="class-name">EmailServisi</span> : <span class="class-name">IBildirimServisi</span>
+{
+    <span class="keyword">public void</span> BildirimGonder(<span class="keyword">string</span> email, <span class="keyword">string</span> mesaj)
+    {
+        <span class="comment">// Email gönderme logic'i burada</span>
+        Console.WriteLine(<span class="string">$"Email gönderildi: {email} - {mesaj}"</span>);
+    }
+}
+
+<span class="comment">// ✅ SOLID: Single Responsibility (S)</span>
+<span class="comment">// LogServisi sadece log tutmaktan sorumlu</span>
+<span class="keyword">public class</span> <span class="class-name">LogServisi</span> : <span class="class-name">ILogServisi</span>
+{
+    <span class="keyword">public void</span> LogYaz(<span class="keyword">string</span> mesaj)
+    {
+        Console.WriteLine(<span class="string">$"[LOG] {DateTime.Now}: {mesaj}"</span>);
+    }
+}
+
+<span class="comment">// ✅ CLEAN CODE: Value Object Pattern</span>
+<span class="comment">// HesapNo kendi validasyonunu barındıran immutable bir değer nesnesi</span>
+<span class="keyword">public class</span> <span class="class-name">HesapNumarasi</span>
+{
+    <span class="keyword">public string</span> Deger { <span class="keyword">get</span>; }
+    
+    <span class="comment">// Constructor'da validasyon - Geçersiz değer oluşturulamaz!</span>
+    <span class="keyword">public</span> <span class="class-name">HesapNumarasi</span>(<span class="keyword">string</span> hesapNo)
+    {
+        <span class="keyword">if</span>(<span class="keyword">string</span>.IsNullOrWhiteSpace(hesapNo))
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"Hesap numarası boş olamaz!"</span>);
+            
+        <span class="keyword">if</span>(hesapNo.Length != <span class="number">10</span>)
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"Hesap numarası 10 karakter olmalıdır!"</span>);
+        
+        Deger = hesapNo;
+    }
+    
+    <span class="keyword">public override string</span> ToString() => Deger;
+}
+
+<span class="comment">// ✅ CLEAN CODE: Value Object Pattern</span>
+<span class="comment">// Para kendi validasyonunu içerir</span>
+<span class="keyword">public class</span> <span class="class-name">Para</span>
+{
+    <span class="keyword">public decimal</span> Miktar { <span class="keyword">get</span>; }
+    
+    <span class="keyword">public</span> <span class="class-name">Para</span>(<span class="keyword">decimal</span> miktar)
+    {
+        <span class="keyword">if</span>(miktar < <span class="number">0</span>)
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"Para miktarı negatif olamaz!"</span>);
+        
+        Miktar = miktar;
+    }
+    
+    <span class="comment">// ✅ İmmutable - Toplama yeni nesne döner</span>
+    <span class="keyword">public</span> <span class="class-name">Para</span> Ekle(<span class="class-name">Para</span> diger)
+    {
+        <span class="keyword">return new</span> <span class="class-name">Para</span>(Miktar + diger.Miktar);
+    }
+    
+    <span class="comment">// ✅ İmmutable - Çıkarma yeni nesne döner</span>
+    <span class="keyword">public</span> <span class="class-name">Para</span> Cikar(<span class="class-name">Para</span> diger)
+    {
+        <span class="keyword">if</span>(Miktar < diger.Miktar)
+            <span class="keyword">throw new</span> <span class="class-name">InvalidOperationException</span>(<span class="string">"Yetersiz bakiye!"</span>);
+        
+        <span class="keyword">return new</span> <span class="class-name">Para</span>(Miktar - diger.Miktar);
+    }
+    
+    <span class="keyword">public static bool</span> <span class="keyword">operator</span> >(<span class="class-name">Para</span> p1, <span class="class-name">Para</span> p2) => p1.Miktar > p2.Miktar;
+    <span class="keyword">public static bool</span> <span class="keyword">operator</span> <(<span class="class-name">Para</span> p1, <span class="class-name">Para</span> p2) => p1.Miktar < p2.Miktar;
+    
+    <span class="keyword">public override string</span> ToString() => <span class="string">$"{Miktar:N2} TL"</span>;
+}
+
+<span class="comment">// ✅ SOLID: Single Responsibility (S) - Rich Domain Model</span>
+<span class="comment">// ✅ ENCAPSULATION: Tüm field'lar private, davranışlar public</span>
+<span class="comment">// ✅ CLEAN CODE: İsimler açıklayıcı, metodlar tek iş yapıyor</span>
+<span class="keyword">public class</span> <span class="class-name">BankaHesabi</span>
+{
+    <span class="comment">// ✅ Private field'lar - Dışarıdan erişilemez</span>
+    <span class="keyword">private</span> <span class="class-name">HesapNumarasi</span> hesapNumarasi;
+    <span class="keyword">private string</span> hesapSahibi;
+    <span class="keyword">private</span> <span class="class-name">Para</span> bakiye;
+    <span class="keyword">private readonly</span> <span class="class-name">IBildirimServisi</span> bildirimServisi;
+    <span class="keyword">private readonly</span> <span class="class-name">ILogServisi</span> logServisi;
+    
+    <span class="comment">// ✅ Read-only properties - Sadece okuma erişimi</span>
+    <span class="keyword">public</span> <span class="class-name">HesapNumarasi</span> HesapNo => hesapNumarasi;
+    <span class="keyword">public string</span> HesapSahibi => hesapSahibi;
+    <span class="keyword">public</span> <span class="class-name">Para</span> Bakiye => bakiye;
+    
+    <span class="comment">// ✅ SOLID: Dependency Injection (D) - Interface'lere bağımlılık</span>
+    <span class="comment">// ✅ CLEAN CODE: Constructor Injection - Bağımlılıklar açık</span>
+    <span class="keyword">public</span> <span class="class-name">BankaHesabi</span>(
+        <span class="class-name">HesapNumarasi</span> hesapNo, 
+        <span class="keyword">string</span> sahibi,
+        <span class="class-name">IBildirimServisi</span> bildirim,
+        <span class="class-name">ILogServisi</span> log)
+    {
+        hesapNumarasi = hesapNo ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(hesapNo));
+        hesapSahibi = sahibi ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(sahibi));
+        bakiye = <span class="keyword">new</span> <span class="class-name">Para</span>(<span class="number">0</span>);
+        bildirimServisi = bildirim ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(bildirim));
+        logServisi = log ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(log));
+    }
+    
+    <span class="comment">// ✅ CLEAN CODE: İyi isimlendirme, tek sorumluluk</span>
+    <span class="comment">// ✅ ENCAPSULATION: Kontrollü para yatırma, iş kuralları içeride</span>
+    <span class="keyword">public void</span> ParaYatir(<span class="class-name">Para</span> miktar)
+    {
+        <span class="comment">// Guard Clause - Erken return ile okunaklılık</span>
+        <span class="keyword">if</span>(miktar == <span class="keyword">null</span>)
+        {
+            LogHataVeGeri(<span class="string">"Para yatırma: Miktar null olamaz"</span>);
+            <span class="keyword">return</span>;
+        }
+        
+        <span class="comment">// İş kuralı: Hesap içinde</span>
+        bakiye = bakiye.Ekle(miktar);
+        
+        <span class="comment">// Side effect'leri ayır</span>
+        IslemSonrasiBildirimYap(<span class="string">$"{miktar} yatırıldı. Bakiye: {bakiye}"</span>);
+        IslemLogla(<span class="string">"Para Yatırma"</span>, miktar);
+    }
+    
+    <span class="comment">// ✅ CLEAN CODE: Açıklayıcı isim, Result Pattern kullanımı</span>
+    <span class="comment">// ✅ ENCAPSULATION: İş kuralları ve validasyon içeride</span>
+    <span class="keyword">public bool</span> ParaCek(<span class="class-name">Para</span> miktar)
+    {
+        <span class="comment">// Guard Clause</span>
+        <span class="keyword">if</span>(miktar == <span class="keyword">null</span>)
+        {
+            LogHataVeGeri(<span class="string">"Para çekme: Miktar null olamaz"</span>);
+            <span class="keyword">return false</span>;
+        }
+        
+        <span class="comment">// İş kuralı kontrolü</span>
+        <span class="keyword">if</span>(!BakiyeYeterliMi(miktar))
+        {
+            LogHataVeGeri(<span class="string">$"Yetersiz bakiye. İstenen: {miktar}, Mevcut: {bakiye}"</span>);
+            <span class="keyword">return false</span>;
+        }
+        
+        <span class="comment">// İşlem gerçekleştir</span>
+        bakiye = bakiye.Cikar(miktar);
+        
+        IslemSonrasiBildirimYap(<span class="string">$"{miktar} çekildi. Kalan: {bakiye}"</span>);
+        IslemLogla(<span class="string">"Para Çekme"</span>, miktar);
+        
+        <span class="keyword">return true</span>;
+    }
+    
+    <span class="comment">// ✅ CLEAN CODE: Private helper metodlar - İsimleri açıklayıcı</span>
+    <span class="comment">// ✅ SOLID: Single Responsibility - Her metot tek iş yapıyor</span>
+    <span class="keyword">private bool</span> BakiyeYeterliMi(<span class="class-name">Para</span> miktar)
+    {
+        <span class="keyword">return</span> bakiye > miktar || bakiye.Miktar == miktar.Miktar;
+    }
+    
+    <span class="keyword">private void</span> IslemSonrasiBildirimYap(<span class="keyword">string</span> mesaj)
+    {
+        <span class="comment">// Interface üzerinden çağrı - Test edilebilir, değiştirilebilir</span>
+        bildirimServisi.BildirimGonder(hesapSahibi, mesaj);
+    }
+    
+    <span class="keyword">private void</span> IslemLogla(<span class="keyword">string</span> islemTipi, <span class="class-name">Para</span> miktar)
+    {
+        <span class="keyword">var</span> logMesaji = <span class="string">$"Hesap: {hesapNumarasi}, İşlem: {islemTipi}, Miktar: {miktar}"</span>;
+        logServisi.LogYaz(logMesaji);
+    }
+    
+    <span class="keyword">private void</span> LogHataVeGeri(<span class="keyword">string</span> hata)
+    {
+        logServisi.LogYaz(<span class="string">$"HATA: {hata}"</span>);
+        Console.WriteLine(<span class="string">$"❌ {hata}"</span>);
+    }
+    
+    <span class="comment">// ✅ CLEAN CODE: Anlamlı metod ismi</span>
+    <span class="keyword">public void</span> HesapOzetiniGoster()
+    {
+        Console.WriteLine(<span class="string">$"\n=== HESAP ÖZETİ ==="</span>);
+        Console.WriteLine(<span class="string">$"Hesap No: {hesapNumarasi}"</span>);
+        Console.WriteLine(<span class="string">$"Hesap Sahibi: {hesapSahibi}"</span>);
+        Console.WriteLine(<span class="string">$"Bakiye: {bakiye}"</span>);
+        Console.WriteLine(<span class="string">$"==================\n"</span>);
+    }
+}
+</pre>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        💼 Kullanım - Dependency Injection ile Clean Kod
+                        <span class="code-badge">SOLID Uyumlu</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ Dependency Injection - Bağımlılıkları oluştur</span>
+<span class="class-name">IBildirimServisi</span> emailServisi = <span class="keyword">new</span> <span class="class-name">EmailServisi</span>();
+<span class="class-name">ILogServisi</span> logServisi = <span class="keyword">new</span> <span class="class-name">LogServisi</span>();
+
+<span class="comment">// ✅ Value Object'ler ile güvenli değer oluşturma</span>
+<span class="keyword">var</span> hesapNo = <span class="keyword">new</span> <span class="class-name">HesapNumarasi</span>(<span class="string">"1234567890"</span>);  <span class="comment">// Validasyon constructor'da</span>
+
+<span class="comment">// ✅ Bağımlılıkları inject et - Test edilebilir!</span>
+<span class="keyword">var</span> hesap = <span class="keyword">new</span> <span class="class-name">BankaHesabi</span>(
+    hesapNo,
+    <span class="string">"Ahmet Yılmaz"</span>,
+    emailServisi,
+    logServisi
+);
+
+<span class="comment">// ✅ Para Value Object ile type-safe işlemler</span>
+<span class="keyword">var</span> yatirilacak = <span class="keyword">new</span> <span class="class-name">Para</span>(<span class="number">1000</span>);
+hesap.ParaYatir(yatirilacak);
+
+<span class="keyword">var</span> cekilecek = <span class="keyword">new</span> <span class="class-name">Para</span>(<span class="number">500</span>);
+<span class="keyword">bool</span> basarili = hesap.ParaCek(cekilecek);
+
+hesap.HesapOzetiniGoster();
+
+<span class="comment">// ✅ Avantajlar:</span>
+<span class="comment">// 1. Geçersiz değerler oluşturulamaz (Value Objects)</span>
+<span class="comment">// 2. İş kuralları sınıf içinde (Rich Domain Model)</span>
+<span class="comment">// 3. Test edilebilir (Dependency Injection)</span>
+<span class="comment">// 4. Değiştirilebilir (Interface'ler)</span>
+<span class="comment">// 5. SOLID prensiplerine uygun</span>
+<span class="comment">// 6. Clean Code kurallarına uygun</span>
+
+<span class="comment">/* ÇIKTI:
+[LOG] 15.01.2024 10:30:45: Hesap: 1234567890, İşlem: Para Yatırma, Miktar: 1.000,00 TL
+Email gönderildi: Ahmet Yılmaz - 1.000,00 TL yatırıldı. Bakiye: 1.000,00 TL
+[LOG] 15.01.2024 10:30:46: Hesap: 1234567890, İşlem: Para Çekme, Miktar: 500,00 TL
+Email gönderildi: Ahmet Yılmaz - 500,00 TL çekildi. Kalan: 500,00 TL
+
+=== HESAP ÖZETİ ===
+Hesap No: 1234567890
+Hesap Sahibi: Ahmet Yılmaz
+Bakiye: 500,00 TL
+==================
+*/</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Clean Code Prensipleri -->
+            <div class="section">
+                <h2>🧹 Clean Code Prensipleri ve Encapsulation</h2>
+                
+                <div class="clean-code-box">
+                    <h4>📘 Robert C. Martin - Clean Code İlkeleri</h4>
+                    <p>
+                        <strong>"Clean code her zaman basittir, anlaşılırdır ve okuması kolaydır. 
+                        Encapsulation, clean code yazmak için temel bir araçtır."</strong>
+                    </p>
+                </div>
+
+                <div class="solid-grid">
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">1</span>
+                            Meaningful Names
+                        </h4>
+                        <p>
+                            İsimler anlamlı olmalı, ne yaptığını açıkça belirtmeli. <code>ParaYatir()</code> 
+                            metodunun ne yaptığı açık, <code>Process()</code> değil.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">2</span>
+                            Small Functions
+                        </h4>
+                        <p>
+                            Fonksiyonlar küçük olmalı, tek bir iş yapmalı. Her metod maksimum 20 satır 
+                            ve bir abstraction level'da olmalı.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">3</span>
+                            No Side Effects
+                        </h4>
+                        <p>
+                            Metodlar yan etkileri minimize etmeli. <code>ParaCek()</code> sadece para çekmeli, 
+                            email göndermeyi başka bir servise bırakmalı.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">4</span>
+                            DRY Principle
+                        </h4>
+                        <p>
+                            Don't Repeat Yourself - Kod tekrarı yapma. Encapsulation ile ortak davranışlar 
+                            bir yerde toplanır.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">5</span>
+                            Tell, Don't Ask
+                        </h4>
+                        <p>
+                            Nesneye ne yapması gerektiğini söyle, durumunu sorma. 
+                            <code>hesap.ParaYatir()</code> ✅, <code>hesap.Bakiye += 100</code> ❌
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">6</span>
+                            Law of Demeter
+                        </h4>
+                        <p>
+                            Sadece yakın nesnelerle konuş. <code>hesap.Sahip.Adres.Sehir</code> yerine 
+                            <code>hesap.SehirGetir()</code> kullan.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        🧹 Clean Code Karşılaştırması
+                        <span class="code-badge">Before & After</span>
+                    </div>
+                    <pre>
+<span class="comment">// ❌ KÖTÜ - Clean Code İhlali</span>
+<span class="keyword">public class</span> <span class="class-name">Order</span>
+{
+    <span class="keyword">public decimal</span> ttl;  <span class="comment">// ❌ Kötü isim - Ne anlama geliyor?</span>
+    <span class="keyword">public int</span> st;       <span class="comment">// ❌ Kötü isim - Anlaşılmaz</span>
+    
+    <span class="keyword">public void</span> p(<span class="keyword">decimal</span> a)  <span class="comment">// ❌ Kötü isim - p ne demek?</span>
+    {
+        <span class="keyword">if</span>(a > <span class="number">0</span>)
+        {
+            ttl += a;
+            st = <span class="number">1</span>;
+            <span class="comment">// Email gönder</span>
+            <span class="comment">// SMS gönder</span>
+            <span class="comment">// Log tut</span>
+            <span class="comment">// Stok güncelle</span>
+            <span class="comment">// Fatura kes</span>
+        }
+    }
+}
+
+<span class="comment">// ✅ İYİ - Clean Code Uyumlu</span>
+<span class="keyword">public class</span> <span class="class-name">Siparis</span>
+{
+    <span class="keyword">private decimal</span> toplamTutar;
+    <span class="keyword">private</span> <span class="class-name">SiparisDurum</span> durum;
+    <span class="keyword">private readonly</span> <span class="class-name">IBildirimServisi</span> bildirimServisi;
+    <span class="keyword">private readonly</span> <span class="class-name">IStokServisi</span> stokServisi;
+    <span class="keyword">private readonly</span> <span class="class-name">IFaturaServisi</span> faturaServisi;
+    
+    <span class="comment">// ✅ Açıklayıcı isim, tek sorumluluk</span>
+    <span class="keyword">public void</span> UrunEkle(<span class="class-name">Para</span> urunFiyati)
+    {
+        <span class="comment">// Guard clause</span>
+        <span class="keyword">if</span>(urunFiyati == <span class="keyword">null</span> || urunFiyati.Miktar <= <span class="number">0</span>)
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"Geçersiz ürün fiyatı"</span>);
+        
+        <span class="comment">// İş kuralı</span>
+        toplamTutar += urunFiyati.Miktar;
+        durum = <span class="class-name">SiparisDurum</span>.Hazirlaniyor;
+        
+        <span class="comment">// Side effect'leri başka metodlara ayır</span>
+        BildirimGonder();
+        StokGuncelle();
+        FaturaKes();
+    }
+    
+    <span class="comment">// ✅ Her metod tek bir iş yapıyor - SRP</span>
+    <span class="keyword">private void</span> BildirimGonder() => bildirimServisi.BildirimGonder(...);
+    <span class="keyword">private void</span> StokGuncelle() => stokServisi.StokGuncelle(...);
+    <span class="keyword">private void</span> FaturaKes() => faturaServisi.FaturaOlustur(...);
+}
+</pre>
+                </div>
+            </div>
+
+            <!-- Gerçek Dünya Örneği -->
+            <div class="section">
+                <h2>🌍 Gerçek Dünya Örneği - E-Ticaret Sepet Sistemi</h2>
+                
+                <div class="code-example">
+                    <div class="code-title">
+                        🛒 E-Ticaret Sepeti - Domain-Driven Design ile
+                        <span class="code-badge">Production Ready</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ Value Object - Para</span>
+<span class="keyword">public class</span> <span class="class-name">Para</span>
+{
+    <span class="keyword">public decimal</span> Tutar { <span class="keyword">get</span>; }
+    <span class="keyword">public string</span> ParaBirimi { <span class="keyword">get</span>; }
+    
+    <span class="keyword">public</span> <span class="class-name">Para</span>(<span class="keyword">decimal</span> tutar, <span class="keyword">string</span> paraBirimi = <span class="string">"TRY"</span>)
+    {
+        <span class="keyword">if</span>(tutar < <span class="number">0</span>) 
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"Tutar negatif olamaz"</span>);
+        
+        Tutar = tutar;
+        ParaBirimi = paraBirimi;
+    }
+    
+    <span class="keyword">public</span> <span class="class-name">Para</span> Topla(<span class="class-name">Para</span> diger)
+    {
+        ParaBirimiKontrolEt(diger);
+        <span class="keyword">return new</span> <span class="class-name">Para</span>(Tutar + diger.Tutar, ParaBirimi);
+    }
+    
+    <span class="keyword">public</span> <span class="class-name">Para</span> IndirimUygula(<span class="keyword">decimal</span> indirimYuzdesi)
+    {
+        <span class="keyword">if</span>(indirimYuzdesi < <span class="number">0</span> || indirimYuzdesi > <span class="number">100</span>)
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"İndirim yüzdesi 0-100 arasında olmalı"</span>);
+        
+        <span class="keyword">var</span> indirimTutari = Tutar * (indirimYuzdesi / <span class="number">100</span>);
+        <span class="keyword">return new</span> <span class="class-name">Para</span>(Tutar - indirimTutari, ParaBirimi);
+    }
+    
+    <span class="keyword">private void</span> ParaBirimiKontrolEt(<span class="class-name">Para</span> diger)
+    {
+        <span class="keyword">if</span>(ParaBirimi != diger.ParaBirimi)
+            <span class="keyword">throw new</span> <span class="class-name">InvalidOperationException</span>(<span class="string">"Farklı para birimleri toplanamaz"</span>);
+    }
+    
+    <span class="keyword">public override string</span> ToString() => <span class="string">$"{Tutar:N2} {ParaBirimi}"</span>;
+}
+
+<span class="comment">// ✅ Entity - Sepet Ürünü</span>
+<span class="keyword">public class</span> <span class="class-name">SepetUrunu</span>
+{
+    <span class="keyword">public int</span> UrunId { <span class="keyword">get</span>; }
+    <span class="keyword">public string</span> UrunAdi { <span class="keyword">get</span>; }
+    <span class="keyword">private int</span> adet;
+    <span class="keyword">private</span> <span class="class-name">Para</span> birimFiyat;
+    
+    <span class="keyword">public int</span> Adet => adet;
+    <span class="keyword">public</span> <span class="class-name">Para</span> BirimFiyat => birimFiyat;
+    <span class="keyword">public</span> <span class="class-name">Para</span> ToplamFiyat => <span class="keyword">new</span> <span class="class-name">Para</span>(birimFiyat.Tutar * adet);
+    
+    <span class="keyword">public</span> <span class="class-name">SepetUrunu</span>(<span class="keyword">int</span> urunId, <span class="keyword">string</span> urunAdi, <span class="class-name">Para</span> fiyat, <span class="keyword">int</span> adet)
+    {
+        <span class="keyword">if</span>(adet <= <span class="number">0</span>)
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"Adet 0'dan büyük olmalı"</span>);
+        
+        UrunId = urunId;
+        UrunAdi = urunAdi ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(urunAdi));
+        birimFiyat = fiyat ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(fiyat));
+        <span class="keyword">this</span>.adet = adet;
+    }
+    
+    <span class="comment">// ✅ Davranış: Adet artırma</span>
+    <span class="keyword">public void</span> AdetArtir(<span class="keyword">int</span> miktar = <span class="number">1</span>)
+    {
+        <span class="keyword">if</span>(miktar <= <span class="number">0</span>)
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"Miktar pozitif olmalı"</span>);
+        
+        adet += miktar;
+    }
+    
+    <span class="comment">// ✅ Davranış: Adet azaltma</span>
+    <span class="keyword">public void</span> AdetAzalt(<span class="keyword">int</span> miktar = <span class="number">1</span>)
+    {
+        <span class="keyword">if</span>(miktar <= <span class="number">0</span>)
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"Miktar pozitif olmalı"</span>);
+        
+        <span class="keyword">if</span>(adet - miktar < <span class="number">1</span>)
+            <span class="keyword">throw new</span> <span class="class-name">InvalidOperationException</span>(<span class="string">"Adet 1'in altına düşemez. Ürünü kaldırın."</span>);
+        
+        adet -= miktar;
+    }
+}
+
+<span class="comment">// ✅ Aggregate Root - Alışveriş Sepeti</span>
+<span class="keyword">public class</span> <span class="class-name">AlisverisSepeti</span>
+{
+    <span class="keyword">private readonly</span> <span class="class-name">List</span>&lt;<span class="class-name">SepetUrunu</span>&gt; urunler;
+    <span class="keyword">private</span> <span class="class-name">Para</span> indirimTutari;
+    <span class="keyword">private const int</span> MAKSIMUM_URUN_ADEDI = <span class="number">50</span>;
+    
+    <span class="keyword">public</span> <span class="class-name">IReadOnlyList</span>&lt;<span class="class-name">SepetUrunu</span>&gt; Urunler => urunler.AsReadOnly();
+    <span class="keyword">public int</span> ToplamUrunAdedi => urunler.Sum(u => u.Adet);
+    
+    <span class="comment">// ✅ Computed Property - İş kuralı burada</span>
+    <span class="keyword">public</span> <span class="class-name">Para</span> AraToplam
+    {
+        <span class="keyword">get</span>
+        {
+            <span class="keyword">if</span>(!urunler.Any())
+                <span class="keyword">return new</span> <span class="class-name">Para</span>(<span class="number">0</span>);
+            
+            <span class="keyword">return</span> urunler
+                .Select(u => u.ToplamFiyat)
+                .Aggregate((toplam, fiyat) => toplam.Topla(fiyat));
+        }
+    }
+    
+    <span class="keyword">public</span> <span class="class-name">Para</span> GenelToplam => AraToplam.Topla(indirimTutari ?? <span class="keyword">new</span> <span class="class-name">Para</span>(<span class="number">0</span>));
+    
+    <span class="keyword">public</span> <span class="class-name">AlisverisSepeti</span>()
+    {
+        urunler = <span class="keyword">new</span> <span class="class-name">List</span>&lt;<span class="class-name">SepetUrunu</span>&gt;();
+    }
+    
+    <span class="comment">// ✅ Davranış: Ürün ekleme - İş kuralları burada</span>
+    <span class="keyword">public void</span> UrunEkle(<span class="keyword">int</span> urunId, <span class="keyword">string</span> urunAdi, <span class="class-name">Para</span> fiyat, <span class="keyword">int</span> adet = <span class="number">1</span>)
+    {
+        <span class="comment">// İş kuralı: Maksimum ürün kontrolü</span>
+        <span class="keyword">if</span>(ToplamUrunAdedi + adet > MAKSIMUM_URUN_ADEDI)
+            <span class="keyword">throw new</span> <span class="class-name">InvalidOperationException</span>(
+                <span class="string">$"Sepette maksimum {MAKSIMUM_URUN_ADEDI} ürün bulunabilir"</span>);
+        
+        <span class="comment">// Ürün zaten sepette mi?</span>
+        <span class="keyword">var</span> mevcutUrun = urunler.FirstOrDefault(u => u.UrunId == urunId);
+        
+        <span class="keyword">if</span>(mevcutUrun != <span class="keyword">null</span>)
+        {
+            <span class="comment">// Varsa adet artır</span>
+            mevcutUrun.AdetArtir(adet);
+        }
+        <span class="keyword">else</span>
+        {
+            <span class="comment">// Yoksa yeni ekle</span>
+            urunler.Add(<span class="keyword">new</span> <span class="class-name">SepetUrunu</span>(urunId, urunAdi, fiyat, adet));
+        }
+    }
+    
+    <span class="comment">// ✅ Davranış: Ürün kaldırma</span>
+    <span class="keyword">public void</span> UrunKaldir(<span class="keyword">int</span> urunId)
+    {
+        <span class="keyword">var</span> urun = urunler.FirstOrDefault(u => u.UrunId == urunId);
+        
+        <span class="keyword">if</span>(urun == <span class="keyword">null</span>)
+            <span class="keyword">throw new</span> <span class="class-name">InvalidOperationException</span>(<span class="string">"Ürün sepette bulunamadı"</span>);
+        
+        urunler.Remove(urun);
+    }
+    
+    <span class="comment">// ✅ Davranış: İndirim uygulama - İş kuralı</span>
+    <span class="keyword">public void</span> IndirimKoduUygula(<span class="keyword">string</span> kod, <span class="keyword">decimal</span> indirimYuzdesi)
+    {
+        <span class="comment">// İş kuralı: Sepet boş olmamalı</span>
+        <span class="keyword">if</span>(!urunler.Any())
+            <span class="keyword">throw new</span> <span class="class-name">InvalidOperationException</span>(<span class="string">"Boş sepete indirim uygulanamaz"</span>);
+        
+        <span class="comment">// İndirim hesapla</span>
+        indirimTutari = AraToplam.IndirimUygula(indirimYuzdesi);
+    }
+    
+    <span class="comment">// ✅ Davranış: Sepeti temizle</span>
+    <span class="keyword">public void</span> SepetiTemizle()
+    {
+        urunler.Clear();
+        indirimTutari = <span class="keyword">null</span>;
+    }
+}
+</pre>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        💼 E-Ticaret Sepeti Kullanımı
+                        <span class="code-badge">Clean & SOLID</span>
+                    </div>
+                    <pre>
+<span class="comment">// Sepet oluştur</span>
+<span class="keyword">var</span> sepet = <span class="keyword">new</span> <span class="class-name">AlisverisSepeti</span>();
+
+<span class="comment">// ✅ Ürün ekle - İş kuralları otomatik uygulanır</span>
+sepet.UrunEkle(<span class="number">1</span>, <span class="string">"Laptop"</span>, <span class="keyword">new</span> <span class="class-name">Para</span>(<span class="number">15000</span>), <span class="number">1</span>);
+sepet.UrunEkle(<span class="number">2</span>, <span class="string">"Mouse"</span>, <span class="keyword">new</span> <span class="class-name">Para</span>(<span class="number">250</span>), <span class="number">2</span>);
+sepet.UrunEkle(<span class="number">1</span>, <span class="string">"Laptop"</span>, <span class="keyword">new</span> <span class="class-name">Para</span>(<span class="number">15000</span>), <span class="number">1</span>);  <span class="comment">// Adet artacak</span>
+
+Console.WriteLine(<span class="string">$"Ara Toplam: {sepet.AraToplam}"</span>);
+Console.WriteLine(<span class="string">$"Toplam Ürün: {sepet.ToplamUrunAdedi}"</span>);
+
+<span class="comment">// ✅ İndirim uygula</span>
+sepet.IndirimKoduUygula(<span class="string">"YILBASI20"</span>, <span class="number">20</span>);  <span class="comment">// %20 indirim</span>
+
+Console.WriteLine(<span class="string">$"Genel Toplam: {sepet.GenelToplam}"</span>);
+
+<span class="comment">// ✅ Avantajlar:</span>
+<span class="comment">// - Tüm iş kuralları domainde</span>
+<span class="comment">// - Geçersiz durum oluşturulamaz</span>
+<span class="comment">// - Test edilebilir</span>
+<span class="comment">// - SOLID uyumlu</span>
+<span class="comment">// - Clean Code uyumlu</span>
+
+<span class="comment">/* ÇIKTI:
+Ara Toplam: 30.500,00 TRY
+Toplam Ürün: 4
+Genel Toplam: 24.400,00 TRY
+*/</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Faydalar -->
+            <div class="section">
+                <h2>🎁 SOLID + Clean Code + Encapsulation Faydaları</h2>
+                
+                <div class="benefits-list">
+                    <ul>
+                        <li>
+                            <strong>🔒 Güvenlik ve Tutarlılık:</strong> Encapsulation ile veriler korunur, 
+                            geçersiz durumlar oluşturulamaz. Value Object'ler her zaman valid durumda olur.
+                        </li>
+                        <li>
+                            <strong>🧪 Test Edilebilirlik:</strong> Dependency Injection ve interface'ler sayesinde 
+                            unit test yazmak kolaylaşır. Mock'lama ve izolasyon mümkün olur.
+                        </li>
+                        <li>
+                            <strong>🔄 Değiştirilebilirlik:</strong> Interface'ler ve abstraction'lar sayesinde 
+                            implementasyon değiştirilebilir. Örneğin EmailServisi yerine SmsServisi kullanılabilir.
+                        </li>
+                        <li>
+                            <strong>📚 Okunabilirlik:</strong> Clean Code prensipleri ile kod self-documenting hale gelir. 
+                            Anlamlı isimler, küçük metodlar, tek sorumluluk kodu okunaklı yapar.
+                        </li>
+                        <li>
+                            <strong>🛠️ Bakım Kolaylığı:</strong> SOLID prensipleri sayesinde değişiklikler lokal kalır. 
+                            Bir yerdeki değişiklik tüm sistemi etkilemez.
+                        </li>
+                        <li>
+                            <strong>📈 Ölçeklenebilirlik:</strong> İyi tasarlanmış encapsulation ile sistem kolayca 
+                            genişletilebilir. Yeni özellikler mevcut kodu bozmadan eklenebilir.
+                        </li>
+                        <li>
+                            <strong>🎯 İş Kuralları Merkezileştirilir:</strong> Domain-Driven Design ile iş kuralları 
+                            domain layer'da toplanır. Aynı kurallar tekrar tekrar yazılmaz.
+                        </li>
+                        <li>
+                            <strong>🐛 Hata Azaltma:</strong> Compile-time safety, immutability ve validation ile 
+                            runtime hataları azalır. Hataların çoğu derleme aşamasında yakalanır.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Özet -->
+            <div class="section">
+                <h2>📝 Kapsamlı Özet</h2>
+                
+                <div class="definition-box">
+                    <h3>🎯 Encapsulation + SOLID + Clean Code = Profesyonel Kod</h3>
+                    <p>
+                        <strong>Encapsulation (Kapsülleme)</strong> sadece field'ları private yapmak değildir. 
+                        SOLID prensipleri ve Clean Code kuralları ile birlikte uygulandığında, bakımı kolay, 
+                        test edilebilir, genişletilebilir ve profesyonel yazılım oluşturur.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Temel İlkeler:</strong>
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Verileri Private Yap:</strong> Field'lar her zaman private olmalı
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Davranışları Public Yap:</strong> Metodlar ve property'ler public interface oluşturur
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>İş Kurallarını İçeride Tut:</strong> Validasyon ve business logic domain'de olmalı
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Interface'lere Bağlan:</strong> Concrete class'lara değil, abstraction'lara bağımlı ol
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Tek Sorumluluk:</strong> Her sınıf ve metod sadece bir şeyden sorumlu olmalı
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Anlamlı İsimler:</strong> Kod kendi kendini açıklamalı, yoruma ihtiyaç duymamalı
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Value Object Kullan:</strong> Primitive obsession'dan kaçın, domain kavramları oluşturun
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Tell, Don't Ask:</strong> Nesnenin durumunu sormak yerine ne yapması gerektiğini söyle
+                    </p>
+                </div>
+
+                <div class="clean-code-box">
+                    <h4>💎 Altın Kural</h4>
+                    <p>
+                        <strong>"Make it work, make it right, make it fast"</strong> - Kent Beck
+                    </p>
+                    <p style="margin-top: 10px;">
+                        Önce çalışan kod yaz, sonra SOLID ve Clean Code prensiplerine göre düzenle (refactor), 
+                        en son performans optimizasyonu yap. Encapsulation bu sürecin temel taşıdır.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigasyon -->
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-button prev">Ana Sayfa</a>
+                <a href="inheritance.html" class="nav-button next">Inheritance (Kalıtım)</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 C# OOP Eğitim Materyali - Encapsulation (SOLID & Clean Code Edition)</p>
+            <p>Hazırlayan: OOP Eğitim Ekibi | SOLID Prensipleri ve Clean Code Uyumlu</p>
+        </footer>
+    </div>
+
+    <a href="#" class="scroll-top" title="Yukarı Çık">↑</a>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Scroll to top button
+        const scrollTop = document.querySelector('.scroll-top');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTop.style.display = 'flex';
+            } else {
+                scrollTop.style.display = 'none';
+            }
+        });
+
+        scrollTop.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

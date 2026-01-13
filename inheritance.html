@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inheritance (Kalıtım) - C# OOP | SOLID & Clean Code</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        header .icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        .solid-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin: 5px 5px 5px 0;
+        }
+
+        .breadcrumb {
+            background: #f8f9fa;
+            padding: 15px 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #666;
+            margin: 0 10px;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section h2 {
+            color: #51cf66;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            border-bottom: 4px solid #51cf66;
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        .section h3 {
+            color: #37b24d;
+            font-size: 1.6em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .section p {
+            line-height: 1.9;
+            color: #333;
+            font-size: 1.15em;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .principle-box {
+            background: linear-gradient(135deg, #e7f5ff 0%, #d0ebff 100%);
+            border-left: 5px solid #339af0;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .principle-box h3 {
+            color: #1864ab;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .principle-box .principle-letter {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #339af0;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 10px;
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, #d3f9d8 0%, #b2f2bb 100%);
+            border-left: 5px solid #51cf66;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .definition-box h3 {
+            color: #2b8a3e;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            border-left: 5px solid #51cf66;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .info-box h4 {
+            color: #2b8a3e;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fff3bf 0%, #ffe69c 100%);
+            border-left: 5px solid #fab005;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .warning-box h4 {
+            color: #e67700;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .clean-code-box {
+            background: linear-gradient(135deg, #d0bfff 0%, #b197fc 100%);
+            border-left: 5px solid #7950f2;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .clean-code-box h4 {
+            color: #5f3dc4;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .hierarchy-box {
+            background: linear-gradient(135deg, #e7f5ff 0%, #d0ebff 100%);
+            border: 3px solid #339af0;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .hierarchy-tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .hierarchy-level {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hierarchy-item {
+            background: white;
+            border: 3px solid #51cf66;
+            border-radius: 10px;
+            padding: 20px 30px;
+            min-width: 150px;
+            text-align: center;
+            font-weight: bold;
+            color: #2b8a3e;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .hierarchy-item.parent {
+            background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+            color: white;
+            font-size: 1.2em;
+        }
+
+        .hierarchy-item.child {
+            background: linear-gradient(135deg, #b2f2bb 0%, #8ce99a 100%);
+        }
+
+        .hierarchy-arrow {
+            font-size: 2em;
+            color: #51cf66;
+            transform: rotate(90deg);
+        }
+
+        .code-example {
+            background: #2d2d2d;
+            border-left: 4px solid #51cf66;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow-x: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .code-title {
+            background: #51cf66;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px 5px 0 0;
+            font-weight: bold;
+            margin: -25px -25px 20px -25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+        }
+
+        .code-example pre {
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #f8f8f2;
+            line-height: 1.6;
+            font-size: 0.95em;
+            margin: 0;
+        }
+
+        .keyword {
+            color: #569cd6;
+            font-weight: bold;
+        }
+
+        .class-name {
+            color: #4ec9b0;
+            font-weight: bold;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .comparison-card {
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .comparison-card.bad {
+            background: linear-gradient(135deg, #ff8787 0%, #ffb3b3 100%);
+            border: 3px solid #ff6b6b;
+        }
+
+        .comparison-card.good {
+            background: linear-gradient(135deg, #8ce99a 0%, #b3f5bc 100%);
+            border: 3px solid #51cf66;
+        }
+
+        .comparison-card h4 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .comparison-card.bad h4 {
+            color: #c92a2a;
+        }
+
+        .comparison-card.good h4 {
+            color: #2b8a3e;
+        }
+
+        .solid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .solid-card {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .solid-card:hover {
+            border-color: #51cf66;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(81, 207, 102, 0.3);
+        }
+
+        .solid-card h4 {
+            color: #51cf66;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .solid-card .letter-badge {
+            display: inline-flex;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+            color: white;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.4em;
+            margin-right: 12px;
+        }
+
+        .benefits-list {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .benefits-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #51cf66;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .benefits-list li:hover {
+            transform: translateX(10px);
+        }
+
+        .benefits-list li strong {
+            color: #51cf66;
+            font-size: 1.1em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-button.prev::before {
+            content: "← ";
+        }
+
+        .nav-button.next::after {
+            content: " →";
+        }
+
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .hierarchy-level {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="icon">🧬</div>
+            <h1>Inheritance</h1>
+            <p>Kalıtım - SOLID Prensipleri ve Clean Code ile</p>
+            <div style="margin-top: 20px;">
+                <span class="solid-badge">SOLID</span>
+                <span class="solid-badge">Clean Code</span>
+                <span class="solid-badge">LSP & OCP</span>
+            </div>
+        </header>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Ana Sayfa</a>
+            <span>›</span>
+            <a href="encapsulation.html">Encapsulation</a>
+            <span>›</span>
+            <strong>Inheritance (SOLID & Clean Code)</strong>
+        </div>
+
+        <div class="content">
+            <!-- Tanım -->
+            <div class="section">
+                <h2>📖 Inheritance (Kalıtım) Nedir?</h2>
+                <p>
+                    Inheritance (Kalıtım), bir sınıfın başka bir sınıftan özelliklerini ve metodlarını miras alması 
+                    işlemidir. <strong>SOLID prensiplerinden Open/Closed Principle (OCP) ve Liskov Substitution 
+                    Principle (LSP)</strong> ile doğrudan ilişkilidir. Clean Code yaklaşımında kalıtım, 
+                    <strong>IS-A (bir X, Y'dir)</strong> ilişkisi varsa kullanılmalıdır.
+                </p>
+                <p>
+                    Robert C. Martin (Uncle Bob): <em>"Kalıtım, polimorfizm ve soyutlama için güçlü bir araçtır, 
+                    ancak yanlış kullanıldığında sıkı bağımlılık (tight coupling) yaratır. IS-A ilişkisi olmadan 
+                    kalıtım kullanmak, composition yerine tercih etmek yaygın bir hatadır."</em>
+                </p>
+
+                <div class="definition-box">
+                    <h3>🎯 Kalıtımın Temel Kavramları</h3>
+                    <p>
+                        <strong>Base Class (Üst Sınıf):</strong> Özelliklerini ve metodlarını paylaşan, miras veren 
+                        sınıf. Abstract class veya concrete class olabilir. SOLID'de genellikle abstract veya 
+                        interface olması tercih edilir.
+                    </p>
+                    <p style="margin-top: 12px;">
+                        <strong>Derived Class (Alt Sınıf):</strong> Base class'tan miras alan sınıf. Liskov Substitution 
+                        Principle'a göre, base class'ın yerine kullanılabilir olmalıdır.
+                    </p>
+                    <p style="margin-top: 12px;">
+                        <strong>IS-A İlişkisi:</strong> "Bir X, Y'dir" ilişkisi. Örnek: Köpek bir Hayvandır ✅, 
+                        Araba bir Motordur ❌ (HAS-A ilişkisi).
+                    </p>
+                    <p style="margin-top: 12px;">
+                        <strong>Polymorphism (Çok Biçimlilik):</strong> Kalıtım, polimorfizm kullanımına olanak sağlar. 
+                        virtual/override ile metodlar ezilerek farklı davranışlar elde edilir.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SOLID İlişkisi -->
+            <div class="section">
+                <h2>🏛️ Inheritance ve SOLID Prensipleri</h2>
+                
+                <p>
+                    Kalıtım, SOLID prensiplerinin merkezinde yer alır. Özellikle <strong>Open/Closed Principle (O)</strong> 
+                    ve <strong>Liskov Substitution Principle (L)</strong> kalıtımın doğru kullanımını belirler.
+                </p>
+
+                <div class="solid-grid">
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">O</span>
+                            Open/Closed Principle
+                        </h4>
+                        <p>
+                            <strong>"Sınıflar genişletmeye açık, değişikliğe kapalı olmalıdır."</strong>
+                            Kalıtım ile yeni sınıflar ekleyerek (genişletme) mevcut kodu değiştirmeden 
+                            (değişikliğe kapalı) sistem genişletilebilir.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">L</span>
+                            Liskov Substitution
+                        </h4>
+                        <p>
+                            <strong>"Alt sınıf nesneleri, üst sınıf nesnelerinin yerine kullanılabilmelidir."</strong>
+                            Türetilmiş sınıf, base class'ın tüm davranışlarını koruyarak genişletmelidir. 
+                            Contract'ı ihlal etmemelidir.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">D</span>
+                            Dependency Inversion
+                        </h4>
+                        <p>
+                            <strong>"Abstraction'lara bağımlı olun, concrete class'lara değil."</strong>
+                            Kalıtımda abstract base class veya interface kullanarak loose coupling sağlanır.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">S</span>
+                            Single Responsibility
+                        </h4>
+                        <p>
+                            Her sınıf tek bir sorumluluğa sahip olmalıdır. Kalıtım hiyerarşisinde her sınıf 
+                            kendi domain sorumluluğunu taşır.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">I</span>
+                            Interface Segregation
+                        </h4>
+                        <p>
+                            Büyük interface'ler yerine küçük, spesifik interface'ler tercih edilir. 
+                            Kalıtım yerine composition + interface kombinasyonu daha esnektir.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="principle-box">
+                    <h3>
+                        <span class="principle-letter">L</span>
+                        Liskov Substitution Principle (LSP) Detaylı
+                    </h3>
+                    <p>
+                        <strong>Barbara Liskov (1987):</strong> "S, T tipinin bir alt tipi ise, T tipindeki nesneler 
+                        S tipindeki nesnelerle değiştirilebilir ve programın doğruluğu bozulmaz."
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Pratik Anlamı:</strong> Bir fonksiyon <code>Animal</code> bekliyor ise, ona 
+                        <code>Dog</code> (Animal'dan türemiş) gönderdiğinizde program çalışmaya devam etmelidir. 
+                        <code>Dog</code>, <code>Animal</code>'ın tüm davranışlarını yerine getirmelidir.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>İhlal Örneği:</strong> Penguen (Penguin) Kuş (Bird) sınıfından türüyor ama uçamıyor. 
+                        Bird.Fly() metodunu Penguin override ettiğinde hata fırlatıyor. Bu LSP ihlalidir!
+                    </p>
+                </div>
+
+                <div class="principle-box">
+                    <h3>
+                        <span class="principle-letter">O</span>
+                        Open/Closed Principle (OCP) Detaylı
+                    </h3>
+                    <p>
+                        <strong>Bertrand Meyer (1988):</strong> "Yazılım varlıkları (sınıflar, modüller, fonksiyonlar) 
+                        genişletmeye açık ama değişikliğe kapalı olmalıdır."
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Kalıtım ile OCP:</strong> Yeni bir ödeme yöntemi eklemek istediğinizde, mevcut 
+                        PaymentProcessor sınıfını değiştirmeden, yeni bir sınıf (CreditCardPayment) türeterek 
+                        genişletebilirsiniz.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Strategy Pattern:</strong> OCP'yi uygulamanın en yaygın yolu. Abstract base class 
+                        veya interface ile tanımlanan davranış, farklı concrete class'larda implement edilir.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kötü Tasarım -->
+            <div class="section">
+                <h2>🚫 Anti-Pattern: SOLID İhlalleri ile Kötü Kalıtım</h2>
+                
+                <div class="warning-box">
+                    <h4>⚠️ Yaygın Hatalar: God Class, Deep Hierarchy, LSP İhlali</h4>
+                    <p>
+                        Aşağıdaki örnekler, kalıtımın yanlış kullanımını ve SOLID prensiplerinin ihlalini gösterir. 
+                        Bu tür tasarımlar bakımı zor, esnek olmayan ve hatalara açık sistemler yaratır.
+                    </p>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ❌ Anti-Pattern 1: Liskov Substitution İhlali
+                        <span class="code-badge">LSP Violation</span>
+                    </div>
+                    <pre>
+<span class="comment">// ❌ KÖTÜ TASARIM - Liskov Substitution Principle İhlali!</span>
+
+<span class="comment">// Base class - Tüm kuşlar uçabilir varsayımı (YANLIŞ!)</span>
+<span class="keyword">public class</span> <span class="class-name">Kus</span>
+{
+    <span class="keyword">public string</span> Ad { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    
+    <span class="comment">// ❌ Tüm kuşlar için geçerli olmayan metot</span>
+    <span class="keyword">public virtual void</span> Uc()
+    {
+        Console.WriteLine(<span class="string">$"{Ad} uçuyor..."</span>);
+    }
+    
+    <span class="keyword">public void</span> Beslen()
+    {
+        Console.WriteLine(<span class="string">$"{Ad} besleniyor..."</span>);
+    }
+}
+
+<span class="comment">// Bu sınıf için LSP geçerli - Kartal bir kuştur ve uçabilir ✅</span>
+<span class="keyword">public class</span> <span class="class-name">Kartal</span> : <span class="class-name">Kus</span>
+{
+    <span class="keyword">public override void</span> Uc()
+    {
+        Console.WriteLine(<span class="string">$"{Ad} yükseklere uçuyor!"</span>);
+    }
+}
+
+<span class="comment">// ❌ LSP İHLALİ - Penguen bir kuştur AMA uçamaz!</span>
+<span class="keyword">public class</span> <span class="class-name">Penguen</span> : <span class="class-name">Kus</span>
+{
+    <span class="comment">// ❌ Contract ihlali - Base class davranışı bozuluyor!</span>
+    <span class="keyword">public override void</span> Uc()
+    {
+        <span class="comment">// Penguen uçamaz, bu metot çağrıldığında hata!</span>
+        <span class="keyword">throw new</span> <span class="class-name">NotSupportedException</span>(<span class="string">"Penguenler uçamaz!"</span>);
+    }
+    
+    <span class="comment">// Penguene özel davranış</span>
+    <span class="keyword">public void</span> Yuz()
+    {
+        Console.WriteLine(<span class="string">$"{Ad} yüzüyor..."</span>);
+    }
+}
+
+<span class="comment">// ❌ KULLANIM - LSP ihlali sorun yaratıyor!</span>
+<span class="keyword">public void</span> KuslariUcur(<span class="class-name">List</span>&lt;<span class="class-name">Kus</span>&gt; kuslar)
+{
+    <span class="keyword">foreach</span>(<span class="keyword">var</span> kus <span class="keyword">in</span> kuslar)
+    {
+        <span class="comment">// ❌ Penguen gelirse EXCEPTION!</span>
+        kus.Uc();  <span class="comment">// Penguen için NotSupportedException fırlar!</span>
+    }
+}
+
+<span class="comment">// Kullanım:</span>
+<span class="keyword">var</span> kuslar = <span class="keyword">new</span> <span class="class-name">List</span>&lt;<span class="class-name">Kus</span>&gt;
+{
+    <span class="keyword">new</span> <span class="class-name">Kartal</span> { Ad = <span class="string">"Altın Kartal"</span> },
+    <span class="keyword">new</span> <span class="class-name">Penguen</span> { Ad = <span class="string">"Kral Penguen"</span> }  <span class="comment">// ❌ LSP ihlali!</span>
+};
+
+KuslariUcur(kuslar);  <span class="comment">// ❌ RUNTIME HATASI! Penguen exception fırlatır</span>
+</pre>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ❌ Anti-Pattern 2: Deep Inheritance & Fragile Base Class
+                        <span class="code-badge">Maintenance Hell</span>
+                    </div>
+                    <pre>
+<span class="comment">// ❌ KÖTÜ TASARIM - Çok derin kalıtım hiyerarşisi (Deep Inheritance)</span>
+
+<span class="keyword">public class</span> <span class="class-name">Varlik</span>  <span class="comment">// 1. Seviye</span>
+{
+    <span class="keyword">public int</span> Id { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public DateTime</span> OlusturmaTarihi { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+}
+
+<span class="keyword">public class</span> <span class="class-name">KisiselVarlik</span> : <span class="class-name">Varlik</span>  <span class="comment">// 2. Seviye</span>
+{
+    <span class="keyword">public string</span> Ad { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public string</span> Soyad { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+}
+
+<span class="keyword">public class</span> <span class="class-name">CalisanVarlik</span> : <span class="class-name">KisiselVarlik</span>  <span class="comment">// 3. Seviye</span>
+{
+    <span class="keyword">public string</span> SicilNo { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public decimal</span> Maas { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+}
+
+<span class="keyword">public class</span> <span class="class-name">YoneticiVarlik</span> : <span class="class-name">CalisanVarlik</span>  <span class="comment">// 4. Seviye</span>
+{
+    <span class="keyword">public int</span> EkipBuyuklugu { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public decimal</span> Bonus { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+}
+
+<span class="keyword">public class</span> <span class="class-name">KidemliYonetici</span> : <span class="class-name">YoneticiVarlik</span>  <span class="comment">// 5. Seviye ❌ ÇOK DERİN!</span>
+{
+    <span class="keyword">public string</span> Ofis { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public</span> <span class="class-name">List</span>&lt;<span class="keyword">string</span>&gt; Yetkiler { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+}
+
+<span class="comment">// ❌ SORUNLAR:</span>
+<span class="comment">// 1. Fragile Base Class - Varlik'ta yapılan değişiklik tüm alt sınıfları etkiler</span>
+<span class="comment">// 2. Karmaşıklık - KidemliYonetici, 5 sınıfın özelliklerini taşıyor</span>
+<span class="comment">// 3. Tight Coupling - Alt sınıflar üst sınıflara sıkı bağımlı</span>
+<span class="comment">// 4. Anlaşılması zor - Kod takibi için 5 sınıf incelenmeli</span>
+<span class="comment">// 5. Esneklik yok - Değişiklikler riski yüksek</span>
+</pre>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ❌ Anti-Pattern 3: HAS-A İlişkisinde Kalıtım Kullanımı
+                        <span class="code-badge">Wrong Abstraction</span>
+                    </div>
+                    <pre>
+<span class="comment">// ❌ KÖTÜ TASARIM - Composition yerine Inheritance kullanımı</span>
+
+<span class="keyword">public class</span> <span class="class-name">Motor</span>
+{
+    <span class="keyword">public int</span> BeygirGucu { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public string</span> YakitTipi { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    
+    <span class="keyword">public void</span> Calistir()
+    {
+        Console.WriteLine(<span class="string">"Motor çalışıyor..."</span>);
+    }
+}
+
+<span class="comment">// ❌ YANLIŞ! Araba bir motor DEĞİLDİR! (IS-A ihlali)</span>
+<span class="comment">// Araba motora SAHİPTİR (HAS-A ilişkisi)</span>
+<span class="keyword">public class</span> <span class="class-name">Araba</span> : <span class="class-name">Motor</span>  <span class="comment">// ❌ YANLIŞ KALITIM!</span>
+{
+    <span class="keyword">public string</span> Marka { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    <span class="keyword">public string</span> Model { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    
+    <span class="comment">// ❌ Araba sınıfı motor özelliklerini miras aldı (yanlış!)</span>
+    <span class="comment">// BeygirGucu, YakitTipi gibi özellikler Araba'nın ÖZELLİĞİ değil,</span>
+    <span class="comment">// Araba'nın SAHİP OLDUĞU motor'un özellikleri!</span>
+}
+
+<span class="comment">// KULLANIM - Semantik olarak yanlış:</span>
+<span class="class-name">Araba</span> benimArabam = <span class="keyword">new</span> <span class="class-name">Araba</span>();
+benimArabam.BeygirGucu = <span class="number">150</span>;  <span class="comment">// ❌ "Araba'nın beygir gücü" yanlış!</span>
+benimArabam.Calistir();       <span class="comment">// ❌ "Araba çalışıyor" - Motor çalışmalı!</span>
+
+<span class="comment">// ❌ SORUNLAR:</span>
+<span class="comment">// 1. Semantic hata - Araba bir motor değildir</span>
+<span class="comment">// 2. Esneklik yok - Motor değiştirilemez, upgrade yapılamaz</span>
+<span class="comment">// 3. Single Responsibility ihlali - Araba motor detaylarını da içeriyor</span>
+<span class="comment">// 4. Reusability düşük - Motor başka yerlerde kullanılamaz</span>
+</pre>
+                </div>
+
+                <div class="info-box">
+                    <h4>🔍 Bu Tasarımların Ortak Sorunları:</h4>
+                    <p><strong>❌ Liskov Substitution İhlali:</strong> Alt sınıf, üst sınıfın yerine kullanılamıyor</p>
+                    <p><strong>❌ Fragile Base Class:</strong> Üst sınıftaki değişiklik tüm sistemi etkiliyor</p>
+                    <p><strong>❌ Deep Inheritance:</strong> 3-4 seviyeden derin hiyerarşi karmaşık ve anlaşılmaz</p>
+                    <p><strong>❌ Tight Coupling:</strong> Alt sınıflar üst sınıflara sıkı bağımlı</p>
+                    <p><strong>❌ Wrong Abstraction:</strong> IS-A yerine HAS-A ilişkisinde kalıtım kullanımı</p>
+                    <p><strong>❌ Single Responsibility İhlali:</strong> Sınıflar çok fazla sorumluluğa sahip</p>
+                </div>
+            </div>
+
+            <!-- İyi Tasarım - SOLID Uyumlu -->
+            <div class="section">
+                <h2>✅ Clean Design: SOLID Prensiplerine Uygun Kalıtım</h2>
+                
+                <div class="info-box">
+                    <h4>💡 Best Practice: LSP Uyumlu, Shallow Hierarchy, Composition over Inheritance</h4>
+                    <p>
+                        Aşağıdaki tasarımlar SOLID prensiplerini, Clean Code kurallarını ve Design Pattern'leri 
+                        doğru bir şekilde uygular. Bakımı kolay, test edilebilir ve genişletilebilir sistemler oluşturur.
+                    </p>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ✅ SOLID Uyumlu: LSP Doğru Kullanımı - Interface Segregation
+                        <span class="code-badge">Best Practice</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ DOĞRU TASARIM - Interface Segregation ile LSP uyumlu hiyerarşi</span>
+
+<span class="comment">// Interface'ler - Davranışları ayırıyoruz (Interface Segregation)</span>
+<span class="keyword">public interface</span> <span class="class-name">IUcabilir</span>
+{
+    <span class="keyword">void</span> Uc();
+}
+
+<span class="keyword">public interface</span> <span class="class-name">IYuzebilir</span>
+{
+    <span class="keyword">void</span> Yuz();
+}
+
+<span class="keyword">public interface</span> <span class="class-name">IKosabilir</span>
+{
+    <span class="keyword">void</span> Kos();
+}
+
+<span class="comment">// Base abstract class - Ortak davranışlar</span>
+<span class="keyword">public abstract class</span> <span class="class-name">Kus</span>
+{
+    <span class="keyword">public string</span> Ad { <span class="keyword">get</span>; <span class="keyword">protected set</span>; }
+    <span class="keyword">public double</span> Agirlik { <span class="keyword">get</span>; <span class="keyword">protected set</span>; }
+    
+    <span class="keyword">protected</span> <span class="class-name">Kus</span>(<span class="keyword">string</span> ad, <span class="keyword">double</span> agirlik)
+    {
+        Ad = ad;
+        Agirlik = agirlik;
+    }
+    
+    <span class="comment">// ✅ Tüm kuşlar için geçerli - LSP uyumlu</span>
+    <span class="keyword">public void</span> Beslen()
+    {
+        Console.WriteLine(<span class="string">$"{Ad} besleniyor..."</span>);
+    }
+    
+    <span class="comment">// ✅ Abstract metot - Alt sınıflar kendi sesini tanımlasın</span>
+    <span class="keyword">public abstract void</span> SesCikar();
+}
+
+<span class="comment">// ✅ Kartal - Uçabilen kuş</span>
+<span class="keyword">public class</span> <span class="class-name">Kartal</span> : <span class="class-name">Kus</span>, <span class="class-name">IUcabilir</span>
+{
+    <span class="keyword">public</span> <span class="class-name">Kartal</span>(<span class="keyword">string</span> ad, <span class="keyword">double</span> agirlik) : <span class="keyword">base</span>(ad, agirlik) { }
+    
+    <span class="comment">// ✅ Interface implementation - Sadece uçabilenler uygular</span>
+    <span class="keyword">public void</span> Uc()
+    {
+        Console.WriteLine(<span class="string">$"{Ad} ({Agirlik} kg) gökyüzünde süzülüyor!"</span>);
+    }
+    
+    <span class="keyword">public override void</span> SesCikar()
+    {
+        Console.WriteLine(<span class="string">$"{Ad}: Ciyaak!"</span>);
+    }
+}
+
+<span class="comment">// ✅ Penguen - Yüzebilen ve koşabilen kuş (uçamaz!)</span>
+<span class="keyword">public class</span> <span class="class-name">Penguen</span> : <span class="class-name">Kus</span>, <span class="class-name">IYuzebilir</span>, <span class="class-name">IKosabilir</span>
+{
+    <span class="keyword">public</span> <span class="class-name">Penguen</span>(<span class="keyword">string</span> ad, <span class="keyword">double</span> agirlik) : <span class="keyword">base</span>(ad, agirlik) { }
+    
+    <span class="comment">// ✅ Yüzme yeteneği var</span>
+    <span class="keyword">public void</span> Yuz()
+    {
+        Console.WriteLine(<span class="string">$"{Ad} ({Agirlik} kg) suda yüzüyor!"</span>);
+    }
+    
+    <span class="comment">// ✅ Koşma yeteneği var</span>
+    <span class="keyword">public void</span> Kos()
+    {
+        Console.WriteLine(<span class="string">$"{Ad} buzulda koşuyor!"</span>);
+    }
+    
+    <span class="keyword">public override void</span> SesCikar()
+    {
+        Console.WriteLine(<span class="string">$"{Ad}: Kvaak!"</span>);
+    }
+    
+    <span class="comment">// ✅ Uc() metodu YOK - Penguen uçamaz, bu doğru!</span>
+}
+
+<span class="comment">// ✅ Ördek - Uçabilir, yüzebilir ve koşabilir</span>
+<span class="keyword">public class</span> <span class="class-name">Ordek</span> : <span class="class-name">Kus</span>, <span class="class-name">IUcabilir</span>, <span class="class-name">IYuzebilir</span>, <span class="class-name">IKosabilir</span>
+{
+    <span class="keyword">public</span> <span class="class-name">Ordek</span>(<span class="keyword">string</span> ad, <span class="keyword">double</span> agirlik) : <span class="keyword">base</span>(ad, agirlik) { }
+    
+    <span class="keyword">public void</span> Uc()
+    {
+        Console.WriteLine(<span class="string">$"{Ad} alçaktan uçuyor!"</span>);
+    }
+    
+    <span class="keyword">public void</span> Yuz()
+    {
+        Console.WriteLine(<span class="string">$"{Ad} gölde yüzüyor!"</span>);
+    }
+    
+    <span class="keyword">public void</span> Kos()
+    {
+        Console.WriteLine(<span class="string">$"{Ad} kanat çırparak koşuyor!"</span>);
+    }
+    
+    <span class="keyword">public override void</span> SesCikar()
+    {
+        Console.WriteLine(<span class="string">$"{Ad}: Vak vak!"</span>);
+    }
+}
+
+<span class="comment">// ✅ LSP UYUMLU KULLANIM - Polymorphism ile</span>
+<span class="keyword">public class</span> <span class="class-name">KusBakimevi</span>
+{
+    <span class="comment">// ✅ Base class reference - LSP uyumlu</span>
+    <span class="keyword">public void</span> TumKuslariDinlendir(<span class="class-name">List</span>&lt;<span class="class-name">Kus</span>&gt; kuslar)
+    {
+        <span class="keyword">foreach</span>(<span class="keyword">var</span> kus <span class="keyword">in</span> kuslar)
+        {
+            <span class="comment">// ✅ Tüm kuşlar için geçerli - LSP sağlanıyor</span>
+            kus.Beslen();
+            kus.SesCikar();
+        }
+    }
+    
+    <span class="comment">// ✅ Sadece uçabilenler için - Interface kullanımı</span>
+    <span class="keyword">public void</span> UcabilenlerUcur(<span class="class-name">List</span>&lt;<span class="class-name">IUcabilir</span>&gt; ucabilenler)
+    {
+        <span class="keyword">foreach</span>(<span class="keyword">var</span> ucabilen <span class="keyword">in</span> ucabilenler)
+        {
+            ucabilen.Uc();
+        }
+    }
+    
+    <span class="comment">// ✅ Sadece yüzebilenler için</span>
+    <span class="keyword">public void</span> YuzebilenlerYuzdur(<span class="class-name">List</span>&lt;<span class="class-name">IYuzebilir</span>&gt; yuzebilenler)
+    {
+        <span class="keyword">foreach</span>(<span class="keyword">var</span> yuzebilen <span class="keyword">in</span> yuzebilenler)
+        {
+            yuzebilen.Yuz();
+        }
+    }
+}
+
+<span class="comment">// Kullanım:</span>
+<span class="keyword">var</span> bakimevi = <span class="keyword">new</span> <span class="class-name">KusBakimevi</span>();
+
+<span class="keyword">var</span> tumKuslar = <span class="keyword">new</span> <span class="class-name">List</span>&lt;<span class="class-name">Kus</span>&gt;
+{
+    <span class="keyword">new</span> <span class="class-name">Kartal</span>(<span class="string">"Altın Kartal"</span>, <span class="number">4.5</span>),
+    <span class="keyword">new</span> <span class="class-name">Penguen</span>(<span class="string">"Kral Penguen"</span>, <span class="number">15.0</span>),
+    <span class="keyword">new</span> <span class="class-name">Ordek</span>(<span class="string">"Yeşilbaş Ördek"</span>, <span class="number">1.2</span>)
+};
+
+<span class="comment">// ✅ LSP - Tüm kuşlar Kus tipinde, sorunsuz çalışır</span>
+bakimevi.TumKuslariDinlendir(tumKuslar);
+
+<span class="comment">// ✅ Interface ile spesifik davranış</span>
+<span class="keyword">var</span> ucabilenler = <span class="keyword">new</span> <span class="class-name">List</span>&lt;<span class="class-name">IUcabilir</span>&gt;
+{
+    <span class="keyword">new</span> <span class="class-name">Kartal</span>(<span class="string">"Bozkır Kartali"</span>, <span class="number">5.0</span>),
+    <span class="keyword">new</span> <span class="class-name">Ordek</span>(<span class="string">"Yabani Ördek"</span>, <span class="number">1.5</span>)
+    <span class="comment">// Penguen yok - uçamıyor!</span>
+};
+
+bakimevi.UcabilenlerUcur(ucabilenler);  <span class="comment">// ✅ Sadece uçabilenler uçuyor</span>
+</pre>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ✅ Composition over Inheritance - HAS-A İlişkisi Doğru Kullanımı
+                        <span class="code-badge">Design Pattern</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ DOĞRU TASARIM - Composition (Bileşim) kullanımı</span>
+
+<span class="comment">// Motor - Bağımsız sınıf, kalıtım YOK</span>
+<span class="keyword">public class</span> <span class="class-name">Motor</span>
+{
+    <span class="keyword">public int</span> BeygirGucu { <span class="keyword">get</span>; }
+    <span class="keyword">public string</span> YakitTipi { <span class="keyword">get</span>; }
+    <span class="keyword">public double</span> HacimLitre { <span class="keyword">get</span>; }
+    <span class="keyword">private bool</span> calisiyor;
+    
+    <span class="keyword">public</span> <span class="class-name">Motor</span>(<span class="keyword">int</span> beygirGucu, <span class="keyword">string</span> yakitTipi, <span class="keyword">double</span> hacim)
+    {
+        BeygirGucu = beygirGucu;
+        YakitTipi = yakitTipi;
+        HacimLitre = hacim;
+        calisiyor = <span class="keyword">false</span>;
+    }
+    
+    <span class="keyword">public void</span> Calistir()
+    {
+        calisiyor = <span class="keyword">true</span>;
+        Console.WriteLine(<span class="string">$"Motor çalıştırıldı: {BeygirGucu} HP, {YakitTipi}"</span>);
+    }
+    
+    <span class="keyword">public void</span> Durdur()
+    {
+        calisiyor = <span class="keyword">false</span>;
+        Console.WriteLine(<span class="string">"Motor durduruldu."</span>);
+    }
+    
+    <span class="keyword">public bool</span> CalisiyorMu() => calisiyor;
+}
+
+<span class="comment">// Şanzıman - Ayrı bir component</span>
+<span class="keyword">public class</span> <span class="class-name">Sanziman</span>
+{
+    <span class="keyword">public string</span> Tipi { <span class="keyword">get</span>; }  <span class="comment">// Manuel, Otomatik, DSG</span>
+    <span class="keyword">public int</span> VitesSayisi { <span class="keyword">get</span>; }
+    <span class="keyword">private int</span> aktifVites;
+    
+    <span class="keyword">public</span> <span class="class-name">Sanziman</span>(<span class="keyword">string</span> tipi, <span class="keyword">int</span> vitesSayisi)
+    {
+        Tipi = tipi;
+        VitesSayisi = vitesSayisi;
+        aktifVites = <span class="number">0</span>;  <span class="comment">// Boşta</span>
+    }
+    
+    <span class="keyword">public void</span> VitesDegistir(<span class="keyword">int</span> yeniVites)
+    {
+        <span class="keyword">if</span>(yeniVites >= <span class="number">0</span> && yeniVites <= VitesSayisi)
+        {
+            aktifVites = yeniVites;
+            Console.WriteLine(<span class="string">$"Vites değiştirildi: {aktifVites}"</span>);
+        }
+    }
+}
+
+<span class="comment">// ✅ Araba - Composition ile motor ve şanzımana SAHİP</span>
+<span class="keyword">public class</span> <span class="class-name">Araba</span>
+{
+    <span class="keyword">public string</span> Marka { <span class="keyword">get</span>; }
+    <span class="keyword">public string</span> Model { <span class="keyword">get</span>; }
+    <span class="keyword">public int</span> Yil { <span class="keyword">get</span>; }
+    
+    <span class="comment">// ✅ HAS-A ilişkisi - Araba motora ve şanzımana SAHİPtir</span>
+    <span class="keyword">private readonly</span> <span class="class-name">Motor</span> motor;
+    <span class="keyword">private readonly</span> <span class="class-name">Sanziman</span> sanziman;
+    <span class="keyword">private int</span> hiz;
+    
+    <span class="comment">// ✅ Dependency Injection - Constructor'dan geçiyoruz</span>
+    <span class="keyword">public</span> <span class="class-name">Araba</span>(<span class="keyword">string</span> marka, <span class="keyword">string</span> model, <span class="keyword">int</span> yil, <span class="class-name">Motor</span> motor, <span class="class-name">Sanziman</span> sanziman)
+    {
+        Marka = marka;
+        Model = model;
+        Yil = yil;
+        <span class="keyword">this</span>.motor = motor ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(motor));
+        <span class="keyword">this</span>.sanziman = sanziman ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(sanziman));
+        hiz = <span class="number">0</span>;
+    }
+    
+    <span class="comment">// ✅ Delegation - Motor'un işlevini kullan</span>
+    <span class="keyword">public void</span> Calistir()
+    {
+        motor.Calistir();
+        Console.WriteLine(<span class="string">$"{Marka} {Model} hazır."</span>);
+    }
+    
+    <span class="keyword">public void</span> Hizlan(<span class="keyword">int</span> artis)
+    {
+        <span class="keyword">if</span>(!motor.CalisiyorMu())
+        {
+            Console.WriteLine(<span class="string">"Önce motoru çalıştırın!"</span>);
+            <span class="keyword">return</span>;
+        }
+        
+        hiz += artis;
+        Console.WriteLine(<span class="string">$"Hız: {hiz} km/h"</span>);
+        
+        <span class="comment">// Otomatik vites değişimi</span>
+        <span class="keyword">if</span>(sanziman.Tipi == <span class="string">"Otomatik"</span>)
+        {
+            <span class="keyword">int</span> uygunVites = hiz / <span class="number">30</span> + <span class="number">1</span>;
+            sanziman.VitesDegistir(Math.Min(uygunVites, sanziman.VitesSayisi));
+        }
+    }
+    
+    <span class="keyword">public void</span> BilgileriGoster()
+    {
+        Console.WriteLine(<span class="string">$"\n=== {Marka} {Model} ({Yil}) ==="</span>);
+        Console.WriteLine(<span class="string">$"Motor: {motor.BeygirGucu} HP, {motor.HacimLitre}L {motor.YakitTipi}"</span>);
+        Console.WriteLine(<span class="string">$"Şanzıman: {sanziman.Tipi}, {sanziman.VitesSayisi} vites"</span>);
+        Console.WriteLine(<span class="string">$"Hız: {hiz} km/h\n"</span>);
+    }
+}
+
+<span class="comment">// ✅ AVANTAJLAR:</span>
+<span class="comment">// 1. Esneklik - Motor değiştirilebilir (farklı motor tipleri)</span>
+<span class="comment">// 2. Reusability - Motor başka araçlarda da kullanılabilir</span>
+<span class="comment">// 3. Single Responsibility - Her sınıf kendi sorumluluğunu taşır</span>
+<span class="comment">// 4. Testability - Motor ve Sanziman ayrı test edilebilir</span>
+<span class="comment">// 5. Loose Coupling - Araba, Motor'un içsel detaylarına bağımlı değil</span>
+
+<span class="comment">// Kullanım:</span>
+<span class="keyword">var</span> motor = <span class="keyword">new</span> <span class="class-name">Motor</span>(<span class="number">200</span>, <span class="string">"Benzin"</span>, <span class="number">2.0</span>);
+<span class="keyword">var</span> sanziman = <span class="keyword">new</span> <span class="class-name">Sanziman</span>(<span class="string">"Otomatik"</span>, <span class="number">8</span>);
+
+<span class="keyword">var</span> araba = <span class="keyword">new</span> <span class="class-name">Araba</span>(<span class="string">"BMW"</span>, <span class="string">"320i"</span>, <span class="number">2024</span>, motor, sanziman);
+
+araba.Calistir();
+araba.Hizlan(<span class="number">50</span>);
+araba.Hizlan(<span class="number">40</span>);
+araba.BilgileriGoster();
+
+<span class="comment">// ✅ Motor değiştirme örneği - Esneklik!</span>
+<span class="keyword">var</span> elektrikMotor = <span class="keyword">new</span> <span class="class-name">Motor</span>(<span class="number">300</span>, <span class="string">"Elektrik"</span>, <span class="number">0</span>);
+<span class="keyword">var</span> elektrikliAraba = <span class="keyword">new</span> <span class="class-name">Araba</span>(<span class="string">"Tesla"</span>, <span class="string">"Model 3"</span>, <span class="number">2024</span>, elektrikMotor, sanziman);
+</pre>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ✅ Template Method Pattern - Open/Closed Principle
+                        <span class="code-badge">Strategy Pattern</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ SOLID: Open/Closed Principle - Genişletmeye açık, değişikliğe kapalı</span>
+<span class="comment">// Template Method Pattern kullanımı</span>
+
+<span class="comment">// Abstract base class - Template tanımlıyor</span>
+<span class="keyword">public abstract class</span> <span class="class-name">OdemeIslemi</span>
+{
+    <span class="comment">// ✅ Template Method - İşlem adımlarını belirler (değişikliğe kapalı)</span>
+    <span class="keyword">public void</span> OdemeYap(<span class="keyword">decimal</span> tutar)
+    {
+        <span class="keyword">if</span>(!OdemeDogrula(tutar))
+        {
+            Console.WriteLine(<span class="string">"❌ Ödeme doğrulanamadı!"</span>);
+            <span class="keyword">return</span>;
+        }
+        
+        <span class="keyword">if</span>(!BakiyeKontrol(tutar))
+        {
+            Console.WriteLine(<span class="string">"❌ Yetersiz bakiye!"</span>);
+            <span class="keyword">return</span>;
+        }
+        
+        <span class="comment">// ✅ Alt sınıfın implementasyonu çalışır (genişletmeye açık)</span>
+        OdemeyiGerceklestir(tutar);
+        
+        <span class="comment">// Ortak log işlemi</span>
+        OdemeKaydiTut(tutar);
+        
+        Console.WriteLine(<span class="string">"✅ Ödeme başarılı!"</span>);
+    }
+    
+    <span class="comment">// ✅ Hook methods - Alt sınıflar override edebilir (optional)</span>
+    <span class="keyword">protected virtual bool</span> OdemeDogrula(<span class="keyword">decimal</span> tutar)
+    {
+        <span class="keyword">return</span> tutar > <span class="number">0</span>;
+    }
+    
+    <span class="comment">// ✅ Abstract method - Alt sınıflar ZORUNLU implement eder</span>
+    <span class="keyword">protected abstract bool</span> BakiyeKontrol(<span class="keyword">decimal</span> tutar);
+    <span class="keyword">protected abstract void</span> OdemeyiGerceklestir(<span class="keyword">decimal</span> tutar);
+    
+    <span class="comment">// Ortak işlem</span>
+    <span class="keyword">private void</span> OdemeKaydiTut(<span class="keyword">decimal</span> tutar)
+    {
+        Console.WriteLine(<span class="string">$"[LOG] {DateTime.Now}: {tutar} TL ödeme yapıldı - {GetType().Name}"</span>);
+    }
+}
+
+<span class="comment">// ✅ Concrete class 1 - Kredi kartı ödemesi</span>
+<span class="keyword">public class</span> <span class="class-name">KrediKartiOdeme</span> : <span class="class-name">OdemeIslemi</span>
+{
+    <span class="keyword">private decimal</span> kartLimiti;
+    <span class="keyword">private decimal</span> kullanilanLimit;
+    <span class="keyword">public string</span> KartNo { <span class="keyword">get</span>; }
+    
+    <span class="keyword">public</span> <span class="class-name">KrediKartiOdeme</span>(<span class="keyword">string</span> kartNo, <span class="keyword">decimal</span> limit)
+    {
+        KartNo = kartNo;
+        kartLimiti = limit;
+        kullanilanLimit = <span class="number">0</span>;
+    }
+    
+    <span class="keyword">protected override bool</span> OdemeDogrula(<span class="keyword">decimal</span> tutar)
+    {
+        <span class="comment">// ✅ Base validation + ek kontrol</span>
+        <span class="keyword">if</span>(!<span class="keyword">base</span>.OdemeDogrula(tutar))
+            <span class="keyword">return false</span>;
+        
+        <span class="comment">// Kart no kontrolü</span>
+        <span class="keyword">if</span>(<span class="keyword">string</span>.IsNullOrEmpty(KartNo) || KartNo.Length != <span class="number">16</span>)
+        {
+            Console.WriteLine(<span class="string">"Geçersiz kart numarası!"</span>);
+            <span class="keyword">return false</span>;
+        }
+        
+        <span class="keyword">return true</span>;
+    }
+    
+    <span class="keyword">protected override bool</span> BakiyeKontrol(<span class="keyword">decimal</span> tutar)
+    {
+        <span class="keyword">return</span> (kartLimiti - kullanilanLimit) >= tutar;
+    }
+    
+    <span class="keyword">protected override void</span> OdemeyiGerceklestir(<span class="keyword">decimal</span> tutar)
+    {
+        kullanilanLimit += tutar;
+        Console.WriteLine(<span class="string">$"💳 Kredi kartından {tutar} TL çekildi."</span>);
+        Console.WriteLine(<span class="string">$"Kalan limit: {kartLimiti - kullanilanLimit} TL"</span>);
+    }
+}
+
+<span class="comment">// ✅ Concrete class 2 - Banka transferi</span>
+<span class="keyword">public class</span> <span class="class-name">BankaTransferi</span> : <span class="class-name">OdemeIslemi</span>
+{
+    <span class="keyword">private decimal</span> hesapBakiyesi;
+    <span class="keyword">public string</span> HesapNo { <span class="keyword">get</span>; }
+    
+    <span class="keyword">public</span> <span class="class-name">BankaTransferi</span>(<span class="keyword">string</span> hesapNo, <span class="keyword">decimal</span> bakiye)
+    {
+        HesapNo = hesapNo;
+        hesapBakiyesi = bakiye;
+    }
+    
+    <span class="keyword">protected override bool</span> BakiyeKontrol(<span class="keyword">decimal</span> tutar)
+    {
+        <span class="keyword">return</span> hesapBakiyesi >= tutar;
+    }
+    
+    <span class="keyword">protected override void</span> OdemeyiGerceklestir(<span class="keyword">decimal</span> tutar)
+    {
+        hesapBakiyesi -= tutar;
+        Console.WriteLine(<span class="string">$"🏦 Hesaptan {tutar} TL transfer edildi."</span>);
+        Console.WriteLine(<span class="string">$"Kalan bakiye: {hesapBakiyesi} TL"</span>);
+    }
+}
+
+<span class="comment">// ✅ Concrete class 3 - Dijital cüzdan (yeni eklendi - OCP!)</span>
+<span class="keyword">public class</span> <span class="class-name">DijiталCuzdan</span> : <span class="class-name">OdemeIslemi</span>
+{
+    <span class="keyword">private decimal</span> cüzdanBakiyesi;
+    <span class="keyword">public string</span> CuzdanId { <span class="keyword">get</span>; }
+    
+    <span class="keyword">public</span> <span class="class-name">DijitalCuzdan</span>(<span class="keyword">string</span> id, <span class="keyword">decimal</span> bakiye)
+    {
+        CuzdanId = id;
+        cüzdanBakiyesi = bakiye;
+    }
+    
+    <span class="keyword">protected override bool</span> BakiyeKontrol(<span class="keyword">decimal</span> tutar)
+    {
+        <span class="keyword">return</span> cüzdanBakiyesi >= tutar;
+    }
+    
+    <span class="keyword">protected override void</span> OdemeyiGerceklestir(<span class="keyword">decimal</span> tutar)
+    {
+        cüzdanBakiyesi -= tutar;
+        Console.WriteLine(<span class="string">$"📱 Dijital cüzdandan {tutar} TL ödendi."</span>);
+        Console.WriteLine(<span class="string">$"Kalan bakiye: {cüzdanBakiyesi} TL"</span>);
+    }
+}
+
+<span class="comment">// ✅ OCP - Mevcut kodu değiştirmeden yeni ödeme yöntemi eklendi!</span>
+<span class="comment">// ✅ LSP - Tüm ödeme sınıfları OdemeIslemi yerine kullanılabilir</span>
+
+<span class="comment">// Kullanım - Polymorphism:</span>
+<span class="class-name">List</span>&lt;<span class="class-name">OdemeIslemi</span>&gt; odemeler = <span class="keyword">new</span> <span class="class-name">List</span>&lt;<span class="class-name">OdemeIslemi</span>&gt;
+{
+    <span class="keyword">new</span> <span class="class-name">KrediKartiOdeme</span>(<span class="string">"1234567890123456"</span>, <span class="number">10000</span>),
+    <span class="keyword">new</span> <span class="class-name">BankaTransferi</span>(<span class="string">"TR123456"</span>, <span class="number">5000</span>),
+    <span class="keyword">new</span> <span class="class-name">DijitalCuzdan</span>(<span class="string">"DW-001"</span>, <span class="number">3000</span>)
+};
+
+<span class="comment">// ✅ Polymorphism - Her ödeme kendi implementasyonunu çalıştırır</span>
+<span class="keyword">foreach</span>(<span class="keyword">var</span> odeme <span class="keyword">in</span> odemeler)
+{
+    odeme.OdemeYap(<span class="number">500</span>);
+    Console.WriteLine();
+}
+</pre>
+                </div>
+            </div>
+
+            <!-- SOLID Best Practices -->
+            <div class="section">
+                <h2>✨ Kalıtım Best Practices - SOLID & Clean Code</h2>
+                
+                <div class="clean-code-box">
+                    <h4>📘 Robert C. Martin - Kalıtım Prensipleri</h4>
+                    <p>
+                        <strong>"Favor composition over inheritance"</strong> - Kalıtım yerine composition tercih et. 
+                        Kalıtım sadece IS-A ilişkisi varsa ve polimorfizm için gerekli ise kullanılmalıdır.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>"The Fragile Base Class Problem"</strong> - Base class'taki her değişiklik tüm alt 
+                        sınıfları etkiler. Bu yüzden base class'ı dikkatli tasarla ve nadiren değiştir.
+                    </p>
+                </div>
+
+                <div class="solid-grid">
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">1</span>
+                            IS-A Test
+                        </h4>
+                        <p>
+                            Kalıtım kullanmadan önce: "Bir X gerçekten bir Y midir?" sorusunu sor. 
+                            Penguen bir Kuş mudur? ✅ Evet. Araba bir Motor mudur? ❌ Hayır (HAS-A).
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">2</span>
+                            Shallow Hierarchy
+                        </h4>
+                        <p>
+                            Kalıtım derinliği 3-4 seviyeyi geçmemeli. Derin hiyerarşiler karmaşıklık yaratır. 
+                            Interface composition veya decorator pattern kullan.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">3</span>
+                            LSP Compliance
+                        </h4>
+                        <p>
+                            Alt sınıf, üst sınıfın contract'ını ihlal etmemeli. Precondition'ları güçlendiremez, 
+                            postcondition'ları zayıflatamaz. Exception fırlatma LSP ihlalidir.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">4</span>
+                            Abstract Base Classes
+                        </h4>
+                        <p>
+                            Concrete base class yerine abstract class veya interface kullan. Bu, bağımlılıkları 
+                            azaltır ve esneklik sağlar (Dependency Inversion).
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">5</span>
+                            Protected Members
+                        </h4>
+                        <p>
+                            protected member'ları minimum seviyede tut. Her protected member, sınıfın 
+                            public API'sine benzer şekilde korunmalı ve dikkatli kullanılmalıdır.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">6</span>
+                            Sealed When Done
+                        </h4>
+                        <p>
+                            Daha fazla türetilmemesi gereken sınıfları sealed yap. Bu, yanlışlıkla kalıtımı 
+                            ve LSP ihlallerini engeller.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="comparison-grid">
+                    <div class="comparison-card good">
+                        <h4>✅ Kalıtım Kullan</h4>
+                        <p>• IS-A ilişkisi var</p>
+                        <p>• Polimorfizm gerekli</p>
+                        <p>• Ortak davranış var</p>
+                        <p>• Template Method pattern</p>
+                        <p>• Strategy pattern</p>
+                        <p>• LSP sağlanabiliyor</p>
+                    </div>
+
+                    <div class="comparison-card bad">
+                        <h4>❌ Composition Kullan</h4>
+                        <p>• HAS-A ilişkisi var</p>
+                        <p>• Sadece kod paylaşımı için</p>
+                        <p>• Runtime'da değişiklik gerekli</p>
+                        <p>• Çoklu davranış kombinasyonu</p>
+                        <p>• Esneklik öncelikli</p>
+                        <p>• LSP sağlanamıyor</p>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Inheritance Smells (Kötü Kokular)</h4>
+                    <p><strong>❌ Refused Bequest:</strong> Alt sınıf üst sınıfın metodlarını kullanmıyor veya override edip exception fırlatıyor</p>
+                    <p><strong>❌ Inappropriate Intimacy:</strong> Alt sınıf üst sınıfın internal detaylarına çok bağımlı</p>
+                    <p><strong>❌ Parallel Inheritance:</strong> Bir sınıf hiyerarşisi değişince başka hiyerarşi de değişmeli</p>
+                    <p><strong>❌ Speculative Generality:</strong> "İleride lazım olur" diye gereksiz abstraction</p>
+                </div>
+            </div>
+
+            <!-- Faydalar -->
+            <div class="section">
+                <h2>🎁 SOLID + Clean Code + Inheritance Faydaları</h2>
+                
+                <div class="benefits-list">
+                    <ul>
+                        <li>
+                            <strong>🔄 Polimorfizm (Polymorphism):</strong> Kalıtım, polimorfizm kullanımına olanak 
+                            sağlar. Base class referansı ile farklı alt sınıf nesneleri kullanılabilir.
+                        </li>
+                        <li>
+                            <strong>📖 Open/Closed Principle:</strong> Mevcut kodu değiştirmeden (kapalı) yeni 
+                            sınıflar ekleyerek (açık) sistem genişletilebilir.
+                        </li>
+                        <li>
+                            <strong>♻️ Kod Yeniden Kullanımı:</strong> Ortak davranışlar base class'ta bir kez yazılır, 
+                            tüm alt sınıflar otomatik kullanır. DRY prensibi uygulanır.
+                        </li>
+                        <li>
+                            <strong>🎯 Liskov Substitution:</strong> Alt sınıflar üst sınıf yerine sorunsuz kullanılabilir. 
+                            Bu, güvenilir ve tahmin edilebilir kod yaratır.
+                        </li>
+                        <li>
+                            <strong>🏗️ Template Method Pattern:</strong> İskelet algoritma base class'ta tanımlanır, 
+                            detaylar alt sınıflarda implement edilir. Strategy pattern ile esneklik.
+                        </li>
+                        <li>
+                            <strong>📊 Organize Hiyerarşi:</strong> Domain kavramları net hiyerarşi ile modellenir. 
+                            Sınıflar arası ilişkiler açık ve anlaşılırdır.
+                        </li>
+                        <li>
+                            <strong>🧪 Test Edilebilirlik:</strong> Abstract base class ve interface kullanımı ile 
+                            mock nesneler oluşturulabilir. Unit test yazmak kolaylaşır.
+                        </li>
+                        <li>
+                            <strong>🔧 Kolay Bakım:</strong> Ortak davranış değişiklikleri base class'ta yapılır, 
+                            tüm alt sınıflara otomatik yansır. Single point of change.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Özet -->
+            <div class="section">
+                <h2>📝 Kapsamlı Özet</h2>
+                
+                <div class="definition-box">
+                    <h3>🎯 Inheritance + SOLID + Clean Code = Sürdürülebilir Mimari</h3>
+                    <p>
+                        <strong>Inheritance (Kalıtım)</strong> güçlü bir araçtır ancak dikkatli kullanılmalıdır. 
+                        SOLID prensipleri (özellikle LSP ve OCP) ve Clean Code kuralları ile birlikte uygulandığında, 
+                        esnek, bakımı kolay ve genişletilebilir sistemler oluşturur.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Altın Kurallar:</strong>
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>IS-A Test:</strong> "Bir X, gerçekten bir Y midir?" - Evet ise kalıtım kullan
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Favor Composition:</strong> HAS-A ilişkisinde kalıtım değil composition kullan
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>LSP Uyum:</strong> Alt sınıf, üst sınıfın yerine sorunsuz kullanılabilmeli
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Shallow Hierarchy:</strong> Maksimum 3-4 seviye derinlik, daha fazla ise tasarımı gözden geçir
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Abstract Base:</strong> Concrete yerine abstract class veya interface tercih et
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Open/Closed:</strong> Genişletmeye açık, değişikliğe kapalı tasarım yap
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Contract Preservation:</strong> Alt sınıf, üst sınıfın contract'ını ihlal etmemeli
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Protected Minimize:</strong> protected member'ları minimum seviyede tut
+                    </p>
+                </div>
+
+                <div class="clean-code-box">
+                    <h4>💎 Uncle Bob'dan Tavsiyeler</h4>
+                    <p>
+                        <strong>"The best inheritance hierarchies are those that never were."</strong> - En iyi kalıtım 
+                        hiyerarşileri hiç kullanılmayanlardır. Önce composition dene, kalıtım son çare olsun.
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <strong>"Liskov Substitution is the cornerstone of good OOP design."</strong> - LSP, iyi OOP 
+                        tasarımının temel taşıdır. LSP'ye uymayan kalıtım, anti-pattern'dir.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigasyon -->
+            <div class="nav-buttons">
+                <a href="encapsulation.html" class="nav-button prev">Encapsulation</a>
+                <a href="polymorphism.html" class="nav-button next">Polymorphism</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 C# OOP Eğitim Materyali - Inheritance (SOLID & Clean Code Edition)</p>
+            <p>Hazırlayan: OOP Eğitim Ekibi | LSP & OCP Uyumlu</p>
+        </footer>
+    </div>
+
+    <a href="#" class="scroll-top" title="Yukarı Çık">↑</a>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Scroll to top button
+        const scrollTop = document.querySelector('.scroll-top');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTop.style.display = 'flex';
+            } else {
+                scrollTop.style.display = 'none';
+            }
+        });
+
+        scrollTop.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

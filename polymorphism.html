@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polymorphism (Çok Biçimlilik) - C# OOP | SOLID & Clean Code</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #9775fa 0%, #845ef7 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        header .icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        .solid-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin: 5px 5px 5px 0;
+        }
+
+        .breadcrumb {
+            background: #f8f9fa;
+            padding: 15px 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #666;
+            margin: 0 10px;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section h2 {
+            color: #9775fa;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            border-bottom: 4px solid #9775fa;
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        .section h3 {
+            color: #845ef7;
+            font-size: 1.6em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .section p {
+            line-height: 1.9;
+            color: #333;
+            font-size: 1.15em;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .principle-box {
+            background: linear-gradient(135deg, #e7f5ff 0%, #d0ebff 100%);
+            border-left: 5px solid #339af0;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .principle-box h3 {
+            color: #1864ab;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .principle-box .principle-letter {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #339af0;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-right: 10px;
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, #e5dbff 0%, #d0bfff 100%);
+            border-left: 5px solid #9775fa;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .definition-box h3 {
+            color: #5f3dc4;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            border-left: 5px solid #51cf66;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .info-box h4 {
+            color: #2b8a3e;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fff3bf 0%, #ffe69c 100%);
+            border-left: 5px solid #fab005;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .warning-box h4 {
+            color: #e67700;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .clean-code-box {
+            background: linear-gradient(135deg, #d0bfff 0%, #b197fc 100%);
+            border-left: 5px solid #7950f2;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .clean-code-box h4 {
+            color: #5f3dc4;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .code-example {
+            background: #2d2d2d;
+            border-left: 4px solid #9775fa;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow-x: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .code-title {
+            background: #9775fa;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px 5px 0 0;
+            font-weight: bold;
+            margin: -25px -25px 20px -25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+        }
+
+        .code-example pre {
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #f8f8f2;
+            line-height: 1.6;
+            font-size: 0.95em;
+            margin: 0;
+        }
+
+        .keyword {
+            color: #569cd6;
+            font-weight: bold;
+        }
+
+        .class-name {
+            color: #4ec9b0;
+            font-weight: bold;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .comment {
+            color: #6a9955;
+            font-style: italic;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .comparison-card {
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .comparison-card.bad {
+            background: linear-gradient(135deg, #ff8787 0%, #ffb3b3 100%);
+            border: 3px solid #ff6b6b;
+        }
+
+        .comparison-card.good {
+            background: linear-gradient(135deg, #8ce99a 0%, #b3f5bc 100%);
+            border: 3px solid #51cf66;
+        }
+
+        .comparison-card h4 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .comparison-card.bad h4 {
+            color: #c92a2a;
+        }
+
+        .comparison-card.good h4 {
+            color: #2b8a3e;
+        }
+
+        .solid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .solid-card {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .solid-card:hover {
+            border-color: #9775fa;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(151, 117, 250, 0.3);
+        }
+
+        .solid-card h4 {
+            color: #9775fa;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .solid-card .letter-badge {
+            display: inline-flex;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #9775fa 0%, #845ef7 100%);
+            color: white;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.4em;
+            margin-right: 12px;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .type-card {
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .type-card:hover {
+            border-color: #9775fa;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(151, 117, 250, 0.2);
+        }
+
+        .type-card h4 {
+            color: #9775fa;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .benefits-list {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .benefits-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #9775fa;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .benefits-list li:hover {
+            transform: translateX(10px);
+        }
+
+        .benefits-list li strong {
+            color: #9775fa;
+            font-size: 1.1em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-button.prev::before {
+            content: "← ";
+        }
+
+        .nav-button.next::after {
+            content: " →";
+        }
+
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #9775fa 0%, #845ef7 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="icon">🎭</div>
+            <h1>Polymorphism</h1>
+            <p>Çok Biçimlilik - SOLID Prensipleri ve Clean Code ile</p>
+            <div style="margin-top: 20px;">
+                <span class="solid-badge">SOLID</span>
+                <span class="solid-badge">Clean Code</span>
+                <span class="solid-badge">Design Patterns</span>
+            </div>
+        </header>
+
+        <div class="breadcrumb">
+            <a href="index.html">🏠 Ana Sayfa</a>
+            <span>›</span>
+            <a href="encapsulation.html">Encapsulation</a>
+            <span>›</span>
+            <a href="inheritance.html">Inheritance</a>
+            <span>›</span>
+            <strong>Polymorphism (SOLID & Clean Code)</strong>
+        </div>
+
+        <div class="content">
+            <!-- Tanım -->
+            <div class="section">
+                <h2>📖 Polymorphism (Çok Biçimlilik) Nedir?</h2>
+                <p>
+                    Polymorphism (Çok Biçimlilik), Yunanca "poly" (çok) ve "morph" (biçim) kelimelerinden gelir ve 
+                    <strong>aynı arayüzün (interface) farklı şekillerde davranabilmesi</strong> anlamına gelir. 
+                    OOP'nin en güçlü özelliklerinden biridir ve <strong>SOLID prensiplerinin temel taşıdır</strong>.
+                </p>
+                <p>
+                    Robert C. Martin (Uncle Bob): <em>"Polimorfizm, bağımlılıkları tersine çevirmenin (Dependency Inversion) 
+                    ve Open/Closed prensibini uygulamanın temelidir. İyi tasarlanmış polimorfizm, if-else ve switch-case 
+                    bloklarını ortadan kaldırır."</em>
+                </p>
+                <p>
+                    Clean Code'da polimorfizm: <strong>"Tell, Don't Ask"</strong> prensibinin uygulanmasıdır. 
+                    Nesnenin tipini sorgulamak yerine, nesneye ne yapması gerektiğini söyleriz ve o kendi 
+                    davranışını uygular.
+                </p>
+
+                <div class="definition-box">
+                    <h3>🎯 Polymorphism'in Temel Kavramları</h3>
+                    <p>
+                        <strong>Compile-Time Polymorphism (Statik):</strong> Derleme zamanında belirlenir. Method 
+                        overloading (aşırı yükleme) ile gerçekleştirilir. Aynı isimde farklı parametreli metodlar.
+                    </p>
+                    <p style="margin-top: 12px;">
+                        <strong>Runtime Polymorphism (Dinamik):</strong> Çalışma zamanında belirlenir. Method overriding 
+                        (ezme) ve interface implementation ile gerçekleştirilir. virtual/override/abstract kullanılır.
+                    </p>
+                    <p style="margin-top: 12px;">
+                        <strong>Interface-Based Polymorphism:</strong> Interface'ler üzerinden farklı class'lar aynı 
+                        contract'ı implement eder. Dependency Inversion Principle'ın temelidir.
+                    </p>
+                    <p style="margin-top: 12px;">
+                        <strong>Late Binding (Geç Bağlama):</strong> Hangi metodun çalışacağı runtime'da belirlenir. 
+                        Bu esneklik ve genişletilebilirlik sağlar.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SOLID İlişkisi -->
+            <div class="section">
+                <h2>🏛️ Polymorphism ve SOLID Prensipleri</h2>
+                
+                <p>
+                    Polymorphism, SOLID prensiplerinin kalbidir. Her SOLID prensibi polimorfizm kullanımını teşvik eder 
+                    ve polimorfizm bu prensipleri uygulanabilir kılar.
+                </p>
+
+                <div class="solid-grid">
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">O</span>
+                            Open/Closed Principle
+                        </h4>
+                        <p>
+                            <strong>"Genişletmeye açık, değişikliğe kapalı"</strong>
+                            Polimorfizm ile yeni sınıflar ekleyerek (genişletme) mevcut kodu değiştirmeden 
+                            (kapalı) sistem genişletilebilir. if-else zincirleri yerine polimorfizm kullan.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">L</span>
+                            Liskov Substitution
+                        </h4>
+                        <p>
+                            <strong>"Alt sınıf, üst sınıf yerine kullanılabilir"</strong>
+                            Polimorfizm, LSP'nin uygulanmasıdır. Base class referansı ile farklı derived 
+                            class'lar kullanılabilir ve davranışları öngörülebilir olmalıdır.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">D</span>
+                            Dependency Inversion
+                        </h4>
+                        <p>
+                            <strong>"Abstraction'lara bağımlı ol"</strong>
+                            Interface-based polymorphism ile concrete class'lar yerine abstraction'lara 
+                            bağımlılık oluşturulur. Loose coupling sağlanır.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">S</span>
+                            Single Responsibility
+                        </h4>
+                        <p>
+                            Polimorfizm ile if-else'ler ortadan kalkar, her sınıf kendi davranışından sorumlu 
+                            olur. Strategy pattern ile her strateji ayrı sınıfta.
+                        </p>
+                    </div>
+
+                    <div class="solid-card">
+                        <h4>
+                            <span class="letter-badge">I</span>
+                            Interface Segregation
+                        </h4>
+                        <p>
+                            Küçük, spesifik interface'ler polimorfik davranış için kullanılır. Client'lar 
+                            sadece ihtiyaç duydukları interface'lere bağımlıdır.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="principle-box">
+                    <h3>
+                        <span class="principle-letter">O</span>
+                        Open/Closed Principle ve Polymorphism
+                    </h3>
+                    <p>
+                        <strong>Bertrand Meyer:</strong> "Yazılım varlıkları genişletmeye açık ama değişikliğe 
+                        kapalı olmalıdır." Bu prensibin en iyi uygulaması polimorfizmdir.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Anti-Pattern:</strong> Her yeni özellik için if-else veya switch-case eklemek. 
+                        Bu Open/Closed ihlalidir çünkü mevcut kodu değiştirmeniz gerekir.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Polimorfik Çözüm:</strong> Yeni bir class ekleyerek (interface implement ederek) 
+                        mevcut kodu hiç değiştirmeden sistemi genişletebilirsiniz. Strategy Pattern buna örnektir.
+                    </p>
+                </div>
+
+                <div class="principle-box">
+                    <h3>
+                        <span class="principle-letter">D</span>
+                        Dependency Inversion ve Polymorphism
+                    </h3>
+                    <p>
+                        <strong>Robert C. Martin:</strong> "High-level modüller low-level modüllere bağımlı 
+                        olmamalı. Her ikisi de abstraction'lara bağımlı olmalı."
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Interface-Based Polymorphism:</strong> Concrete class'lara değil, interface'lere 
+                        bağımlılık oluşturarak Dependency Inversion uygulanır. Test edilebilirlik ve esneklik artar.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Örnek:</strong> <code>PaymentProcessor</code> sınıfı <code>CreditCardPayment</code> 
+                        yerine <code>IPaymentMethod</code> interface'ine bağımlıdır. Yeni ödeme yöntemi eklemek 
+                        kolaylaşır.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Polimorfizm Türleri -->
+            <div class="section">
+                <h2>🔀 Polymorphism Türleri</h2>
+                
+                <div class="types-grid">
+                    <div class="type-card">
+                        <h4>1️⃣ Method Overloading</h4>
+                        <p>
+                            <strong>Compile-Time Polymorphism</strong> - Aynı isimde, farklı parametreli metodlar. 
+                            Derleme zamanında hangi metodun çağrılacağı belirlenir. Erken bağlama (early binding).
+                        </p>
+                        <p style="margin-top: 10px; color: #666;">
+                            Kullanım: Aynı işlemi farklı veri tipleri veya parametre sayıları ile yapmak.
+                        </p>
+                    </div>
+
+                    <div class="type-card">
+                        <h4>2️⃣ Method Overriding</h4>
+                        <p>
+                            <strong>Runtime Polymorphism</strong> - Base class'taki virtual metodun derived class'ta 
+                            override edilmesi. Çalışma zamanında (runtime) hangi metodun çalışacağı belirlenir.
+                        </p>
+                        <p style="margin-top: 10px; color: #666;">
+                            Kullanım: Kalıtım hiyerarşisinde davranışları özelleştirmek. virtual/override kullanılır.
+                        </p>
+                    </div>
+
+                    <div class="type-card">
+                        <h4>3️⃣ Interface Polymorphism</h4>
+                        <p>
+                            <strong>Contract-Based Polymorphism</strong> - Farklı class'lar aynı interface'i implement 
+                            eder. En esnek polimorfizm türü, Dependency Inversion'ın temelidir.
+                        </p>
+                        <p style="margin-top: 10px; color: #666;">
+                            Kullanım: Loose coupling, Strategy pattern, Dependency Injection, Unit testing.
+                        </p>
+                    </div>
+
+                    <div class="type-card">
+                        <h4>4️⃣ Operator Overloading</h4>
+                        <p>
+                            <strong>Operator Polymorphism</strong> - Operatörlerin (+, -, *, ==, vb.) farklı tipler 
+                            için farklı davranması. C#'ta özel sınıflar için custom davranış tanımlanabilir.
+                        </p>
+                        <p style="margin-top: 10px; color: #666;">
+                            Kullanım: Value Object'ler, matematiksel işlemler, karşılaştırmalar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kötü Tasarım -->
+            <div class="section">
+                <h2>🚫 Anti-Pattern: Polymorphism Olmadan - if-else Hell</h2>
+                
+                <div class="warning-box">
+                    <h4>⚠️ Code Smell: Type Checking & Switch Statements</h4>
+                    <p>
+                        Tip kontrolü (type checking) ve switch-case blokları, polimorfizm eksikliğinin belirtisidir. 
+                        Bu yaklaşım Open/Closed Principle'ı ihlal eder ve bakımı zorlaştırır.
+                    </p>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ❌ Anti-Pattern: Type Checking ile Ödeme Sistemi
+                        <span class="code-badge">OCP Violation</span>
+                    </div>
+                    <pre>
+<span class="comment">// ❌ KÖTÜ TASARIM - Polimorfizm yok, if-else zinciri var!</span>
+
+<span class="comment">// Enum ile ödeme tipleri (kötü yaklaşım)</span>
+<span class="keyword">public enum</span> <span class="class-name">OdemeTipi</span>
+{
+    KrediKarti,
+    BankaHavalesi,
+    Nakit,
+    DijitalCuzdan,
+    Kripto  <span class="comment">// ❌ Yeni tip eklemek tüm kodu değiştirir!</span>
+}
+
+<span class="comment">// ❌ God Class - Her şeyi yapan, çok fazla sorumluluğu olan sınıf</span>
+<span class="keyword">public class</span> <span class="class-name">OdemeIslemi</span>
+{
+    <span class="comment">// ❌ ANTI-PATTERN: Type checking ile dal budak if-else!</span>
+    <span class="keyword">public void</span> OdemeYap(<span class="class-name">OdemeTipi</span> tip, <span class="keyword">decimal</span> tutar, <span class="keyword">string</span> bilgi)
+    {
+        <span class="comment">// ❌ Open/Closed ihlali - Her yeni ödeme tipi için bu metodu değiştirmek gerekiyor!</span>
+        <span class="keyword">if</span>(tip == <span class="class-name">OdemeTipi</span>.KrediKarti)
+        {
+            <span class="comment">// Kredi kartı işlemleri</span>
+            Console.WriteLine(<span class="string">"Kredi kartı bilgileri doğrulanıyor..."</span>);
+            <span class="keyword">string</span>[] kartBilgi = bilgi.Split(<span class="string">','</span>);
+            <span class="keyword">if</span>(kartBilgi.Length != <span class="number">3</span>)
+            {
+                <span class="keyword">throw new</span> <span class="class-name">Exception</span>(<span class="string">"Geçersiz kart bilgisi"</span>);
+            }
+            <span class="keyword">string</span> kartNo = kartBilgi[<span class="number">0</span>];
+            <span class="keyword">string</span> cvv = kartBilgi[<span class="number">1</span>];
+            <span class="keyword">string</span> sonKullanma = kartBilgi[<span class="number">2</span>];
+            
+            <span class="comment">// Kart doğrulama logic...</span>
+            Console.WriteLine(<span class="string">$"Kredi kartından {tutar} TL çekildi."</span>);
+        }
+        <span class="keyword">else if</span>(tip == <span class="class-name">OdemeTipi</span>.BankaHavalesi)
+        {
+            <span class="comment">// Banka havalesi işlemleri</span>
+            Console.WriteLine(<span class="string">"IBAN doğrulanıyor..."</span>);
+            <span class="keyword">if</span>(bilgi.Length != <span class="number">26</span>)
+            {
+                <span class="keyword">throw new</span> <span class="class-name">Exception</span>(<span class="string">"Geçersiz IBAN"</span>);
+            }
+            Console.WriteLine(<span class="string">$"Banka hesabından {tutar} TL transfer edildi."</span>);
+        }
+        <span class="keyword">else if</span>(tip == <span class="class-name">OdemeTipi</span>.Nakit)
+        {
+            <span class="comment">// Nakit işlemleri</span>
+            Console.WriteLine(<span class="string">$"Nakit {tutar} TL alındı."</span>);
+        }
+        <span class="keyword">else if</span>(tip == <span class="class-name">OdemeTipi</span>.DijitalCuzdan)
+        {
+            <span class="comment">// Dijital cüzdan işlemleri</span>
+            Console.WriteLine(<span class="string">"Dijital cüzdan bağlantısı kuruluyor..."</span>);
+            Console.WriteLine(<span class="string">$"Dijital cüzdandan {tutar} TL ödendi."</span>);
+        }
+        <span class="keyword">else if</span>(tip == <span class="class-name">OdemeTipi</span>.Kripto)  <span class="comment">// ❌ Yeni eklendi - TÜM METOT DEĞİŞTİ!</span>
+        {
+            <span class="comment">// Kripto işlemleri</span>
+            Console.WriteLine(<span class="string">"Blockchain'e bağlanılıyor..."</span>);
+            Console.WriteLine(<span class="string">$"Kripto ile {tutar} TL ödendi."</span>);
+        }
+        <span class="keyword">else</span>
+        {
+            <span class="keyword">throw new</span> <span class="class-name">NotSupportedException</span>(<span class="string">"Desteklenmeyen ödeme tipi!"</span>);
+        }
+        
+        <span class="comment">// ❌ Ortak işlemler her dalda tekrarlanıyor (DRY ihlali)</span>
+        KayitTut(tip, tutar);
+        EmailGonder(tip, tutar);
+    }
+    
+    <span class="comment">// ❌ Başka metodlarda da aynı if-else zincirleri!</span>
+    <span class="keyword">public void</span> OdemeIptalEt(<span class="class-name">OdemeTipi</span> tip, <span class="keyword">decimal</span> tutar)
+    {
+        <span class="keyword">if</span>(tip == <span class="class-name">OdemeTipi</span>.KrediKarti)
+        {
+            Console.WriteLine(<span class="string">"Kredi kartı iadesi yapılıyor..."</span>);
+        }
+        <span class="keyword">else if</span>(tip == <span class="class-name">OdemeTipi</span>.BankaHavalesi)
+        {
+            Console.WriteLine(<span class="string">"Banka havalesi geri gönderiliyor..."</span>);
+        }
+        <span class="comment">// ... ve bu böyle devam ediyor ❌</span>
+    }
+    
+    <span class="comment">// ❌ Yine aynı if-else'ler!</span>
+    <span class="keyword">public decimal</span> KomisyonHesapla(<span class="class-name">OdemeTipi</span> tip, <span class="keyword">decimal</span> tutar)
+    {
+        <span class="keyword">if</span>(tip == <span class="class-name">OdemeTipi</span>.KrediKarti)
+            <span class="keyword">return</span> tutar * <span class="number">0.02m</span>;  <span class="comment">// %2</span>
+        <span class="keyword">else if</span>(tip == <span class="class-name">OdemeTipi</span>.BankaHavalesi)
+            <span class="keyword">return</span> tutar * <span class="number">0.01m</span>;  <span class="comment">// %1</span>
+        <span class="keyword">else if</span>(tip == <span class="class-name">OdemeTipi</span>.Nakit)
+            <span class="keyword">return</span> <span class="number">0</span>;
+        <span class="comment">// ... ❌</span>
+        
+        <span class="keyword">return</span> <span class="number">0</span>;
+    }
+    
+    <span class="keyword">private void</span> KayitTut(<span class="class-name">OdemeTipi</span> tip, <span class="keyword">decimal</span> tutar) { }
+    <span class="keyword">private void</span> EmailGonder(<span class="class-name">OdemeTipi</span> tip, <span class="keyword">decimal</span> tutar) { }
+}
+
+<span class="comment">// ❌ KULLANIM - Magic string'ler, tip güvenliği yok</span>
+<span class="keyword">var</span> odeme = <span class="keyword">new</span> <span class="class-name">OdemeIslemi</span>();
+odeme.OdemeYap(<span class="class-name">OdemeTipi</span>.KrediKarti, <span class="number">500</span>, <span class="string">"1234567890123456,123,12/25"</span>);  <span class="comment">// ❌ Magic string!</span>
+
+<span class="comment">// ❌ SORUNLAR:</span>
+<span class="comment">// 1. Open/Closed ihlali - Her yeni ödeme tipi tüm metotları değiştirir</span>
+<span class="comment">// 2. Single Responsibility ihlali - Bir sınıf tüm ödeme tiplerini biliyor</span>
+<span class="comment">// 3. DRY ihlali - Aynı if-else zincirleri her metodda tekrarlanıyor</span>
+<span class="comment">// 4. Maintainability - Bakımı çok zor, hata riski yüksek</span>
+<span class="comment">// 5. Testability - Unit test yazmak neredeyse imkansız</span>
+<span class="comment">// 6. Coupling - Tüm ödeme tipleri tek sınıfa sıkı bağımlı (tight coupling)</span>
+<span class="comment">// 7. God Class - Tek sınıf çok fazla sorumluluk taşıyor</span>
+</pre>
+                </div>
+
+                <div class="info-box">
+                    <h4>🔍 Bu Tasarımın Kritik Sorunları:</h4>
+                    <p><strong>❌ OCP İhlali:</strong> Yeni ödeme tipi eklemek için mevcut kodu değiştirmek gerekiyor</p>
+                    <p><strong>❌ God Class:</strong> OdemeIslemi sınıfı tüm ödeme tiplerinin detaylarını biliyor</p>
+                    <p><strong>❌ Type Checking:</strong> if-else ve switch-case blokları polimorfizm eksikliğini gösterir</p>
+                    <p><strong>❌ Code Duplication:</strong> Aynı tip kontrolü birçok metodda tekrarlanıyor</p>
+                    <p><strong>❌ Magic Strings:</strong> Ödeme bilgileri string olarak parse ediliyor, tip güvenliği yok</p>
+                    <p><strong>❌ Fragile Code:</strong> Bir değişiklik birçok yeri etkiliyor, hata riski yüksek</p>
+                </div>
+            </div>
+
+            <!-- İyi Tasarım - Polimorfik -->
+            <div class="section">
+                <h2>✅ Clean Design: Polymorphism ile Strategy Pattern</h2>
+                
+                <div class="info-box">
+                    <h4>💡 Strategy Pattern: Polimorfizm + SOLID + Clean Code</h4>
+                    <p>
+                        Strategy Pattern, polimorfizmin en yaygın kullanım alanıdır. Her ödeme yöntemi ayrı bir 
+                        class olur, hepsi aynı interface'i implement eder. Open/Closed'a uygun, test edilebilir, 
+                        bakımı kolay tasarım.
+                    </p>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ✅ Strategy Pattern: Interface-Based Polymorphism
+                        <span class="code-badge">SOLID Compliant</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ DOĞRU TASARIM - Interface-based Polymorphism</span>
+
+<span class="comment">// ✅ Interface - Ödeme contract'ı (Dependency Inversion)</span>
+<span class="keyword">public interface</span> <span class="class-name">IOdemeYontemi</span>
+{
+    <span class="keyword">string</span> YontemAdi { <span class="keyword">get</span>; }
+    <span class="keyword">bool</span> OdemeYap(<span class="keyword">decimal</span> tutar);
+    <span class="keyword">bool</span> OdemeIptalEt(<span class="keyword">decimal</span> tutar);
+    <span class="keyword">decimal</span> KomisyonHesapla(<span class="keyword">decimal</span> tutar);
+}
+
+<span class="comment">// ✅ Base abstract class - Ortak davranışlar (Template Method Pattern)</span>
+<span class="keyword">public abstract class</span> <span class="class-name">OdemeYontemiBase</span> : <span class="class-name">IOdemeYontemi</span>
+{
+    <span class="keyword">public abstract string</span> YontemAdi { <span class="keyword">get</span>; }
+    <span class="keyword">protected readonly</span> <span class="class-name">ILoggerService</span> logger;
+    <span class="keyword">protected readonly</span> <span class="class-name">INotificationService</span> notification;
+    
+    <span class="keyword">protected</span> <span class="class-name">OdemeYontemiBase</span>(<span class="class-name">ILoggerService</span> logger, <span class="class-name">INotificationService</span> notification)
+    {
+        <span class="keyword">this</span>.logger = logger ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(logger));
+        <span class="keyword">this</span>.notification = notification ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(notification));
+    }
+    
+    <span class="comment">// ✅ Template Method - İşlem akışı sabit, detaylar alt sınıflarda</span>
+    <span class="keyword">public bool</span> OdemeYap(<span class="keyword">decimal</span> tutar)
+    {
+        <span class="comment">// Guard clause - Erken return</span>
+        <span class="keyword">if</span>(tutar <= <span class="number">0</span>)
+        {
+            logger.LogError(<span class="string">$"Geçersiz tutar: {tutar}"</span>);
+            <span class="keyword">return false</span>;
+        }
+        
+        logger.LogInfo(<span class="string">$"{YontemAdi} ile ödeme başlatılıyor: {tutar} TL"</span>);
+        
+        <span class="comment">// ✅ Abstract method - Alt sınıflar implement eder (Polymorphism!)</span>
+        <span class="keyword">if</span>(!OdemeDogrula(tutar))
+        {
+            logger.LogError(<span class="string">"Ödeme doğrulanamadı"</span>);
+            <span class="keyword">return false</span>;
+        }
+        
+        <span class="keyword">if</span>(!OdemeyiGerceklestir(tutar))
+        {
+            logger.LogError(<span class="string">"Ödeme gerçekleştirilemedi"</span>);
+            <span class="keyword">return false</span>;
+        }
+        
+        <span class="comment">// Ortak işlemler</span>
+        <span class="keyword">decimal</span> komisyon = KomisyonHesapla(tutar);
+        logger.LogInfo(<span class="string">$"Ödeme başarılı. Komisyon: {komisyon} TL"</span>);
+        notification.BildirimGonder(<span class="string">$"{YontemAdi} ile {tutar} TL ödeme yapıldı"</span>);
+        
+        <span class="keyword">return true</span>;
+    }
+    
+    <span class="comment">// ✅ Hook method - Alt sınıflar override edebilir (optional)</span>
+    <span class="keyword">protected virtual bool</span> OdemeDogrula(<span class="keyword">decimal</span> tutar)
+    {
+        <span class="keyword">return true</span>;  <span class="comment">// Varsayılan: Her ödeme geçerli</span>
+    }
+    
+    <span class="comment">// ✅ Abstract - Alt sınıflar ZORUNLU implement eder</span>
+    <span class="keyword">protected abstract bool</span> OdemeyiGerceklestir(<span class="keyword">decimal</span> tutar);
+    
+    <span class="keyword">public abstract bool</span> OdemeIptalEt(<span class="keyword">decimal</span> tutar);
+    <span class="keyword">public abstract decimal</span> KomisyonHesapla(<span class="keyword">decimal</span> tutar);
+}
+
+<span class="comment">// ✅ Concrete Strategy 1 - Kredi Kartı</span>
+<span class="keyword">public class</span> <span class="class-name">KrediKartiOdeme</span> : <span class="class-name">OdemeYontemiBase</span>
+{
+    <span class="keyword">public override string</span> YontemAdi => <span class="string">"Kredi Kartı"</span>;
+    
+    <span class="keyword">private readonly string</span> kartNo;
+    <span class="keyword">private readonly string</span> cvv;
+    <span class="keyword">private readonly string</span> sonKullanma;
+    
+    <span class="comment">// ✅ Dependency Injection - Constructor</span>
+    <span class="keyword">public</span> <span class="class-name">KrediKartiOdeme</span>(
+        <span class="keyword">string</span> kartNo, 
+        <span class="keyword">string</span> cvv, 
+        <span class="keyword">string</span> sonKullanma,
+        <span class="class-name">ILoggerService</span> logger, 
+        <span class="class-name">INotificationService</span> notification) 
+        : <span class="keyword">base</span>(logger, notification)
+    {
+        <span class="comment">// ✅ Validasyon - Constructor'da</span>
+        <span class="keyword">this</span>.kartNo = kartNo ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(kartNo));
+        <span class="keyword">this</span>.cvv = cvv ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(cvv));
+        <span class="keyword">this</span>.sonKullanma = sonKullanma ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(sonKullanma));
+        
+        <span class="keyword">if</span>(kartNo.Length != <span class="number">16</span>)
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"Kart numarası 16 haneli olmalı"</span>);
+        
+        <span class="keyword">if</span>(cvv.Length != <span class="number">3</span>)
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"CVV 3 haneli olmalı"</span>);
+    }
+    
+    <span class="keyword">protected override bool</span> OdemeDogrula(<span class="keyword">decimal</span> tutar)
+    {
+        <span class="comment">// ✅ Kredi kartına özel doğrulama</span>
+        logger.LogInfo(<span class="string">"Kredi kartı doğrulanıyor..."</span>);
+        
+        <span class="comment">// Gerçek dünyada: Banka API'sine istek</span>
+        <span class="keyword">bool</span> kartGecerli = KartDogrulamaYap();
+        <span class="keyword">bool</span> limitYeterli = LimitKontrolEt(tutar);
+        
+        <span class="keyword">return</span> kartGecerli && limitYeterli;
+    }
+    
+    <span class="keyword">protected override bool</span> OdemeyiGerceklestir(<span class="keyword">decimal</span> tutar)
+    {
+        logger.LogInfo(<span class="string">$"Kredi kartından {tutar} TL çekiliyor..."</span>);
+        
+        <span class="comment">// Gerçek dünyada: Ödeme gateway'e istek</span>
+        <span class="keyword">bool</span> basarili = OdemeGatewayIslemi(tutar);
+        
+        <span class="keyword">if</span>(basarili)
+            logger.LogInfo(<span class="string">"Kredi kartı ödemesi başarılı"</span>);
+        
+        <span class="keyword">return</span> basarili;
+    }
+    
+    <span class="keyword">public override bool</span> OdemeIptalEt(<span class="keyword">decimal</span> tutar)
+    {
+        logger.LogInfo(<span class="string">$"Kredi kartı iadesi: {tutar} TL"</span>);
+        <span class="comment">// İade işlemi...</span>
+        <span class="keyword">return true</span>;
+    }
+    
+    <span class="keyword">public override decimal</span> KomisyonHesapla(<span class="keyword">decimal</span> tutar)
+    {
+        <span class="keyword">return</span> tutar * <span class="number">0.02m</span>;  <span class="comment">// %2 komisyon</span>
+    }
+    
+    <span class="comment">// ✅ Private helper methods - İç implementasyon</span>
+    <span class="keyword">private bool</span> KartDogrulamaYap() => <span class="keyword">true</span>;  <span class="comment">// Simülasyon</span>
+    <span class="keyword">private bool</span> LimitKontrolEt(<span class="keyword">decimal</span> tutar) => <span class="keyword">true</span>;
+    <span class="keyword">private bool</span> OdemeGatewayIslemi(<span class="keyword">decimal</span> tutar) => <span class="keyword">true</span>;
+}
+
+<span class="comment">// ✅ Concrete Strategy 2 - Banka Havalesi</span>
+<span class="keyword">public class</span> <span class="class-name">BankaHavalesiOdeme</span> : <span class="class-name">OdemeYontemiBase</span>
+{
+    <span class="keyword">public override string</span> YontemAdi => <span class="string">"Banka Havalesi"</span>;
+    
+    <span class="keyword">private readonly string</span> iban;
+    
+    <span class="keyword">public</span> <span class="class-name">BankaHavalesiOdeme</span>(
+        <span class="keyword">string</span> iban, 
+        <span class="class-name">ILoggerService</span> logger, 
+        <span class="class-name">INotificationService</span> notification) 
+        : <span class="keyword">base</span>(logger, notification)
+    {
+        <span class="keyword">this</span>.iban = iban ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(iban));
+        
+        <span class="keyword">if</span>(iban.Length != <span class="number">26</span> || !iban.StartsWith(<span class="string">"TR"</span>))
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"Geçersiz IBAN formatı"</span>);
+    }
+    
+    <span class="keyword">protected override bool</span> OdemeyiGerceklestir(<span class="keyword">decimal</span> tutar)
+    {
+        logger.LogInfo(<span class="string">$"Banka havalesi yapılıyor: {tutar} TL → {iban}"</span>);
+        <span class="comment">// Havale işlemi...</span>
+        <span class="keyword">return true</span>;
+    }
+    
+    <span class="keyword">public override bool</span> OdemeIptalEt(<span class="keyword">decimal</span> tutar)
+    {
+        logger.LogInfo(<span class="string">$"Havale geri çekiliyor: {tutar} TL"</span>);
+        <span class="keyword">return true</span>;
+    }
+    
+    <span class="keyword">public override decimal</span> KomisyonHesapla(<span class="keyword">decimal</span> tutar)
+    {
+        <span class="keyword">return</span> tutar * <span class="number">0.01m</span>;  <span class="comment">// %1 komisyon</span>
+    }
+}
+
+<span class="comment">// ✅ Concrete Strategy 3 - Dijital Cüzdan (yeni eklendi - OCP!)</span>
+<span class="keyword">public class</span> <span class="class-name">DijitalCuzdanOdeme</span> : <span class="class-name">OdemeYontemiBase</span>
+{
+    <span class="keyword">public override string</span> YontemAdi => <span class="string">"Dijital Cüzdan"</span>;
+    
+    <span class="keyword">private readonly string</span> cuzdanId;
+    <span class="keyword">private readonly string</span> apiKey;
+    
+    <span class="keyword">public</span> <span class="class-name">DijitalCuzdanOdeme</span>(
+        <span class="keyword">string</span> cuzdanId, 
+        <span class="keyword">string</span> apiKey,
+        <span class="class-name">ILoggerService</span> logger, 
+        <span class="class-name">INotificationService</span> notification) 
+        : <span class="keyword">base</span>(logger, notification)
+    {
+        <span class="keyword">this</span>.cuzdanId = cuzdanId ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(cuzdanId));
+        <span class="keyword">this</span>.apiKey = apiKey ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(apiKey));
+    }
+    
+    <span class="keyword">protected override bool</span> OdemeyiGerceklestir(<span class="keyword">decimal</span> tutar)
+    {
+        logger.LogInfo(<span class="string">$"Dijital cüzdan API'sine bağlanılıyor..."</span>);
+        logger.LogInfo(<span class="string">$"Cüzdan ID: {cuzdanId}, Tutar: {tutar} TL"</span>);
+        <span class="comment">// API çağrısı...</span>
+        <span class="keyword">return true</span>;
+    }
+    
+    <span class="keyword">public override bool</span> OdemeIptalEt(<span class="keyword">decimal</span> tutar)
+    {
+        logger.LogInfo(<span class="string">$"Dijital cüzdan iadesi: {tutar} TL"</span>);
+        <span class="keyword">return true</span>;
+    }
+    
+    <span class="keyword">public override decimal</span> KomisyonHesapla(<span class="keyword">decimal</span> tutar)
+    {
+        <span class="keyword">return</span> tutar * <span class="number">0.005m</span>;  <span class="comment">// %0.5 komisyon</span>
+    }
+}
+
+<span class="comment">// ✅ Context - Ödeme işlemcisi (Strategy Pattern)</span>
+<span class="keyword">public class</span> <span class="class-name">OdemeIslemcisi</span>
+{
+    <span class="comment">// ✅ Dependency Inversion - Interface'e bağımlı, concrete class'a değil!</span>
+    <span class="keyword">private</span> <span class="class-name">IOdemeYontemi</span> odemeYontemi;
+    
+    <span class="comment">// ✅ Strategy değiştirilebilir (runtime polymorphism)</span>
+    <span class="keyword">public void</span> SetOdemeYontemi(<span class="class-name">IOdemeYontemi</span> yontem)
+    {
+        odemeYontemi = yontem ?? <span class="keyword">throw new</span> <span class="class-name">ArgumentNullException</span>(<span class="keyword">nameof</span>(yontem));
+    }
+    
+    <span class="comment">// ✅ Polymorphic method call - Hangi implementation olduğunu bilmiyoruz!</span>
+    <span class="keyword">public bool</span> OdemeYap(<span class="keyword">decimal</span> tutar)
+    {
+        <span class="keyword">if</span>(odemeYontemi == <span class="keyword">null</span>)
+            <span class="keyword">throw new</span> <span class="class-name">InvalidOperationException</span>(<span class="string">"Ödeme yöntemi seçilmedi!"</span>);
+        
+        <span class="comment">// ✅ POLYMORPHISM - Runtime'da hangi metod çalışacak belirleniyor!</span>
+        <span class="keyword">return</span> odemeYontemi.OdemeYap(tutar);
+    }
+}
+</pre>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        💼 Kullanım - Polymorphism Avantajları
+                        <span class="code-badge">Clean & Flexible</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ Dependency Injection - Service'leri oluştur</span>
+<span class="class-name">ILoggerService</span> logger = <span class="keyword">new</span> <span class="class-name">ConsoleLogger</span>();
+<span class="class-name">INotificationService</span> notification = <span class="keyword">new</span> <span class="class-name">EmailNotification</span>();
+
+<span class="comment">// ✅ Strategy nesnelerini oluştur</span>
+<span class="class-name">IOdemeYontemi</span> krediKarti = <span class="keyword">new</span> <span class="class-name">KrediKartiOdeme</span>(
+    <span class="string">"1234567890123456"</span>, 
+    <span class="string">"123"</span>, 
+    <span class="string">"12/25"</span>, 
+    logger, 
+    notification
+);
+
+<span class="class-name">IOdemeYontemi</span> bankaHavalesi = <span class="keyword">new</span> <span class="class-name">BankaHavalesiOdeme</span>(
+    <span class="string">"TR123456789012345678901234"</span>, 
+    logger, 
+    notification
+);
+
+<span class="class-name">IOdemeYontemi</span> dijitalCuzdan = <span class="keyword">new</span> <span class="class-name">DijitalCuzdanOdeme</span>(
+    <span class="string">"WALLET-12345"</span>, 
+    <span class="string">"api-key-secret"</span>, 
+    logger, 
+    notification
+);
+
+<span class="comment">// ✅ Context - Ödeme işlemcisi</span>
+<span class="keyword">var</span> islemci = <span class="keyword">new</span> <span class="class-name">OdemeIslemcisi</span>();
+
+<span class="comment">// ✅ POLYMORPHISM - Runtime'da strategy değişiyor!</span>
+islemci.SetOdemeYontemi(krediKarti);
+islemci.OdemeYap(<span class="number">500</span>);  <span class="comment">// Kredi kartı çalışır</span>
+
+islemci.SetOdemeYontemi(bankaHavalesi);
+islemci.OdemeYap(<span class="number">1000</span>);  <span class="comment">// Banka havalesi çalışır</span>
+
+islemci.SetOdemeYontemi(dijitalCuzdan);
+islemci.OdemeYap(<span class="number">250</span>);  <span class="comment">// Dijital cüzdan çalışır</span>
+
+<span class="comment">// ✅ POLYMORPHIC COLLECTION - Hepsi IOdemeYontemi tipinde!</span>
+<span class="class-name">List</span>&lt;<span class="class-name">IOdemeYontemi</span>&gt; odemeYontemleri = <span class="keyword">new</span> <span class="class-name">List</span>&lt;<span class="class-name">IOdemeYontemi</span>&gt;
+{
+    krediKarti,
+    bankaHavalesi,
+    dijitalCuzdan
+};
+
+<span class="comment">// ✅ POLYMORPHISM - Her nesne kendi davranışını gösterir!</span>
+<span class="keyword">foreach</span>(<span class="keyword">var</span> yontem <span class="keyword">in</span> odemeYontemleri)
+{
+    Console.WriteLine(<span class="string">$"\n{yontem.YontemAdi} komisyon: {yontem.KomisyonHesapla(1000):C}"</span>);
+}
+
+<span class="comment">// ✅ AVANTAJLAR:</span>
+<span class="comment">// 1. Open/Closed - Yeni ödeme yöntemi eklemek için mevcut kod değişmez</span>
+<span class="comment">// 2. Single Responsibility - Her ödeme yöntemi kendi sınıfında</span>
+<span class="comment">// 3. Dependency Inversion - Interface'e bağımlılık, concrete class'a değil</span>
+<span class="comment">// 4. Testability - Her strategy ayrı test edilebilir, mock'lanabilir</span>
+<span class="comment">// 5. Flexibility - Runtime'da strategy değiştirilebilir</span>
+<span class="comment">// 6. Clean Code - if-else yok, her class kendi işinden sorumlu</span>
+<span class="comment">// 7. Maintainability - Bakımı kolay, her değişiklik izole</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Method Overloading -->
+            <div class="section">
+                <h2>🔢 Method Overloading - Compile-Time Polymorphism</h2>
+                
+                <div class="clean-code-box">
+                    <h4>📘 Clean Code: Overloading Best Practices</h4>
+                    <p>
+                        Method overloading, aynı işlemi farklı parametre tipleri veya sayıları ile yapmak için kullanılır. 
+                        Clean Code'da overloading, API'yi kullanıcı dostu yapar ve esneklik sağlar.
+                    </p>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        🔢 Method Overloading - Hesap Makinesi Örneği
+                        <span class="code-badge">Compile-Time</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ Method Overloading - Aynı isim, farklı parametreler</span>
+
+<span class="keyword">public class</span> <span class="class-name">Hesaplayici</span>
+{
+    <span class="comment">// ✅ Overload 1 - İki integer toplama</span>
+    <span class="keyword">public int</span> Topla(<span class="keyword">int</span> a, <span class="keyword">int</span> b)
+    {
+        Console.WriteLine(<span class="string">"int + int çağrıldı"</span>);
+        <span class="keyword">return</span> a + b;
+    }
+    
+    <span class="comment">// ✅ Overload 2 - Üç integer toplama</span>
+    <span class="keyword">public int</span> Topla(<span class="keyword">int</span> a, <span class="keyword">int</span> b, <span class="keyword">int</span> c)
+    {
+        Console.WriteLine(<span class="string">"int + int + int çağrıldı"</span>);
+        <span class="keyword">return</span> a + b + c;
+    }
+    
+    <span class="comment">// ✅ Overload 3 - İki double toplama</span>
+    <span class="keyword">public double</span> Topla(<span class="keyword">double</span> a, <span class="keyword">double</span> b)
+    {
+        Console.WriteLine(<span class="string">"double + double çağrıldı"</span>);
+        <span class="keyword">return</span> a + b;
+    }
+    
+    <span class="comment">// ✅ Overload 4 - Decimal toplama (para hesapları için)</span>
+    <span class="keyword">public decimal</span> Topla(<span class="keyword">decimal</span> a, <span class="keyword">decimal</span> b)
+    {
+        Console.WriteLine(<span class="string">"decimal + decimal çağrıldı"</span>);
+        <span class="keyword">return</span> a + b;
+    }
+    
+    <span class="comment">// ✅ Overload 5 - Dizi toplama (params keyword)</span>
+    <span class="keyword">public int</span> Topla(<span class="keyword">params int</span>[] sayilar)
+    {
+        Console.WriteLine(<span class="string">$"params int[] çağrıldı - {sayilar.Length} eleman"</span>);
+        <span class="keyword">return</span> sayilar.Sum();
+    }
+    
+    <span class="comment">// ✅ Overload 6 - String birleştirme (farklı dönüş tipi değil, farklı parametre!)</span>
+    <span class="keyword">public string</span> Topla(<span class="keyword">string</span> a, <span class="keyword">string</span> b)
+    {
+        Console.WriteLine(<span class="string">"string + string çağrıldı"</span>);
+        <span class="keyword">return</span> a + b;
+    }
+}
+
+<span class="comment">// ✅ KULLANIM - Derleyici hangi metodun çağrılacağını belirler</span>
+<span class="keyword">var</span> hesap = <span class="keyword">new</span> <span class="class-name">Hesaplayici</span>();
+
+<span class="keyword">int</span> sonuc1 = hesap.Topla(<span class="number">5</span>, <span class="number">3</span>);                    <span class="comment">// int + int → 8</span>
+<span class="keyword">int</span> sonuc2 = hesap.Topla(<span class="number">5</span>, <span class="number">3</span>, <span class="number">2</span>);                 <span class="comment">// int + int + int → 10</span>
+<span class="keyword">double</span> sonuc3 = hesap.Topla(<span class="number">5.5</span>, <span class="number">3.2</span>);             <span class="comment">// double + double → 8.7</span>
+<span class="keyword">decimal</span> sonuc4 = hesap.Topla(<span class="number">5.5m</span>, <span class="number">3.2m</span>);          <span class="comment">// decimal + decimal → 8.7m</span>
+<span class="keyword">int</span> sonuc5 = hesap.Topla(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>);          <span class="comment">// params int[] → 15</span>
+<span class="keyword">string</span> sonuc6 = hesap.Topla(<span class="string">"Hello"</span>, <span class="string">" World"</span>);  <span class="comment">// string + string → "Hello World"</span>
+
+<span class="comment">// ✅ COMPILE-TIME POLYMORPHISM</span>
+<span class="comment">// Derleyici, parametre tiplerine bakarak hangi metodun çağrılacağını belirler</span>
+<span class="comment">// Runtime'da overhead yok, performans avantajı var</span>
+</pre>
+                </div>
+
+                <div class="code-example">
+                    <div class="code-title">
+                        ✅ Real-World Example: StringBuilder Pattern
+                        <span class="code-badge">Fluent API</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ Method Overloading + Fluent API = Clean Code</span>
+
+<span class="keyword">public class</span> <span class="class-name">QueryBuilder</span>
+{
+    <span class="keyword">private readonly</span> <span class="class-name">StringBuilder</span> query;
+    
+    <span class="keyword">public</span> <span class="class-name">QueryBuilder</span>()
+    {
+        query = <span class="keyword">new</span> <span class="class-name">StringBuilder</span>();
+    }
+    
+    <span class="comment">// ✅ Overload 1 - Tek koşul</span>
+    <span class="keyword">public</span> <span class="class-name">QueryBuilder</span> Where(<span class="keyword">string</span> column, <span class="keyword">object</span> value)
+    {
+        query.Append(<span class="string">$" WHERE {column} = '{value}'"</span>);
+        <span class="keyword">return this</span>;  <span class="comment">// Fluent API için this döndür</span>
+    }
+    
+    <span class="comment">// ✅ Overload 2 - Operatör ile koşul</span>
+    <span class="keyword">public</span> <span class="class-name">QueryBuilder</span> Where(<span class="keyword">string</span> column, <span class="keyword">string</span> op, <span class="keyword">object</span> value)
+    {
+        query.Append(<span class="string">$" WHERE {column} {op} '{value}'"</span>);
+        <span class="keyword">return this</span>;
+    }
+    
+    <span class="comment">// ✅ Overload 3 - Birden fazla koşul</span>
+    <span class="keyword">public</span> <span class="class-name">QueryBuilder</span> Where(<span class="keyword">params</span> (<span class="keyword">string</span> column, <span class="keyword">object</span> value)[] conditions)
+    {
+        <span class="keyword">if</span>(conditions.Length > <span class="number">0</span>)
+        {
+            query.Append(<span class="string">" WHERE "</span>);
+            query.Append(<span class="keyword">string</span>.Join(<span class="string">" AND "</span>, 
+                conditions.Select(c => <span class="string">$"{c.column} = '{c.value}'"</span>)));
+        }
+        <span class="keyword">return this</span>;
+    }
+    
+    <span class="comment">// ✅ Select overloads</span>
+    <span class="keyword">public</span> <span class="class-name">QueryBuilder</span> Select(<span class="keyword">params string</span>[] columns)
+    {
+        query.Append(<span class="string">$"SELECT {string.Join(", ", columns)}"</span>);
+        <span class="keyword">return this</span>;
+    }
+    
+    <span class="keyword">public</span> <span class="class-name">QueryBuilder</span> SelectAll()
+    {
+        query.Append(<span class="string">"SELECT *"</span>);
+        <span class="keyword">return this</span>;
+    }
+    
+    <span class="keyword">public</span> <span class="class-name">QueryBuilder</span> From(<span class="keyword">string</span> table)
+    {
+        query.Append(<span class="string">$" FROM {table}"</span>);
+        <span class="keyword">return this</span>;
+    }
+    
+    <span class="keyword">public string</span> Build() => query.ToString();
+}
+
+<span class="comment">// ✅ KULLANIM - Fluent API + Overloading</span>
+<span class="keyword">var</span> builder = <span class="keyword">new</span> <span class="class-name">QueryBuilder</span>();
+
+<span class="comment">// Örnek 1 - Basit sorgu</span>
+<span class="keyword">string</span> sql1 = builder
+    .SelectAll()
+    .From(<span class="string">"Users"</span>)
+    .Where(<span class="string">"Age"</span>, <span class="number">25</span>)
+    .Build();
+<span class="comment">// SELECT * FROM Users WHERE Age = '25'</span>
+
+<span class="comment">// Örnek 2 - Operatör ile</span>
+<span class="keyword">string</span> sql2 = <span class="keyword">new</span> <span class="class-name">QueryBuilder</span>()
+    .Select(<span class="string">"Name"</span>, <span class="string">"Email"</span>)
+    .From(<span class="string">"Users"</span>)
+    .Where(<span class="string">"Age"</span>, <span class="string">">"</span>, <span class="number">18</span>)
+    .Build();
+<span class="comment">// SELECT Name, Email FROM Users WHERE Age > '18'</span>
+
+<span class="comment">// Örnek 3 - Çoklu koşul</span>
+<span class="keyword">string</span> sql3 = <span class="keyword">new</span> <span class="class-name">QueryBuilder</span>()
+    .SelectAll()
+    .From(<span class="string">"Products"</span>)
+    .Where(
+        (<span class="string">"Category"</span>, <span class="string">"Electronics"</span>),
+        (<span class="string">"InStock"</span>, <span class="keyword">true</span>),
+        (<span class="string">"Price"</span>, <span class="number">100</span>)
+    )
+    .Build();
+<span class="comment">// SELECT * FROM Products WHERE Category = 'Electronics' AND InStock = 'True' AND Price = '100'</span>
+
+<span class="comment">// ✅ AVANTAJLAR:</span>
+<span class="comment">// 1. Clean & Readable - Sorgu oluşturma okunabilir</span>
+<span class="comment">// 2. Type-Safe - Derleme zamanında tip kontrolü</span>
+<span class="comment">// 3. Flexible - Farklı kullanım senaryoları</span>
+<span class="comment">// 4. Chainable - Fluent API pattern</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Method Overriding -->
+            <div class="section">
+                <h2>🔄 Method Overriding - Runtime Polymorphism</h2>
+                
+                <div class="code-example">
+                    <div class="code-title">
+                        🔄 Method Overriding - Şekil Hiyerarşisi
+                        <span class="code-badge">Runtime Polymorphism</span>
+                    </div>
+                    <pre>
+<span class="comment">// ✅ Runtime Polymorphism - virtual/override ile</span>
+
+<span class="comment">// Base class</span>
+<span class="keyword">public abstract class</span> <span class="class-name">Sekil</span>
+{
+    <span class="keyword">public string</span> Renk { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    
+    <span class="keyword">protected</span> <span class="class-name">Sekil</span>(<span class="keyword">string</span> renk)
+    {
+        Renk = renk;
+    }
+    
+    <span class="comment">// ✅ Abstract method - Alt sınıflar ZORUNLU override eder</span>
+    <span class="keyword">public abstract double</span> AlanHesapla();
+    <span class="keyword">public abstract double</span> CevreHesapla();
+    
+    <span class="comment">// ✅ Virtual method - Override OPSİYONEL</span>
+    <span class="keyword">public virtual void</span> Ciz()
+    {
+        Console.WriteLine(<span class="string">$"{Renk} renkli {GetType().Name} çiziliyor..."</span>);
+    }
+    
+    <span class="comment">// ✅ Template Method - Alt sınıflar değiştiremez (sealed)</span>
+    <span class="keyword">public void</span> BilgileriGoster()
+    {
+        Console.WriteLine(<span class="string">$"\n=== {GetType().Name} ==="</span>);
+        Console.WriteLine(<span class="string">$"Renk: {Renk}"</span>);
+        Console.WriteLine(<span class="string">$"Alan: {AlanHesapla():F2}"</span>);
+        Console.WriteLine(<span class="string">$"Çevre: {CevreHesapla():F2}"</span>);
+        Ciz();
+    }
+}
+
+<span class="comment">// ✅ Derived class 1 - Daire</span>
+<span class="keyword">public class</span> <span class="class-name">Daire</span> : <span class="class-name">Sekil</span>
+{
+    <span class="keyword">public double</span> Yaricap { <span class="keyword">get</span>; }
+    
+    <span class="keyword">public</span> <span class="class-name">Daire</span>(<span class="keyword">double</span> yaricap, <span class="keyword">string</span> renk = <span class="string">"Beyaz"</span>) : <span class="keyword">base</span>(renk)
+    {
+        <span class="keyword">if</span>(yaricap <= <span class="number">0</span>)
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"Yarıçap pozitif olmalı"</span>);
+        
+        Yaricap = yaricap;
+    }
+    
+    <span class="comment">// ✅ Override - Abstract metodun implementasyonu</span>
+    <span class="keyword">public override double</span> AlanHesapla()
+    {
+        <span class="keyword">return</span> Math.PI * Yaricap * Yaricap;
+    }
+    
+    <span class="keyword">public override double</span> CevreHesapla()
+    {
+        <span class="keyword">return</span> <span class="number">2</span> * Math.PI * Yaricap;
+    }
+    
+    <span class="comment">// ✅ Override - Virtual metodun özelleştirilmesi</span>
+    <span class="keyword">public override void</span> Ciz()
+    {
+        <span class="keyword">base</span>.Ciz();  <span class="comment">// Base implementasyonu çağır</span>
+        Console.WriteLine(<span class="string">$"Yarıçap: {Yaricap}"</span>);
+        Console.WriteLine(<span class="string">"  ****  "</span>);
+        Console.WriteLine(<span class="string">" ****** "</span>);
+        Console.WriteLine(<span class="string">"********"</span>);
+        Console.WriteLine(<span class="string">" ****** "</span>);
+        Console.WriteLine(<span class="string">"  ****  "</span>);
+    }
+}
+
+<span class="comment">// ✅ Derived class 2 - Dikdörtgen</span>
+<span class="keyword">public class</span> <span class="class-name">Dikdortgen</span> : <span class="class-name">Sekil</span>
+{
+    <span class="keyword">public double</span> Genislik { <span class="keyword">get</span>; }
+    <span class="keyword">public double</span> Yukseklik { <span class="keyword">get</span>; }
+    
+    <span class="keyword">public</span> <span class="class-name">Dikdortgen</span>(<span class="keyword">double</span> genislik, <span class="keyword">double</span> yukseklik, <span class="keyword">string</span> renk = <span class="string">"Beyaz"</span>) : <span class="keyword">base</span>(renk)
+    {
+        <span class="keyword">if</span>(genislik <= <span class="number">0</span> || yukseklik <= <span class="number">0</span>)
+            <span class="keyword">throw new</span> <span class="class-name">ArgumentException</span>(<span class="string">"Boyutlar pozitif olmalı"</span>);
+        
+        Genislik = genislik;
+        Yukseklik = yukseklik;
+    }
+    
+    <span class="keyword">public override double</span> AlanHesapla()
+    {
+        <span class="keyword">return</span> Genislik * Yukseklik;
+    }
+    
+    <span class="keyword">public override double</span> CevreHesapla()
+    {
+        <span class="keyword">return</span> <span class="number">2</span> * (Genislik + Yukseklik);
+    }
+    
+    <span class="keyword">public override void</span> Ciz()
+    {
+        <span class="keyword">base</span>.Ciz();
+        Console.WriteLine(<span class="string">$"Genişlik: {Genislik}, Yükseklik: {Yukseklik}"</span>);
+        Console.WriteLine(<span class="string">"**********"</span>);
+        Console.WriteLine(<span class="string">"*        *"</span>);
+        Console.WriteLine(<span class="string">"*        *"</span>);
+        Console.WriteLine(<span class="string">"**********"</span>);
+    }
+}
+
+<span class="comment">// ✅ Derived class 3 - Üçgen</span>
+<span class="keyword">public class</span> <span class="class-name">Ucgen</span> : <span class="class-name">Sekil</span>
+{
+    <span class="keyword">public double</span> Taban { <span class="keyword">get</span>; }
+    <span class="keyword">public double</span> Yukseklik { <span class="keyword">get</span>; }
+    
+    <span class="keyword">public</span> <span class="class-name">Ucgen</span>(<span class="keyword">double</span> taban, <span class="keyword">double</span> yukseklik, <span class="keyword">string</span> renk = <span class="string">"Beyaz"</span>) : <span class="keyword">base</span>(renk)
+    {
+        Taban = taban;
+        Yukseklik = yukseklik;
+    }
+    
+    <span class="keyword">public override double</span> AlanHesapla()
+    {
+        <span class="keyword">return</span> (Taban * Yukseklik) / <span class="number">2</span>;
+    }
+    
+    <span class="keyword">public override double</span> CevreHesapla()
+    {
+        <span class="comment">// Basit hesaplama (gerçekte 3 kenar gerekli)</span>
+        <span class="keyword">return</span> Taban + Yukseklik + Math.Sqrt(Math.Pow(Taban, <span class="number">2</span>) + Math.Pow(Yukseklik, <span class="number">2</span>));
+    }
+    
+    <span class="keyword">public override void</span> Ciz()
+    {
+        <span class="keyword">base</span>.Ciz();
+        Console.WriteLine(<span class="string">"    *    "</span>);
+        Console.WriteLine(<span class="string">"   ***   "</span>);
+        Console.WriteLine(<span class="string">"  *****  "</span>);
+        Console.WriteLine(<span class="string">" ******* "</span>);
+        Console.WriteLine(<span class="string">"*********"</span>);
+    }
+}
+
+<span class="comment">// ✅ POLYMORPHIC KULLANIM - Runtime'da tip belirleniyor!</span>
+<span class="class-name">List</span>&lt;<span class="class-name">Sekil</span>&gt; sekiller = <span class="keyword">new</span> <span class="class-name">List</span>&lt;<span class="class-name">Sekil</span>&gt;
+{
+    <span class="keyword">new</span> <span class="class-name">Daire</span>(<span class="number">5</span>, <span class="string">"Kırmızı"</span>),
+    <span class="keyword">new</span> <span class="class-name">Dikdortgen</span>(<span class="number">10</span>, <span class="number">5</span>, <span class="string">"Mavi"</span>),
+    <span class="keyword">new</span> <span class="class-name">Ucgen</span>(<span class="number">8</span>, <span class="number">6</span>, <span class="string">"Yeşil"</span>)
+};
+
+<span class="comment">// ✅ POLYMORPHISM - Her şekil kendi AlanHesapla() metodunu çalıştırır!</span>
+<span class="keyword">foreach</span>(<span class="keyword">var</span> sekil <span class="keyword">in</span> sekiller)
+{
+    sekil.BilgileriGoster();
+    <span class="comment">// Runtime'da şeklin gerçek tipi belirlenir ve ona göre metot çağrılır!</span>
+}
+
+<span class="comment">// ✅ Toplam alan hesaplama - Polymorphism sayesinde tek döngü!</span>
+<span class="keyword">double</span> toplamAlan = sekiller.Sum(s => s.AlanHesapla());
+Console.WriteLine(<span class="string">$"\nToplam Alan: {toplamAlan:F2}"</span>);
+
+<span class="comment">// ✅ AVANTAJLAR:</span>
+<span class="comment">// 1. Runtime Flexibility - Hangi tip olduğunu bilmeden kullanabiliyoruz</span>
+<span class="comment">// 2. Late Binding - Çalışma zamanında metot belirleniyor</span>
+<span class="comment">// 3. Extensibility - Yeni şekil eklemek kolay (Kare, Beşgen, vb.)</span>
+<span class="comment">// 4. Clean Code - if-else yok, her tip kendi davranışını içeriyor</span>
+</pre>
+                </div>
+            </div>
+
+            <!-- Faydalar -->
+            <div class="section">
+                <h2>🎁 Polymorphism + SOLID + Clean Code Faydaları</h2>
+                
+                <div class="benefits-list">
+                    <ul>
+                        <li>
+                            <strong>🔄 Open/Closed Principle:</strong> Polimorfizm ile yeni sınıflar ekleyerek 
+                            (genişletme) mevcut kodu değiştirmeden (kapalı) sistem genişletilebilir. if-else zincirleri ortadan kalkar.
+                        </li>
+                        <li>
+                            <strong>🎯 Single Responsibility:</strong> Her sınıf kendi davranışından sorumludur. 
+                            Strategy pattern ile her strateji ayrı sınıfta, God Class anti-pattern'i önlenir.
+                        </li>
+                        <li>
+                            <strong>🔌 Dependency Inversion:</strong> Interface-based polymorphism ile concrete 
+                            class'lara değil, abstraction'lara bağımlılık oluşur. Loose coupling sağlanır.
+                        </li>
+                        <li>
+                            <strong>📖 Liskov Substitution:</strong> Polimorfizm LSP'nin uygulanmasıdır. Base class 
+                            referansı ile tüm derived class'lar kullanılabilir ve davranışlar öngörülebilir.
+                        </li>
+                        <li>
+                            <strong>🧪 Test Edilebilirlik:</strong> Interface'ler sayesinde mock nesneler oluşturulabilir. 
+                            Her strategy ayrı test edilebilir, unit test yazmak kolaylaşır.
+                        </li>
+                        <li>
+                            <strong>🔀 Runtime Esnekliği:</strong> Çalışma zamanında hangi implementasyon kullanılacağı 
+                            belirlenebilir. Strategy değiştirilebilir, dinamik davranış sağlanır.
+                        </li>
+                        <li>
+                            <strong>📚 Kod Organizasyonu:</strong> Her davranış kendi sınıfında, kodun okunması ve 
+                            anlaşılması kolay. Tell, Don't Ask prensibi uygulanır.
+                        </li>
+                        <li>
+                            <strong>🛠️ Kolay Bakım:</strong> Değişiklikler izole edilmiş sınıflarda yapılır. Bir 
+                            strategy'deki değişiklik diğerlerini etkilemez, fragile code problemi önlenir.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Özet -->
+            <div class="section">
+                <h2>📝 Kapsamlı Özet</h2>
+                
+                <div class="definition-box">
+                    <h3>🎯 Polymorphism + SOLID + Clean Code = Esnek Mimari</h3>
+                    <p>
+                        <strong>Polymorphism (Çok Biçimlilik)</strong>, OOP'nin en güçlü özelliğidir ve SOLID 
+                        prensiplerinin temelidir. Aynı arayüzün farklı davranışlar gösterebilmesi, sistemlere 
+                        muazzam esneklik ve genişletilebilirlik kazandırır.
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Altın Kurallar:</strong>
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Eliminate if-else:</strong> Type checking yerine polymorphism kullan
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Program to Interface:</strong> Concrete class'a değil, interface'e kod yaz
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Strategy Pattern:</strong> Farklı davranışlar için en yaygın polimorfizm kullanımı
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Open/Closed:</strong> Yeni davranış eklemek için mevcut kodu değiştirme
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Late Binding:</strong> Runtime'da hangi metodun çalışacağını belirle
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Tell, Don't Ask:</strong> Nesneye ne yapması gerektiğini söyle, tipini sorma
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Method Overloading:</strong> Compile-time polymorphism ile API'yi esnek yap
+                    </p>
+                    <p style="margin-top: 10px;">
+                        ✅ <strong>Method Overriding:</strong> Runtime polymorphism ile davranışları özelleştir
+                    </p>
+                </div>
+
+                <div class="clean-code-box">
+                    <h4>💎 Gang of Four - Design Patterns</h4>
+                    <p>
+                        <strong>"Program to an interface, not an implementation"</strong> - Design Patterns kitabının 
+                        en önemli prensibi. Polymorphism bu prensibin uygulanmasıdır.
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <strong>Polimorfizm Kullanılan Başlıca Pattern'ler:</strong> Strategy, State, Command, 
+                        Template Method, Factory Method, Abstract Factory, Visitor, Observer.
+                    </p>
+                </div>
+
+                <div class="clean-code-box">
+                    <h4>📘 Robert C. Martin - Polymorphism</h4>
+                    <p>
+                        <strong>"The essence of polymorphism is that it allows you to define a single interface 
+                        and implement it in many different ways."</strong>
+                    </p>
+                    <p style="margin-top: 10px;">
+                        Polimorfizmin özü, tek bir interface tanımlayıp onu birçok farklı şekilde implement 
+                        edebilmenizdir. Bu, Open/Closed Principle'ın temelidir.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigasyon -->
+            <div class="nav-buttons">
+                <a href="inheritance.html" class="nav-button prev">Inheritance</a>
+                <a href="abstraction.html" class="nav-button next">Abstraction</a>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 C# OOP Eğitim Materyali - Polymorphism (SOLID & Clean Code Edition)</p>
+            <p>Hazırlayan: OOP Eğitim Ekibi | Strategy Pattern & OCP Uyumlu</p>
+        </footer>
+    </div>
+
+    <a href="#" class="scroll-top" title="Yukarı Çık">↑</a>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Scroll to top button
+        const scrollTop = document.querySelector('.scroll-top');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTop.style.display = 'flex';
+            } else {
+                scrollTop.style.display = 'none';
+            }
+        });
+
+        scrollTop.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
